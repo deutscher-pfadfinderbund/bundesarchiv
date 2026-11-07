@@ -17,6 +17,10 @@ from bundesarchiv.persistence.collections import CollectionRepository
 from bundesarchiv.persistence.objectstore import ObjectStore
 from bundesarchiv.persistence.repository import ArticleRepository
 
+# lazy, so this module's many importers do not load the ORM models
+lazy from bundesarchiv.index.refresh import PostgresIndex
+
+# not lazy: the dataclass below reads its annotations when the class is made
 if TYPE_CHECKING:
     from bundesarchiv.index.refresh import Index
 
@@ -25,9 +29,6 @@ type IndexOver = Callable[[ObjectStore], Index]
 
 
 def _postgres_index(store: ObjectStore) -> Index:
-    # imported here, so this module's many importers do not load the ORM models
-    from bundesarchiv.index.refresh import PostgresIndex
-
     return PostgresIndex(store)
 
 
