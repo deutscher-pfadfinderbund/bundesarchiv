@@ -409,7 +409,7 @@ def test_copy_article_copies_metadata_clears_ref_code_and_media(
         media=(ref,),
         date=EdtfDate("1962"),
         creator="K. Meier",
-        custom=(("Fotograf", "Meyer"),),
+        custom=frozendict({"Fotograf": "Meyer"}),
         added_at=datetime(2017, 6, 26, 6, 6, 40, tzinfo=UTC),
     )
     articles.save(source, 0, changed_by="tester")
@@ -429,7 +429,7 @@ def test_copy_article_copies_metadata_clears_ref_code_and_media(
     assert copy.physical_location == "Regal 4"
     assert copy.date is not None and copy.date.value == "1962"
     assert copy.creator == "K. Meier"
-    assert dict(copy.custom) == {"Fotograf": "Meyer"}
+    assert copy.custom == {"Fotograf": "Meyer"}
     # the copy is indexed too (it is a real new article)
     assert result.index_updated is True
     assert ArticleIndex.objects.filter(ulid=result.ulid).exists()

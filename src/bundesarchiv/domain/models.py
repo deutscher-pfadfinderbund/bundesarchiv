@@ -117,7 +117,7 @@ class Article:
     creator: str | None = None  # Urheber
     subject_place: str | None = None  # Ortsangabe
     # Archivist-only metadata the schema doesn't cover (ADR 0009).
-    custom: tuple[tuple[str, str], ...] = ()
+    custom: frozendict[str, str] = frozendict()
     # Hinzugefügt am; None = unknown (ADR 0019).
     added_at: datetime | None = None
     # The Papierkorb mark: who deleted the Article and when; None = not deleted (ADR 0022).
@@ -135,9 +135,9 @@ class Article:
         # A custom key may not shadow a predefined field, or it would pose as one.
         reserved = {f.name for f in fields(self)} - {"custom"}
         normalized: dict[str, str] = {}
-        for key, value in self.custom:
+        for key, value in self.custom.items():
             name = str(key)
             if name in reserved:
                 raise ValueError(f"custom: key {name!r} collides with a predefined Article field")
             normalized[name] = str(value)
-        object.__setattr__(self, "custom", tuple(sorted(normalized.items())))
+        object.__setattr__(self, "custom", frozendict(sorted(normalized.items())))

@@ -81,7 +81,7 @@ def create_article(
     date: EdtfDate | None = None,
     creator: str | None = None,
     subject_place: str | None = None,
-    custom: tuple[tuple[str, str], ...] = (),
+    custom: frozendict[str, str] = frozendict(),
 ) -> CreateResult:
     article = identity.create_article(
         title=title,

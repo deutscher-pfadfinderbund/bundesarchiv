@@ -69,7 +69,7 @@ def project(viewer: Viewer, article: Article) -> Article:
             return article
         case Public() | Member():
             # Explicit kwargs, not a loop over ARCHIVIST_ONLY_FIELDS, so each floor is type-checked.
-            return replace(article, physical_location=None, custom=())
+            return replace(article, physical_location=None, custom=frozendict())
         case _ as unreachable:
             assert_never(unreachable)
 

@@ -106,7 +106,7 @@ def corpus(make_corpus: Callable[[], Corpus]) -> _DetailArchive:
             creator="K. Meyer",
             subject_place="Harz",
             physical_location=_LOCATION,
-            custom=((_CUSTOM_KEY, _CUSTOM_VALUE),),
+            custom=frozendict({_CUSTOM_KEY: _CUSTOM_VALUE}),
             media=(
                 MediaRef(cover.filename, cover.content_hash, caption="Am Lagerfeuer"),
                 MediaRef(second.filename, second.content_hash, caption="Gruppenbild"),

@@ -49,28 +49,22 @@ def test_duplicate_group_names_are_deduplicated() -> None:
     assert deduped == Audience(AudienceTier.GROUPS, ("vorstand",))
 
 
-def _article(**custom_pairs: Any) -> Article:
+def _article(**custom: Any) -> Article:
     return Article(
         ulid=ULID("01J0"),
         title="t",
         collection_id=ULID("c"),
-        custom=tuple(custom_pairs.items()),
+        custom=frozendict(custom),
     )
 
 
-def test_custom_fields_are_sorted_and_deduped() -> None:
-    # Order-independent + canonical: sorted by key, last value wins on a duplicate key.
-    article = Article(
-        ulid=ULID("01J0"),
-        title="t",
-        collection_id=ULID("c"),
-        custom=(("zeta", "1"), ("alpha", "old"), ("alpha", "2")),
-    )
-    assert article.custom == (("alpha", "2"), ("zeta", "1"))
+def test_custom_fields_are_sorted_by_key() -> None:
+    # Canonical README bytes: the stored order is by key, whatever order the fields came in.
+    assert list(_article(zeta="1", alpha="2").custom.items()) == [("alpha", "2"), ("zeta", "1")]
 
 
 def test_custom_field_values_are_coerced_to_str() -> None:
-    assert _article(jahr=1955).custom == (("jahr", "1955"),)
+    assert _article(jahr=1955).custom == frozendict({"jahr": "1955"})
 
 
 def test_custom_key_colliding_with_a_predefined_field_is_rejected() -> None:

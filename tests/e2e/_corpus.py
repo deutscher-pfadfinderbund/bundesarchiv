@@ -220,7 +220,7 @@ def write_corpus(root: Path, thumbnail_root: Path | None = None) -> None:
             media_type="Foto(s)",
             # the archivist-only lines, so the article page's draft state shows them under the head
             physical_location="Bund \u203a Alben",
-            custom=(("Legacy-ID", "1293"),),
+            custom=frozendict({"Legacy-ID": "1293"}),
         ),
         0,
         changed_by="tester",

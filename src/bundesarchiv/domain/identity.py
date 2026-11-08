@@ -27,7 +27,7 @@ def create_article(
     date: EdtfDate | None = None,
     creator: str | None = None,
     subject_place: str | None = None,
-    custom: tuple[tuple[str, str], ...] = (),
+    custom: frozendict[str, str] = frozendict(),
 ) -> Article:
     """The only place an Article's ULID is minted (ADR 0008). Never for rebuilding a loaded Article:
     that keeps its ULID (ADR 0006)."""

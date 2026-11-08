@@ -146,7 +146,7 @@ def _rendered(mapped: legacy.MappedItem) -> str:
             article.document_type or "",
             article.date.value if article.date is not None else "",
             *article.tags,
-            *(f"{key}={value}" for key, value in article.custom),
+            *(f"{key}={value}" for key, value in article.custom.items()),
             str(article.added_at),
         )
     )
@@ -161,7 +161,7 @@ def test_every_mapped_column_actually_reaches_the_article() -> None:
 def test_the_legacy_id_survives_as_a_custom_field() -> None:
     # `id` is dropped as identity (a ULID replaces it) but kept as provenance — the one thread back
     # to the old database after it is gone.
-    assert dict(_map(_row(id="4711")).article.custom)["Legacy-ID"] == "4711"
+    assert _map(_row(id="4711")).article.custom["Legacy-ID"] == "4711"
 
 
 # --- the plain fields --------------------------------------------------------------
@@ -296,27 +296,27 @@ def test_no_keywords_is_no_tags() -> None:
 
 
 def test_the_sparse_columns_land_in_the_custom_bag() -> None:
-    custom = dict(
-        _map(_row(source="bolko", notes="inkl. Beilage", owner="Nachlass Schäder")).article.custom
-    )
+    custom = _map(
+        _row(source="bolko", notes="inkl. Beilage", owner="Nachlass Schäder")
+    ).article.custom
     assert custom["Quelle"] == "bolko"
     assert custom["Anmerkungen"] == "inkl. Beilage"
     assert custom["Besitzer"] == "Nachlass Schäder"
 
 
 def test_an_empty_custom_value_is_omitted_never_written_as_blank() -> None:
-    custom = dict(_map(_row(source="", notes="   ")).article.custom)
+    custom = _map(_row(source="", notes="   ")).article.custom
     assert "Quelle" not in custom
     assert "Anmerkungen" not in custom
 
 
 @pytest.mark.parametrize("amount", ["", "1"])
 def test_the_default_amount_is_not_worth_a_custom_field(amount: str) -> None:
-    assert "Anzahl" not in dict(_map(_row(amount=amount)).article.custom)
+    assert "Anzahl" not in _map(_row(amount=amount)).article.custom
 
 
 def test_a_real_amount_is_kept() -> None:
-    assert dict(_map(_row(amount="12")).article.custom)["Anzahl"] == "12"
+    assert _map(_row(amount="12")).article.custom["Anzahl"] == "12"
 
 
 # --- dates ---------------------------------------------------------------------------
@@ -339,7 +339,7 @@ def test_the_unambiguous_date_shapes_become_edtf(date: str, year: str, edtf: str
     article = _map(_row(date=date, year=year)).article
     assert article.date is not None
     assert article.date.value == edtf
-    assert "Datum (Vorlage)" not in dict(article.custom)
+    assert "Datum (Vorlage)" not in article.custom
 
 
 def test_no_date_and_no_year_is_no_date() -> None:
@@ -353,7 +353,7 @@ def test_an_unreadable_date_keeps_its_own_words_and_falls_back_to_the_year(date:
     article = _map(_row(date=date, year="1958")).article
     assert article.date is not None
     assert article.date.value == "1958"
-    assert dict(article.custom)["Datum (Vorlage)"] == date
+    assert article.custom["Datum (Vorlage)"] == date
 
 
 def test_an_unreadable_date_falls_back_to_the_month_and_day_columns() -> None:
@@ -362,7 +362,7 @@ def test_an_unreadable_date_falls_back_to_the_month_and_day_columns() -> None:
     article = _map(_row(date="1.2.63", year="1963", month="2", day="1")).article
     assert article.date is not None
     assert article.date.value == "1963-02-01"
-    assert dict(article.custom)["Datum (Vorlage)"] == "1.2.63"  # and the words stay, verbatim
+    assert article.custom["Datum (Vorlage)"] == "1.2.63"  # and the words stay, verbatim
 
 
 def test_the_columns_add_only_the_precision_they_carry() -> None:
@@ -399,14 +399,14 @@ def test_a_date_the_columns_agree_with_is_no_conflict() -> None:
 def test_an_unreadable_date_without_a_year_leaves_no_date_but_keeps_the_words() -> None:
     article = _map(_row(date="Pfingsten", year="")).article
     assert article.date is None
-    assert dict(article.custom)["Datum (Vorlage)"] == "Pfingsten"
+    assert article.custom["Datum (Vorlage)"] == "Pfingsten"
 
 
 def test_an_impossible_calendar_date_is_unreadable_not_invented() -> None:
     article = _map(_row(date="31.02.1979", year="1979")).article
     assert article.date is not None
     assert article.date.value == "1979"
-    assert dict(article.custom)["Datum (Vorlage)"] == "31.02.1979"
+    assert article.custom["Datum (Vorlage)"] == "31.02.1979"
 
 
 # --- media ---------------------------------------------------------------------------

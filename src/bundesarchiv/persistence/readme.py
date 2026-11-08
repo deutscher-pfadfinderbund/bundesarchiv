@@ -147,14 +147,14 @@ def _as_opt_instant(value: object) -> datetime | None:
     return datetime.fromisoformat(value)
 
 
-def _as_str_map(value: object) -> tuple[tuple[str, str], ...]:
-    """Coerce the optional custom mapping to (str, str) pairs: absent -> empty, a non-mapping ->
+def _as_str_map(value: object) -> frozendict[str, str]:
+    """Coerce the optional custom mapping to str keys and values: absent -> empty, a non-mapping ->
     reject. Article.__post_init__ re-normalizes (sort, dedupe, reserved-key check)."""
     if value is None:
-        return ()
+        return frozendict()
     if not isinstance(value, dict):
         raise ValueError(f"custom: expected a mapping, got {type(value).__name__}")
-    return tuple((str(key), str(val)) for key, val in value.items())
+    return frozendict((str(key), str(val)) for key, val in value.items())
 
 
 def audience_from_front_matter(fm: dict[str, Any]) -> Audience | None:

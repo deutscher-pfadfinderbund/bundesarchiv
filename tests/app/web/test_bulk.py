@@ -94,12 +94,12 @@ def test_a_refused_dokumenttyp_is_named_in_its_refusal() -> None:
         ("subject_place", {"subject_place": "Kassel"}, "  ", {"subject_place": None}),
         (
             "Quelle",
-            {"custom": (("Besitzer", "X"),)},
+            {"custom": frozendict({"Besitzer": "X"})},
             "neu",
-            {"custom": (("Besitzer", "X"), ("Quelle", "neu"))},
+            {"custom": frozendict({"Besitzer": "X", "Quelle": "neu"})},
         ),
-        ("Quelle", {"custom": (("Quelle", "alt"),)}, "", {"custom": ()}),
-        ("Besitzer", {}, " „ä“ ", {"custom": (("Besitzer", "„ä“"),)}),
+        ("Quelle", {"custom": frozendict({"Quelle": "alt"})}, "", {"custom": frozendict()}),
+        ("Besitzer", {}, " „ä“ ", {"custom": frozendict({"Besitzer": "„ä“"})}),
         ("collection_id", {}, " C1 ", {"collection_id": "C1"}),
         (
             "document_type",
@@ -176,8 +176,8 @@ def test_a_blank_new_value_is_shown_as_emptied_not_verbatim(target: str) -> None
         ("collection_id", {}, "Fotos"),
         ("creator", {"creator": "Alt-Autor"}, "Alt-Autor"),
         ("creator", {}, ""),
-        ("Quelle", {"custom": (("Quelle", "Alt-Quelle"),)}, "Alt-Quelle"),
-        ("Besitzer", {"custom": (("Quelle", "Alt-Quelle"),)}, ""),
+        ("Quelle", {"custom": frozendict({"Quelle": "Alt-Quelle"})}, "Alt-Quelle"),
+        ("Besitzer", {"custom": frozendict({"Quelle": "Alt-Quelle"})}, ""),
         ("media_type", {"media_type": "Foto(s)"}, "Foto(s)"),
     ],
 )

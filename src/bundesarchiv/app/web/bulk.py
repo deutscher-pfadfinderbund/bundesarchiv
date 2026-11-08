@@ -62,12 +62,12 @@ def _custom(key: str, plural: str) -> BulkField:
     sort/dedupe/reserved-key guard (spec §1)."""
 
     def apply(article: Article, value: str, _chooser: CollectionChooser) -> Article:
-        custom = {k: v for k, v in article.custom if k != key}
+        custom = {k: v for k, v in article.custom.items() if k != key}
         if cleaned := value.strip():
             custom[key] = cleaned
-        return replace(article, custom=tuple(custom.items()))
+        return replace(article, custom=frozendict(custom))
 
-    return BulkField(key, plural, TEXT_INPUT, lambda a: dict(a.custom).get(key), apply)
+    return BulkField(key, plural, TEXT_INPUT, lambda a: a.custom.get(key), apply)
 
 
 def _validate_media_type(

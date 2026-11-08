@@ -168,7 +168,7 @@ def _fill(corpus: Corpus) -> None:
             tags=("vorstand",),
             date=EdtfDate("1995"),
             physical_location="Geheimregal 7",
-            custom=(("herkunft", "Nachlass Schmidt"),),
+            custom=frozendict({"herkunft": "Nachlass Schmidt"}),
         )
     )
     pub_ref = corpus.articles.add_media(
@@ -202,7 +202,7 @@ def _fill(corpus: Corpus) -> None:
             tags=("vorschau",),
             date=EdtfDate("1977"),
             physical_location="Panzerschrank 9",
-            custom=(("geheimnis", "Panzernachlass"),),
+            custom=frozendict({"geheimnis": "Panzernachlass"}),
         )
     )
 

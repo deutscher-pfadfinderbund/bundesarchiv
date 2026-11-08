@@ -82,7 +82,7 @@ def test_a_copy_of_a_template_is_a_plain_draft_with_every_other_field(corpus: Co
         date=EdtfDate("1962"),
         creator="K. Meier",
         subject_place="Bonn",
-        custom=(("Serie", "Fahrten"),),
+        custom=frozendict({"Serie": "Fahrten"}),
     )
     response = client_as(Archivist()).post(f"/articles/{DRAFT_ULID}/copy")
     (new_ulid,) = _other_ulids(corpus)

@@ -86,7 +86,7 @@ def _build_store() -> InMemoryObjectStore:
             body=f"Ein Bericht über {row.word}.",
             # every row carries the archivist-only words, beside its own
             physical_location=f"{row.word} {_ARCHIVIST_WORDS[0]} 7",
-            custom=(("Notiz", f"{_ARCHIVIST_WORDS[1]} {row.word}"),),
+            custom=frozendict({"Notiz": f"{_ARCHIVIST_WORDS[1]} {row.word}"}),
         )
         repo.save(article, 0, changed_by="tester")
     return store

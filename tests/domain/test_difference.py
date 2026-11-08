@@ -23,7 +23,7 @@ _BASE = Article(
     "Titel",
     ULID("01COLL"),
     media=(_PHOTO,),
-    custom=(("Kiste", "3"),),
+    custom=frozendict({"Kiste": "3"}),
     added_at=datetime(2026, 1, 1, tzinfo=UTC),
 )
 
@@ -41,7 +41,7 @@ _ONE_FIELD = [
         (_PHOTO, _LETTER),
         Difference(fields=frozenset({"media"}), added=((_LETTER.content_hash, "brief.pdf"),)),
     ),
-    ("custom", (("Kiste", "4"),), Difference(custom=frozenset({"Kiste"}))),
+    ("custom", frozendict({"Kiste": "4"}), Difference(custom=frozenset({"Kiste"}))),
     (
         "deleted",
         _TRASHED,
@@ -70,8 +70,8 @@ def test_tags_in_a_new_order_are_no_difference() -> None:
 
 
 def test_the_free_fields_are_named_by_key_and_only_where_they_differ() -> None:
-    before = replace(_BASE, custom=(("Kiste", "3"), ("Ordner", "A"), ("Mappe", "1")))
-    after = replace(_BASE, custom=(("Kiste", "3"), ("Ordner", "B"), ("Regal", "7")))
+    before = replace(_BASE, custom=frozendict({"Kiste": "3", "Ordner": "A", "Mappe": "1"}))
+    after = replace(_BASE, custom=frozendict({"Kiste": "3", "Ordner": "B", "Regal": "7"}))
     assert difference(before, after) == Difference(custom=frozenset({"Ordner", "Mappe", "Regal"}))
 
 

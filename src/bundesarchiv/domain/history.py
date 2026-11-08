@@ -37,7 +37,7 @@ class Difference:
 
 
 def difference(before: Article, after: Article) -> Difference:
-    earlier, later = dict(before.custom), dict(after.custom)
+    earlier, later = before.custom, after.custom
     earlier_files = {ref.content_hash: ref.filename for ref in before.media}
     later_files = {ref.content_hash: ref.filename for ref in after.media}
     lifecycles = (before.lifecycle, after.lifecycle)

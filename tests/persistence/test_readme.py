@@ -81,15 +81,15 @@ def test_a_broken_template_mark_is_corrupt(mark: str) -> None:
 
 
 def test_custom_metadata_round_trips() -> None:
-    article = _article(custom=(("herkunft", "Familie Müller"), ("zustand", "gut")))
+    article = _article(custom=frozendict({"herkunft": "Familie Müller", "zustand": "gut"}))
     decoded, _, _ = readme.decode(ID_01J0, readme.encode(article, 1, _CHANGE))
-    assert decoded.custom == (("herkunft", "Familie Müller"), ("zustand", "gut"))
+    assert decoded.custom == frozendict({"herkunft": "Familie Müller", "zustand": "gut"})
 
 
 def test_empty_custom_is_omitted_from_the_wire() -> None:
-    text = readme.encode(_article(custom=()), 1, _CHANGE)
+    text = readme.encode(_article(custom=frozendict()), 1, _CHANGE)
     assert "custom:" not in text
-    assert readme.decode(ID_01J0, text)[0].custom == ()
+    assert readme.decode(ID_01J0, text)[0].custom == frozendict()
 
 
 def test_inherit_audience_omits_the_key_and_round_trips_as_none() -> None:

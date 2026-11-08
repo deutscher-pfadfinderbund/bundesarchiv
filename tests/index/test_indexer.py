@@ -216,7 +216,7 @@ def test_build_row_archivist_text_folds_location_and_custom_values() -> None:
     root = _root()
     article = _article(
         physical_location="Regal 4",
-        custom=(("Provenienz", "Nachlass Müller"), ("Zustand", "brüchig")),
+        custom=frozendict({"Provenienz": "Nachlass Müller", "Zustand": "brüchig"}),
     )
     row = indexer.build_row(article, _chain(root), cap_year=_CAP_YEAR)
     text = row["archivist_text"]
@@ -229,7 +229,7 @@ def test_build_row_archivist_text_folds_location_and_custom_values() -> None:
 def test_build_row_archivist_text_excludes_custom_keys() -> None:
     """Keys are structure, not prose — only the VALUES land in archivist_text."""
     root = _root()
-    article = _article(custom=(("Provenienz", "Nachlass Müller"),))
+    article = _article(custom=frozendict({"Provenienz": "Nachlass Müller"}))
     row = indexer.build_row(article, _chain(root), cap_year=_CAP_YEAR)
     assert "Nachlass Müller" in str(row["archivist_text"])
     assert "Provenienz" not in str(row["archivist_text"])
@@ -253,7 +253,7 @@ def test_build_row_archivist_text_excludes_member_visible_fields() -> None:
 
 def test_build_row_archivist_text_empty_without_sources() -> None:
     root = _root()
-    article = _article(physical_location=None, custom=())
+    article = _article(physical_location=None, custom=frozendict())
     row = indexer.build_row(article, _chain(root), cap_year=_CAP_YEAR)
     assert str(row["archivist_text"]).strip() == ""
 

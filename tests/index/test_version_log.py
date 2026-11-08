@@ -257,7 +257,7 @@ def test_what_changed_is_logged_as_the_files_say(
         collection_id=ROOT,
         lifecycle=Lifecycle.DRAFT,
         media=(files[0],),
-        custom=(("alt", "1"),),
+        custom=frozendict({"alt": "1"}),
     )
     articles.save(first, 0, changed_by="anna.k")
     articles.save(
@@ -265,7 +265,7 @@ def test_what_changed_is_logged_as_the_files_say(
             first,
             lifecycle=Lifecycle.PUBLISHED,
             media=tuple(files[1:]),
-            custom=tuple((name, name) for name in _NAMES),
+            custom=frozendict((name, name) for name in _NAMES),
         ),
         1,
         changed_by="ben.m",
@@ -290,7 +290,7 @@ def test_what_postgres_cannot_store_is_left_out_of_a_kept_name(
     articles.save(first, 0, changed_by="anna.k")
     plan = articles.add_media(FIRST, "pl\x00an.pdf", io.BytesIO(b"plan"))
     articles.save(
-        replace(first, media=(plan,), custom=(("Kis\x00te", "3"),)), 1, changed_by="ben.m"
+        replace(first, media=(plan,), custom=frozendict({"Kis\x00te": "3"})), 1, changed_by="ben.m"
     )
     articles.save(first, 2, changed_by="carla")
     refresh(store)

@@ -160,20 +160,20 @@ def _physical_article() -> Article:
         audience=Audience(AudienceTier.PUBLIC),
         ref_code="Foto-1955/007",
         physical_location="Magazin 2 / Regal B / Mappe 14",
-        custom=(("herkunft", "Familie Müller"),),
+        custom=frozendict({"herkunft": "Familie Müller"}),
     )
 
 
 def test_project_floors_archivist_only_fields_for_a_member() -> None:
     projected = project(Member(), _physical_article())
     assert projected.physical_location is None
-    assert projected.custom == ()
+    assert projected.custom == frozendict()
 
 
 def test_project_floors_archivist_only_fields_for_public() -> None:
     projected = project(Public(), _physical_article())
     assert projected.physical_location is None
-    assert projected.custom == ()
+    assert projected.custom == frozendict()
 
 
 def test_project_is_unchanged_for_an_archivist() -> None:
@@ -361,7 +361,7 @@ def test_visible_gives_a_member_a_floored_copy() -> None:
     got = visible(Member(()), _physical_article(), _chain())
     assert got is not None
     assert got.physical_location is None
-    assert got.custom == ()
+    assert got.custom == frozendict()
     assert got.title == "Zeltlager 1955"  # member-visible fields preserved
     assert got.ref_code == "Foto-1955/007"
 
@@ -370,7 +370,7 @@ def test_visible_gives_public_a_floored_copy() -> None:
     got = visible(Public(), _physical_article(), _chain())
     assert got is not None
     assert got.physical_location is None
-    assert got.custom == ()
+    assert got.custom == frozendict()
 
 
 def test_visible_gives_the_archivist_everything() -> None:

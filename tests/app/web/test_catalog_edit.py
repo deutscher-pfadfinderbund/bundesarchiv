@@ -221,7 +221,7 @@ def test_the_form_as_rendered_saves_every_other_value_unchanged(
         date=EdtfDate("1962-07"),
         creator="Kurt Meyer, Bonn",
         body="  Zwei\nZeilen  ",
-        custom=(("Quelle", "Nachlass, Teil 2"),),
+        custom=frozendict({"Quelle": "Nachlass, Teil 2"}),
         template=True,
     )
     version = corpus.articles.save(before, stored.version, changed_by="tester")
@@ -586,7 +586,7 @@ def test_every_card_field_seeds_from_the_stored_article() -> None:
         physical_location="Regal 3",
         body="Ein Text.",
         audience=Audience(tier=AudienceTier.GROUPS, groups=("vorstand", "archiv")),
-        custom=(("Fotograf", "Meyer"),),
+        custom=frozendict({"Fotograf": "Meyer"}),
     )
     assert _article_to_form_values(article) == {
         "ulid": _ULID,

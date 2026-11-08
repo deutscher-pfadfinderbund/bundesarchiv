@@ -311,20 +311,20 @@ def test_the_explicit_inherit_choice_drops_the_stored_audience() -> None:
 def test_custom_rows_round_trip() -> None:
     art = _parse(_post(custom_key=["Fotograf", "Auflage"], custom_value=["Meyer", "500"])).article
     assert art is not None
-    assert dict(art.custom) == {"Fotograf": "Meyer", "Auflage": "500"}
+    assert art.custom == {"Fotograf": "Meyer", "Auflage": "500"}
 
 
 def test_empty_custom_rows_are_dropped() -> None:
     art = _parse(_post(custom_key=["Fotograf", "", ""], custom_value=["Meyer", "", ""])).article
     assert art is not None
-    assert dict(art.custom) == {"Fotograf": "Meyer"}
+    assert art.custom == {"Fotograf": "Meyer"}
 
 
 def test_custom_value_empties_are_dropped_with_their_key() -> None:
     # A key with an empty value is an incomplete row → dropped (not stored as key→"").
     art = _parse(_post(custom_key=["Fotograf"], custom_value=[""])).article
     assert art is not None
-    assert art.custom == ()
+    assert art.custom == frozendict()
 
 
 def test_reserved_custom_key_is_a_field_error() -> None:
@@ -346,7 +346,7 @@ def test_a_repeated_custom_name_saves_nothing(keys: list[str]) -> None:
 def test_a_repeated_name_on_an_incomplete_row_is_no_repeat() -> None:
     art = _parse(_post(custom_key=["Fotograf", "Fotograf"], custom_value=["", "Meyer"])).article
     assert art is not None
-    assert dict(art.custom) == {"Fotograf": "Meyer"}
+    assert art.custom == {"Fotograf": "Meyer"}
 
 
 # --- expected_version rides the form ------------------------------------------------

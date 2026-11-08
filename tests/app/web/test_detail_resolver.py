@@ -29,7 +29,7 @@ def archive(make_corpus: Callable[[], Corpus]) -> Corpus:
             PUB_ULID,
             title="Sommerfahrt",
             physical_location="Regal 7",
-            custom=(("Bemerkung", "intern"),),
+            custom=frozendict({"Bemerkung": "intern"}),
         )
     )
     return corpus
@@ -52,7 +52,7 @@ def test_resolves_the_projected_article(archive: Corpus) -> None:
     assert res.article.title == "Sommerfahrt"
     assert res.is_archivist is True
     assert res.article.physical_location == "Regal 7"
-    assert res.article.custom == (("Bemerkung", "intern"),)
+    assert res.article.custom == frozendict({"Bemerkung": "intern"})
 
 
 def test_member_projection_floors_archivist_only_fields(archive: Corpus) -> None:
@@ -60,7 +60,7 @@ def test_member_projection_floors_archivist_only_fields(archive: Corpus) -> None
     assert res is not None
     assert res.is_archivist is False
     assert res.article.physical_location is None
-    assert res.article.custom == ()
+    assert res.article.custom == frozendict()
 
 
 def test_public_projection_floors_too(archive: Corpus) -> None:

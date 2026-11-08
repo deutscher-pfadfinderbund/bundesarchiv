@@ -259,7 +259,7 @@ def map_item(
         date=date,
         creator=_text(row["author"]),
         subject_place=_place(row["place"]),
-        custom=tuple((key, value.strip()) for key, value in custom.items() if value.strip()),
+        custom=frozendict((key, value.strip()) for key, value in custom.items() if value.strip()),
     )
     return MappedItem(
         legacy_id=row["id"],
@@ -291,7 +291,7 @@ def plan(
     unreadable = tuple(
         (item.legacy_id, template)
         for item in items
-        if (template := dict(item.article.custom).get(DATE_TEMPLATE_KEY)) is not None
+        if (template := item.article.custom.get(DATE_TEMPLATE_KEY)) is not None
     )
     unreadable_added = tuple(
         (item.legacy_id, row["pub_date"])

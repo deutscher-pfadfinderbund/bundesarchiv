@@ -292,7 +292,7 @@ def parse_audience(
 
 def _parse_custom(
     keys: Sequence[str], values: Sequence[str]
-) -> tuple[tuple[tuple[str, str], ...], str | None]:
+) -> tuple[frozendict[str, str], str | None]:
     rows: list[tuple[str, str]] = []
     for key, value in zip(keys, values, strict=False):
         name, val = key.strip(), value.strip()
@@ -303,14 +303,14 @@ def _parse_custom(
         # Round-trip through Article so the reserved-key collision + normalization is the SAME rule
         # the domain enforces (no second copy of the reserved-name set here).
         normalized = Article(
-            ulid=ULID("X"), title="x", collection_id=ULID("x"), custom=tuple(rows)
+            ulid=ULID("X"), title="x", collection_id=ULID("x"), custom=frozendict(rows)
         ).custom
     except ValueError:
-        return (), "Bezeichnung ist reserviert."
+        return frozendict(), "Bezeichnung ist reserviert."
     names = [name for name, _ in rows]
     repeated = next((name for i, name in enumerate(names) if name in names[:i]), None)
     if repeated is not None:
-        return (), f"Die Bezeichnung „{repeated}“ kommt doppelt vor."
+        return frozendict(), f"Die Bezeichnung „{repeated}“ kommt doppelt vor."
     return normalized, None
 
 

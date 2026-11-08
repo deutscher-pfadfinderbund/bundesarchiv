@@ -471,7 +471,7 @@ def _article_to_form_values(article: Article) -> dict[str, object]:
     for registered in FIELDS:
         if registered.control:
             values[registered.name] = registered.value_of(article)
-    values["custom_rows"] = list(article.custom)
+    values["custom_rows"] = list(article.custom.items())
     return values
 
 

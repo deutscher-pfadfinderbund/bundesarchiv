@@ -83,8 +83,7 @@ class RebuildReport:
 
 def _archivist_text(article: Article) -> str:
     """Custom keys are structure, not prose: only their values are indexed."""
-    custom_values = [value for _key, value in article.custom]
-    return " ".join([article.physical_location or "", *custom_values]).strip()
+    return " ".join([article.physical_location or "", *article.custom.values()]).strip()
 
 
 class _ContentRow(TypedDict):
