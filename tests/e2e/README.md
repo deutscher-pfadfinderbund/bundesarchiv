@@ -78,7 +78,9 @@ Renders the ref (in a throwaway worktree under `var/`, removed afterwards) and t
 tree, then prints each PNG that is `changed`, `new` or `missing` and exits 1 if any is. It is the
 proof for a refactor you claim is pixel-neutral. It then prints each state, mode and width whose
 computed-style fingerprint (`_styles.py`, at rest and with hover and focus forced) differs; that
-fails the run only with `--fail-on-style-diff`. The ref's render is cached per commit and
+fails the run only with `--fail-on-style-diff`. An element is compared by its place in the document,
+tag and pseudo-element; its class names are only the label in the report, so a look moved onto a
+new class with the same computed values does not differ. The ref's render is cached per commit and
 Playwright version under `var/gallery-diff/ref-cache/` (the 3 most recently used stay), so only
 the first diff against a commit pays for two full renders (~1 min); later ones render the tree
 alone.

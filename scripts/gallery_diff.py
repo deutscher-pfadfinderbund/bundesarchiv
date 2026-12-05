@@ -4,8 +4,9 @@ Usage: mise run test:gallery-diff [-- REF] [--fail-on-style-diff]      (REF defa
 
 The ref is checked out into a throwaway worktree under var/ (removed afterwards), both trees render
 with `pytest -m gallery`, and every PNG that is changed, new (only in the tree) or missing (only in
-the ref) is reported, then every computed-style fingerprint that differs. Exits 1 on any PNG
-difference; with --fail-on-style-diff, on any fingerprint difference too.
+the ref) is reported, then every computed-style fingerprint that differs (an element's class names
+are a label, not compared). Exits 1 on any PNG difference; with --fail-on-style-diff, on any
+fingerprint difference too.
 
 The ref's render is cached under var/gallery-diff/ref-cache/<commit>-pw<playwright>: a commit renders
 the same with the same browser build, so every diff against one main renders it once. Only the
@@ -14,10 +15,13 @@ KEEP most recently used renders stay.
 
 import argparse
 import importlib.metadata
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+from itertools import zip_longest
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -36,6 +40,13 @@ def render(cwd: Path, out: Path) -> None:
     if "pytest-xdist" in (cwd / "uv.lock").read_text():  # a ref from before xdist renders serially
         cmd += ["-n", "auto"]
     subprocess.run(cmd, cwd=cwd, env=env, check=True)  # noqa: S603 — fixed command
+
+
+def computed(line: str) -> str:
+    """A fingerprint line as compared: tag, pseudo-element and values. Its class names are only a
+    label: a consolidation that moves a look onto a new class must not count as a change."""
+    head, _, values = line.partition("|")
+    return re.sub(r"\.[^.:]*", "", head) + "|" + values
 
 
 def compare(ref: Path, tree: Path, *, fail_on_style_diff: bool = False) -> int:
@@ -62,9 +73,19 @@ def compare(ref: Path, tree: Path, *, fail_on_style_diff: bool = False) -> int:
     # Computed styles (tests/e2e/_styles.py): a change may move a value without moving a pixel. A
     # ref rendered before the fingerprint existed has none.
     styles = sorted(p.name for p in tree.glob("*.styles.json") if (ref / p.name).exists())
-    moved = [name for name in styles if (ref / name).read_text() != (tree / name).read_text()]
-    for name in moved:
-        print(f"styles    {name}")
+    moved = []
+    for name in styles:
+        ref_lines, tree_lines = (json.loads((side / name).read_text()) for side in (ref, tree))
+        differ = [
+            (a, b)
+            for key in ("rest", "forced")
+            for a, b in zip_longest(ref_lines[key], tree_lines[key], fillvalue="")
+            if computed(a) != computed(b)
+        ]
+        if differ:
+            moved.append(name)
+            first = " -> ".join(line.partition("|")[0] for line in differ[0])
+            print(f"styles    {name}  ({len(differ)} lines, first {first})")
     print(f"{len(styles)} style fingerprints, {len(moved)} differ")
     return int(bad > 0 or (fail_on_style_diff and bool(moved)))
 
