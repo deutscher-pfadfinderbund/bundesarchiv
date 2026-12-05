@@ -7,7 +7,7 @@ like. The argument for a fix belongs in the issue that graduates from here, not 
 **Entry format** (≤ 6 lines, no exceptions — a longer entry is two entries or a GitHub issue):
 
 ```
-### <n>. <title> — <Strong | Worth exploring | Speculative | in progress (Wn) | done>
+### <n>. <title> — <Strong | Worth exploring | Speculative | in progress (Wn)>
 - **Indicator:** <a count, a line number, a red-test count> (<date measured>)
 - **Evidence:** <file:symbol pointers; "accreted" or the ADR that made it intentional>
 - **Deletion test:** <what happens to complexity if the module/pattern goes away>
@@ -15,8 +15,9 @@ like. The argument for a fix belongs in the issue that graduates from here, not 
 ```
 
 The indicator is what makes a trend check re-measurement rather than vibes. Every audit re-measures
-every open entry, writes the new number with its date, and closes entries whose pattern is gone
-(`audit-architecture` skill, Maintenance duties).
+every open entry, writes the new number with its date, and deletes entries whose pattern is gone
+(`audit-architecture` skill, Maintenance duties): "I want the ledger entry to be deleted instead of
+"done". Git keeps the history, no need to keep noise." (owner, 2026-12-05)
 
 Source: the 2026-09-01 architecture review (two explorers: web layer, domain/persistence spine),
 migrated here from `ARCHITECTURE-CANDIDATES.local.md`. Numbering is that review's; new entries
@@ -46,7 +47,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `catalog.py:149-160`, `bulk_views.py`, `bulk.py`, `catalog_views.py:995-1009`; `vocab.py` in `app/web` is imported by a command and injected into `legacy.py`. Every pair is valid today, so the refusal branches never run.
 - **Deletion test:** free text deletes all 8 pair rules and both routes; `vocab` lists become suggestions. `media_type` still names Medienart and MIME type: rename one.
 - **2026-10-21:** Art becomes several independent questions (#72 folds in). The design waits on the archivists.
-- **2026-11-07 (#70):** `vocab.is_valid_pair` called at 3 sites in 2 modules (`catalog.py`, `bulk.py`; 6 before #70)
+- **2026-11-07:** `vocab.is_valid_pair` called at 3 sites in 2 modules (`catalog.py`, `bulk.py`), down from 6
 
 ## Packages
 
@@ -66,7 +67,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Indicator:** 6 labels in both `card.FIELDS` and `bulk.FIELDS`, a third time in `bulk.apply_field` (2026-10-01, W6)
 - **Evidence:** `card.py:138-293`, `bulk.py:61-71,153-168`, `ledger.py:39`, `browse_views.py:264,650`. Bite: `5c902a2`.
 - **Indicator 2026-10-21, partly better:** `card.LABELS` is one lookup (`reading.py`, `suggestions.py`); `bulk.FIELDS` and `ledger.COLUMNS` still restate labels.
-- **2026-11-07 (#70):** `bulk.FIELDS` reads `card.LABELS`; `ledger.COLUMNS` still restates labels.
+- **2026-11-07:** `bulk.FIELDS` reads `card.LABELS`; only `ledger.COLUMNS` still restates them.
 - **Sketch:** one label source both registries read; one rule for "Typ".
 
 ### 36. Group strings have no owner — Strong
@@ -188,12 +189,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `app/tasks.py:58-180`, `app/jobs.py:22-72` (mirror pass-throughs; `isinstance(remote, WebDavObjectStore)` at :67 leaks the adapter through the `ObjectStore` port), `app/articles.py:162-189` (typed `Thumbnail`/`PageText` flattened to str kwargs + lock strings)
 - **Deletion test:** moves for the mirror pass-throughs, concentrates for the enqueue wrappers
 - **Sketch:** `type Job = Reindex | ReindexSubtree | Thumbnail | PageText | MirrorPush | MirrorDelete`; `enqueue(job)` the one Procrastinate adapter call; `run(job, deps)` the one dispatch; tests assert `Job` values (ADR 0014's reference-job rule kept)
-
-### 69. The tus protocol adapter is private code inside `catalog_views` — done
-- **Indicator:** 2026-11-07, done: `web/tus.py` owns the grammar and the answers (171 lines); the tus routes in `catalog_views.py:815-860` are 46 lines of gate, read, staging, answer; 92 pure cases in `test_tus.py`, no client or corpus; the HTTP suite keeps one status per refusal a client sees and the deny-before-refusal rule. The double `_load_gated` was nginx's subrequest and the view: two requests, one call each. Before: 143 lines (`catalog_views.py:842-984`); ~35 header-shape cases in `test_chunked_upload.py:236-330`, each through `client_as` + corpus + HTTP; 0 direct tests of `_count`/`_tus_metadata` (2026-11-07)
-- **Evidence (pre-#69 lines):** `:905` a header refusal is revealed only after a `staging.status` lookup; `:897,993` each piece runs `_load_gated` twice (nginx `upload_gate` + the view). Protocol decisions and staging effects interleave in each view.
-- **Deletion test:** moves (own module) and concentrates (one pure decision)
-- **Sketch:** `web/tus.py`: `read(method, headers) -> Create | Append | Head | Delete | Refusal(status)`, `answer(response)` stamps `Tus-Resumable`; header tables run with no client or corpus. Second step after #64.
 
 ### 71. The EDTF format is parsed twice — Worth exploring
 - **Indicator:** 1 module outside `domain/edtf.py` still reads the format itself: `app/legacy.py` `_conflicts_with_columns` slices month and day by position (`value[5:7]`, `value[8:10]`), so a season `1962-22` reads as month 22 (2026-11-07; before: `app/web/vocab.py` too, 2 date regexes, its own season table and hand-written token logic, now 0)

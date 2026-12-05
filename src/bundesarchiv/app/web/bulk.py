@@ -28,10 +28,8 @@ def _keeps_document_type(_article: Article, _value: str) -> bool:
 
 @dataclass(frozen=True, slots=True)
 class BulkField:
-    """One bulk-editable field and its behaviour. ``value_input``: the POST name its value is sent
-    under. ``current`` reads the field off an Article. ``validate`` refuses a value against the
-    selected Articles (the German refusal) or accepts it (``None``). ``apply`` sets an accepted
-    value on one Article. ``display`` spells a raw value as a person reads it.
+    """One bulk-editable field. ``value_input`` names the POST input its value comes in under.
+    ``validate`` returns the German refusal of a value against the selected Articles, or ``None``.
     ``clears_document_type``: applying the value empties the Article's Dokumenttyp (spec §3)."""
 
     target: str
@@ -56,7 +54,6 @@ class BulkField:
         return self.display(value, chooser) if value.strip() else "(geleert)"
 
     def shown_current(self, article: Article, chooser: CollectionChooser) -> str:
-        """Empty when unset."""
         return self.display(self.current(article) or "", chooser)
 
 
@@ -86,7 +83,6 @@ def _media_type_clears(article: Article, value: str) -> bool:
 
 
 def _with_media_type(article: Article, value: str) -> Article:
-    """Clears the Dokumenttyp the new Medienart does not admit, never leaving an invalid pair."""
     return replace(
         article,
         media_type=trim_or_none(value),
@@ -180,8 +176,8 @@ FIELDS: tuple[BulkField, ...] = (
 BY_TARGET: Mapping[str, BulkField] = {f.target: f for f in FIELDS}
 
 
-#: The Feld ``<select>``'s options as (value, caption, widget): the placeholder first (empty,
-#: server-rejected with "Bitte ein Feld wählen.", no widget), then every field in spec §1 order.
+#: The Feld ``<select>``'s (value, caption, widget) options: the placeholder, which the server
+#: refuses and which shows no widget, then ``FIELDS``.
 _FIELD_OPTIONS: tuple[tuple[str, str, str], ...] = (
     ("", "Feld wählen", ""),
     *((f.target, f.label, f.value_input) for f in FIELDS),
