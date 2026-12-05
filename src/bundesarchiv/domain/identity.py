@@ -58,7 +58,8 @@ def is_valid_ulid(value: object) -> TypeGuard[ULID]:
     if not isinstance(value, str):
         return False
     try:
-        _ulid.ULID.from_str(value)
+        parsed = _ulid.ULID.from_str(value)
     except ValueError:
         return False
-    return True
+    # python-ulid also parses spellings it never prints, such as lowercase.
+    return str(parsed) == value
