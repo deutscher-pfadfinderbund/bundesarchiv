@@ -62,7 +62,7 @@
   /* the frame (register row 3); dark never fills with ink (DESIGN.md Buttons) */
   :where(.button, .primary),
   ::file-selector-button {
-    padding: var(--space-1) var(--space-3);
+    padding: var(--pad-control-block) var(--pad-control-inline);
     background: var(--ground);
     border: var(--line-width) solid var(--ink);
   }
@@ -81,7 +81,7 @@
   }
   /* inline text, or in a toolbar an icon control (that family gives it the hit area) */
   button.link {
-    padding-block: var(--space-1);
+    padding-block: var(--pad-control-block);
   }
   button.link:hover {
     text-decoration: underline;
@@ -104,7 +104,7 @@
     font: var(--field-font, var(--type-meta));
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
-    padding: var(--space-1) var(--space-2);
+    padding: var(--pad-control-block) var(--pad-control-inline);
   }
   :is(textarea, select, input):focus-visible {
     border-color: var(--ink);
@@ -115,13 +115,13 @@
     border-collapse: collapse;
   }
   th {
-    padding: 0 var(--space-5) var(--space-3) 0;
+    padding: 0 var(--gap-group) var(--pad-cell) 0;
     font: var(--type-label);
     color: var(--ink-2);
     text-align: start;
   }
   td {
-    padding: var(--space-3) var(--space-5) var(--space-3) 0;
+    padding: var(--pad-cell) var(--gap-group) var(--pad-cell) 0;
     vertical-align: baseline;
   }
   tbody tr + tr {
@@ -154,12 +154,12 @@
   :where(.stack) {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--gap-stack);
   }
   :where(.row, .wrap-row) {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--gap-row);
   }
   :where(.wrap-row) {
     flex-wrap: wrap;
@@ -204,7 +204,7 @@
     display: var(--field-display, inline-flex);
     flex-direction: column;
     grid-template-rows: var(--field-rows, none);
-    gap: var(--space-1);
+    gap: var(--gap-label);
   }
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
@@ -229,7 +229,7 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--gap-row);
   }
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
@@ -265,6 +265,14 @@
     min-width: var(--_icon-hit);
     min-height: var(--_icon-hit);
   }
+  /* the hit area overhangs the header by its slack around the 24px icon, so the × sits on the
+     title's line and at the sheet's edge */
+  .pane .pane-close {
+    --_overhang: calc((1.5rem - var(--_icon-hit)) / 2);
+    align-self: center;
+    margin-block: var(--_overhang);
+    margin-inline-end: var(--_overhang);
+  }
   /* quiet until the pointer is on it; disabled, it is no false affordance (Q6) */
   :where(
     [role="toolbar"] > :is(a:not(.button), button.link),
@@ -299,7 +307,7 @@
   /* ---- add — "+ …" adds one more of its kind: text, no frame ---- */
   .add {
     align-self: start; /* one more row of its kind, not a bar: it keeps its own width in a stack */
-    padding: var(--space-1) 0;
+    padding: var(--pad-control-block) 0;
     font: var(--type-meta);
     cursor: pointer;
   }
@@ -316,7 +324,7 @@
 
   /* ---- register-row — the whole row is the link; only the label underlines (rows 6, 20) ---- */
   .register-row {
-    gap: var(--space-4);
+    gap: var(--gap-group);
     align-items: baseline;
     padding-block: var(--space-2);
     text-decoration: none;
@@ -422,7 +430,7 @@
   }
   .resume > h2 {
     display: inline;
-    margin-inline-end: var(--space-2);
+    margin-inline-end: var(--gap-row);
     font: inherit;
   }
   .resume > ul {
@@ -497,8 +505,8 @@
     grid-template-columns: var(--file-row-thumb) minmax(0, var(--measure-query)) auto;
     grid-template-rows: auto auto 1fr;
     align-items: start;
-    gap: var(--space-2) var(--space-5);
-    padding-block: var(--space-3);
+    gap: var(--space-2) var(--gap-group);
+    padding-block: var(--pad-cell);
   }
   .file-row > .media-tile {
     grid-row: 1 / -1;
@@ -508,7 +516,6 @@
     grid-column: 2;
   }
   .file-row-name {
-    gap: var(--space-1) var(--space-3);
     align-items: baseline;
     min-inline-size: 0;
     overflow-wrap: anywhere;
@@ -524,7 +531,7 @@
   }
   @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
     .file-row {
-      --file-row-thumb: var(--space-10);
+      --file-row-thumb: var(--space-24); /* a thumb width on the scale: no measure names it */
       grid-template-columns: var(--file-row-thumb) minmax(0, 1fr);
       grid-template-rows: auto;
     }
@@ -548,10 +555,10 @@
   }
   /* biome-ignore lint/style/noDescendingSpecificity: hidden, the input takes the clip's margin */
   .upload input[type="file"] {
-    margin-inline-start: var(--space-2);
+    margin-inline-start: var(--gap-row);
   }
   .upload ::file-selector-button {
-    margin-inline-end: var(--space-2);
+    margin-inline-end: var(--gap-row);
   }
 
   /* ---- note — a quiet annotation touching its label or heading ("intern") ---- */
@@ -572,7 +579,7 @@
     }
   }
   .hint > .help {
-    margin-inline-start: var(--space-2);
+    margin-inline-start: var(--gap-row);
   }
 
   /* ---- title-field — no frame: the edge under it is the hover and the focus signal ---- */
@@ -627,12 +634,12 @@
   .crumbs a + a::before {
     content: "›" / "";
     display: inline-block;
-    margin-inline: var(--space-2);
+    margin-inline: var(--gap-row);
   }
 
   /* ---- section-head — a heading over its section; at most one aside touches it ---- */
   .section-head {
-    gap: var(--space-2) var(--space-5);
+    column-gap: var(--gap-group);
     align-items: baseline;
   }
   .section-head-aside {
@@ -649,7 +656,7 @@
 
   /* ---- conflict notice — it outranks everything around it (register rows 5, 15) ---- */
   .conflict-notice {
-    gap: var(--space-1);
+    gap: var(--gap-label);
     padding-block-start: var(--space-3);
     border-block-start: var(--state-border) solid var(--error);
     font: var(--type-meta);
@@ -671,7 +678,7 @@
   }
   .record-meta-actions {
     --control-height: var(--touch-target-compact);
-    gap: var(--space-3) var(--space-5);
+    column-gap: var(--gap-group);
   }
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
@@ -705,16 +712,19 @@
     /* re-declared: the row's knob must not reach into a panel. Never `initial`: for a custom
        property that is guaranteed-invalid, so each consumer would fall back to its own default. */
     --control-height: var(--touch-target-compact);
-    /* re-declared too, so a nested panel starts from this default, not its host's */
-    --panel-padding: var(--space-2);
     --ground: var(--page-ground);
     --ink: var(--page-ink);
     --ink-2: var(--page-ink-2);
-    padding: var(--panel-padding);
+    padding: var(--pad-panel);
     list-style: none;
     background: var(--ground);
     color: var(--ink);
     border: var(--line-width) solid var(--ink);
+  }
+  /* the entry lists: each entry brings its own padding */
+  ul.menu[popover],
+  .autocomplete-list {
+    padding: var(--space-2);
   }
 
   /* ---- panel entry — a family (component rule 4): one entry of a floating panel ---- */
@@ -798,7 +808,7 @@
 
   /* ---- menu: a button that opens a list of actions (the form margin's "Mehr …") ---- */
   .menu-button {
-    padding-block: var(--space-1);
+    padding-block: var(--pad-control-block);
     text-underline-offset: var(--underline-offset);
   }
   .menu-button:hover {
@@ -838,14 +848,14 @@
     align-items: center;
     width: 100%;
     text-align: start;
-    padding: var(--space-1) var(--space-2);
+    padding: var(--pad-control-block) var(--pad-control-inline);
     white-space: nowrap;
     color: var(--ink);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (.checks) */
   .menu li > a {
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--gap-group);
   }
 
   /* ---- split-button — one action and its rarer siblings in one frame ---- */
@@ -891,7 +901,7 @@
     display: inline;
   }
   .byline dt {
-    margin-inline-end: var(--space-2);
+    margin-inline-end: var(--gap-row);
     color: var(--ink-2);
   }
   /* a run of links: every item but the last holds a tighter dot in its end margin, so a wrapped
@@ -927,7 +937,7 @@
 
   /* ---- autocomplete-list — what a field suggests for what is typed (combobox.js) ---- */
   .autocomplete-list [role="option"] {
-    padding: var(--space-1) var(--space-2);
+    padding: var(--pad-control-block) var(--pad-control-inline);
     overflow-wrap: anywhere;
     cursor: pointer;
   }
@@ -948,7 +958,7 @@
   }
   /* a grouped list: each group's kind in a start column; too narrow, the options wrap under it */
   .autocomplete-group {
-    gap: 0 var(--space-3);
+    row-gap: 0;
     align-items: baseline; /* the kind sits on its first option's baseline */
   }
   .autocomplete-group + .autocomplete-group,
@@ -957,7 +967,7 @@
   }
   .autocomplete-kind {
     flex: 0 0 6rem; /* the kind column: "Schlagworte" in the label type, one structural size */
-    padding-inline-start: var(--space-2); /* on the options' text edge */
+    padding-inline-start: var(--pad-control-inline); /* on the options' text edge */
     font: var(--type-label);
     color: var(--ink-2);
   }
@@ -967,14 +977,13 @@
 
   /* ---- popover — the surface a help button opens: a <dl> of example · meaning ---- */
   .popover {
-    --panel-padding: var(--space-4) var(--space-5);
     max-inline-size: 28rem; /* the panel's reading width — one structural size, no token fits */
     font: var(--type-meta);
   }
   .popover dl {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: var(--space-1) var(--space-5);
+    gap: var(--gap-label) var(--gap-group);
   }
   .popover dt {
     font: var(--type-mono);
@@ -982,7 +991,6 @@
 
   /* ---- toolpanel — one action's own small panel (components/toolpanel_cancel) ---- */
   .toolpanel {
-    --panel-padding: var(--space-5);
     inline-size: var(--measure-query);
     max-inline-size: min(100%, 100vw - 2 * var(--gutter)); /* the page gutter, also on S */
   }
@@ -997,7 +1005,7 @@
     }
   }
   .toolpanel > * + * {
-    margin-block-start: var(--space-5);
+    margin-block-start: var(--gap-group);
   }
   .toolpanel > .field {
     --field-display: flex;
@@ -1007,12 +1015,7 @@
     min-inline-size: var(--measure-menu);
   }
   .toolpanel > ul label {
-    gap: var(--space-3);
     font: var(--type-meta);
-  }
-  /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
-  .checks a {
-    gap: var(--space-3);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a crumb */
   .checks a::before {
@@ -1026,7 +1029,7 @@
   }
   /* the head over one list of the phone's "Filter" fold: which slot its entries set */
   .toolpanel > .toolpanel-head {
-    margin-block-start: var(--space-3);
+    margin-block-start: var(--gap-stack);
     font: var(--type-label);
     color: var(--ink-2);
   }
@@ -1034,7 +1037,7 @@
     margin-block-start: 0;
   }
   .toolpanel > .toolpanel-head + ul {
-    margin-block-start: var(--space-1);
+    margin-block-start: var(--gap-label);
   }
   /* the checkbox's UA margin would stand the entry taller than the panel's other controls (C8) */
   .toolpanel > ul label > input {
@@ -1084,7 +1087,7 @@
   }
   .ledger td.title > .byline {
     --byline-font: var(--type-meta);
-    margin-block-start: var(--space-1);
+    margin-block-start: var(--gap-label);
   }
   .ledger td.fact {
     font: var(--type-meta);
@@ -1141,7 +1144,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      padding-block: var(--space-3);
+      padding-block: var(--pad-cell);
     }
     .ledger td {
       width: auto;
@@ -1150,7 +1153,7 @@
     }
     .ledger td.title {
       flex-basis: 100%;
-      padding-block-end: var(--space-1);
+      padding-block-end: var(--gap-label);
     }
     .ledger td.fact {
       min-width: 0;
@@ -1161,7 +1164,7 @@
     }
     .ledger td.fact:not(:empty) ~ td.fact:not(:empty)::before {
       content: "·" / "";
-      margin-inline: var(--space-2);
+      margin-inline: var(--gap-row);
     }
     .ledger td.select {
       display: none;
@@ -1175,7 +1178,7 @@
 
   /* ---- pager: a step that cannot move yet stays, in Faint and the same type ---- */
   .pager {
-    gap: var(--space-2) var(--space-5);
+    column-gap: var(--gap-group);
     align-items: baseline;
     container-type: inline-size;
     justify-content: flex-end;
@@ -1187,7 +1190,7 @@
   }
   /* the steps and the range: one group, so the row wraps between its two parts only */
   .pager-steps {
-    gap: var(--space-5);
+    gap: var(--gap-group);
     align-items: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell's link */
@@ -1243,7 +1246,7 @@
     text-align: center;
   }
   .empty-state > p {
-    margin-block-end: var(--space-1);
+    margin-block-end: var(--gap-label);
     font: var(--type-title);
   }
   .empty-state > p + p {
@@ -1258,13 +1261,12 @@
   }
   .reading > li {
     --byline-font: var(--type-meta);
-    gap: var(--space-1);
+    gap: var(--gap-label);
   }
   .reading > li + li {
     margin-block-start: var(--space-6);
   }
   .reading-title {
-    gap: var(--space-1) var(--space-3);
     align-items: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
@@ -1288,14 +1290,14 @@
 
   /* ---- view-switch — the hit count and the two views of one search ---- */
   .view-switch {
-    gap: var(--space-2) var(--space-5);
+    column-gap: var(--gap-group);
     font: var(--type-meta);
     color: var(--ink-2);
   }
   /* in the tool row it holds the start; the next tool sits as far off as the switch's own parts */
   [role="toolbar"] > .view-switch {
     margin-inline-end: auto;
-    padding-inline-end: calc(var(--space-5) - var(--space-2));
+    padding-inline-end: calc(var(--gap-group) - var(--gap-row));
   }
   .view-switch > nav {
     gap: var(--space-4);
