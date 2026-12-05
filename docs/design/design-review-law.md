@@ -247,9 +247,9 @@ only it:
   `--ink-quietest`, `--faint`, `--edge` — and removes others; component CSS changes only where a
   component itself changed.)
 - **A mode is a token remap.** Light/dark exist today (`light-dark()` per
-  role). A **high-contrast mode** is the planned third: a
-  `@media (prefers-contrast: more)` block remapping the same roles (harder
-  secondary ink, a stronger edge, thicker lines) — zero component changes.
+  role). **More contrast** is the third: a `@media (prefers-contrast: more)` block
+  in `tokens.css` remapping the same roles (darker quiet inks, edges in ink, a darker
+  hairline) — zero component changes.
   Windows forced-colors is respected by not fighting system colors.
 - The seed line is gone with the violet world: the monochrome roles carry no hue. A sibling DPB
   service that wants its own colour adds it through the role layer, never in components.

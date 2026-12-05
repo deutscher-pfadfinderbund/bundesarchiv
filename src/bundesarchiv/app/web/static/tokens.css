@@ -119,6 +119,15 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
   }
+  /* the viewer asked for more contrast: every text 7:1 or better, edges in ink */
+  @media (prefers-contrast: more) {
+    :root {
+      --page-ink-quiet: light-dark(#333, #d0d0d0);
+      --page-ink-quietest: light-dark(#595959, #a0a0a0);
+      --page-rule: light-dark(#8f8f8f, #6e6e6e);
+      --page-edge: var(--page-ink);
+    }
+  }
   /* S (DESIGN.md): the Title and the gutter step down; they follow the viewport, not a container */
   @media (width < 40rem) {
     :root {
