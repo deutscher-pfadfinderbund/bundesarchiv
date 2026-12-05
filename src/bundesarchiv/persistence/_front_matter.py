@@ -98,8 +98,8 @@ def _load(ulid: ULID, block: list[str]) -> dict[str, Any]:
     try:
         front_matter = yaml.load("\n".join(block), Loader=yaml.CSafeLoader)
     except (yaml.YAMLError, RecursionError) as exc:
-        # RecursionError is NOT a yaml.YAMLError subclass: deeply-nested flow collections
-        # (a corrupt/hostile README) blow the stack inside the loader — contain it too.
+        # RecursionError is NOT a yaml.YAMLError subclass: deeply nested collections (a corrupt or
+        # hostile README) blow the stack inside a loader built on libyaml before 0.2.6.
         raise UnreadableReadme(f"{ulid}: README front-matter is not valid YAML: {exc}") from exc
     if not isinstance(front_matter, dict):
         raise UnreadableReadme(f"{ulid}: README front-matter is not a mapping")

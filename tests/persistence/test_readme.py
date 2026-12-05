@@ -301,8 +301,8 @@ from bundesarchiv.persistence.errors import ArchiveError
 def decode():
     try:
         readme.decode("x", text)
-    except ArchiveError as exc:
-        print("ArchiveError", type(exc.__cause__).__name__)
+    except ArchiveError:
+        print("ArchiveError")
 
 text = sys.stdin.read()
 threading.stack_size(512 * 1024)
@@ -313,10 +313,10 @@ thread.join()
 
 
 def test_deeply_nested_front_matter_surfaces_as_archive_error() -> None:
-    # Corrupt or hostile nesting surfaces as ArchiveError. Past the loader's stack it raises
-    # RecursionError, which is not a YAMLError subclass. On the main thread's stack that takes ~50k
-    # levels and seconds of scanning; a small thread stack overflows within ~2k. In a subprocess,
-    # so a crash on that stack fails this test and never the test process.
+    # Corrupt or hostile nesting surfaces as ArchiveError, whatever the loader raises: libyaml from
+    # 0.2.6 refuses past 1000 levels, an older one overflows the stack with RecursionError. A small
+    # thread stack overflows within ~2k levels, the main thread's only after ~50k and seconds of
+    # scanning. In a subprocess, so a crash on that stack fails this test and never the test process.
     nested = "---\nkey: " + "{" * 600 + "\n---\nbody"
     with pytest.raises(ArchiveError):
         readme.decode(ID_X, nested)
@@ -330,9 +330,7 @@ def test_deeply_nested_front_matter_surfaces_as_archive_error() -> None:
         text=True,
         check=False,
     )
-    assert (result.returncode, result.stdout.split()) == (0, ["ArchiveError", "RecursionError"]), (
-        result.stderr
-    )
+    assert (result.returncode, result.stdout.split()) == (0, ["ArchiveError"]), result.stderr
 
 
 # --- date / creator / subject_place -----------------------------------------------------------
