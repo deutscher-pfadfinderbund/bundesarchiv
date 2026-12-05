@@ -410,10 +410,6 @@
     flex-direction: column;
     gap: var(--space-3);
   }
-  /* a paragraph in these stacks keeps its paragraph margin on top of the gap */
-  :is(.frame main, .frame main > form, .form-sheet > div section, .column form) > p {
-    margin-block: 1em;
-  }
   .frame main {
     grid-column: main;
     min-width: 0;
