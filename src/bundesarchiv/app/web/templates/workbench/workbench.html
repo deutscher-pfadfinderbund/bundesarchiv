@@ -14,7 +14,15 @@ The workbench page. A plain GET renders it whole; an HX-Request GET renders only
 {% block body %}
 {% include "workbench/_search_field.html" %}
 {% include "workbench/_hit_count.html" with total=total only %}
-<div class="frame">
+{% comment %}Type-to-search (spec §5) sits on the frame around #results, so it exists exactly where
+its target does and outlives each swap: htmx keeps the `changed` memory on the trigger's element,
+and a fresh one would search again on the next keyup. It listens on the sentence's q input, sends the
+whole search form (q plus the active-filter inputs, GH #21) and pushes the URL. Submit is not bound:
+Enter navigates.{% endcomment %}
+<div class="frame"
+     hx-get="{% url 'workbench' %}" hx-target="#results" hx-swap="outerHTML"
+     hx-include="[role=search] input" hx-push-url="true"
+     hx-trigger="keyup changed delay:400ms from:input[name=q]">
   {% include "workbench/_results.html" %}
   {% if pane %}{% include "workbench/_pane.html" %}{% endif %}
 </div>

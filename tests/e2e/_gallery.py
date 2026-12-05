@@ -110,9 +110,7 @@ def _reach_suggestions_marked(path: str) -> Callable[[Page, str, CorpusHandles],
             # request class only after it
             expect(page).to_have_url(re.compile(r"[?&]q=lager(&|$)"))
             expect(results).not_to_have_class(re.compile(r"\bhtmx-request\b"))
-        # no keyup: the first one after a swap searches the list again (htmx re-arms `changed`
-        # on the new #results)
-        page.keyboard.down("ArrowDown")
+        page.keyboard.press("ArrowDown")
         expect(page.locator(".autocomplete-list [role='option']").first).to_have_attribute(
             "aria-selected", "true"
         )

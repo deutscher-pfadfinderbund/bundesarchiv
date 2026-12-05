@@ -14,8 +14,8 @@ Params (all optional; an empty value renders less):
 The header is one control row: its controls share layouts.css's --control-height (law C8).
 
 The search form is plain HTML, a GET to the workbench from every screen. Type-to-search lives on
-#results (workbench/_results.html), the region it swaps: an hx-target here would abort on every
-screen without #results.
+the frame around #results (workbench/workbench.html), the region it swaps: an hx-target here would
+abort on every screen without #results.
 {% endcomment %}
 {% if not without_search %}
 <form role="search" method="get" action="{% url 'workbench' %}">
