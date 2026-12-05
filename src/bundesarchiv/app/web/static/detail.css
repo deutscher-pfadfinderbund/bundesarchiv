@@ -8,7 +8,7 @@
     padding: var(--space-8) var(--gutter);
   }
   .article-page > article {
-    gap: var(--space-8);
+    gap: var(--gap-block);
   }
   /* inside the head the stack owns every gap: its parts read as one block */
   .article-page > article > header {
@@ -174,7 +174,7 @@
     & figcaption {
       display: flex;
       justify-content: center;
-      gap: var(--space-4);
+      gap: var(--gap-group);
       padding: var(--space-3) 0;
       font: var(--type-meta);
       & > span {
@@ -239,7 +239,7 @@
   /* ---- the files after the cover: rows of equal height. media.js sets each figure's --r and marks
      the row [data-justified]; without it the rows end ragged. ---- */
   .media-rows h2 {
-    margin-block-end: var(--space-3);
+    margin-block-end: var(--gap-stack);
     font: var(--type-subhead);
   }
   .media-rows > div {

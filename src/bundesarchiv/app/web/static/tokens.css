@@ -57,6 +57,7 @@
     --type-control: 600 0.95rem / 1 var(--font-body); /* the pager's steps */
     --underline-offset: 0.2em;
 
+    /* The scale: --space-n is n × 4px. A component reads a step only for a named exception. */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -65,8 +66,21 @@
     --space-6: 1.5rem;
     --space-7: 1.75rem;
     --space-8: 2rem;
-    --space-9: 3rem;
     --space-10: 5.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Space by owner: what components read */
+    --pad-control-block: var(--space-1); /* inside a button, a field, a panel entry */
+    --pad-control-inline: var(--space-3);
+    --pad-cell: var(--space-3); /* a table cell, a list row */
+    --pad-panel: var(--space-4); /* a menu, a popover, a tool panel, the pane's sheet */
+    --pad-page: var(--space-6); /* above a page's content; inline, the --gutter */
+    --gap-label: var(--space-1); /* a label or a title to the line it heads */
+    --gap-row: var(--space-2); /* items side by side: the .row and .wrap-row default */
+    --gap-stack: var(--space-3); /* items one above the other: the .stack default */
+    --gap-group: var(--space-4); /* groups side by side within a row */
+    --gap-block: var(--space-8); /* blocks on a page */
 
     /* Named non-spacing dimensions (C5). Square corners everywhere: no radius token. */
     --touch-target: 2.75rem; /* small tap targets (remove ✕, close ✕); a control in no row */
@@ -78,7 +92,7 @@
     --motion-fade: 0.18s; /* the lightbox's fade and its image morph */
     --in-flight-opacity: 0.6; /* a region dimmed while its HTMX request is under way */
     --measure: 80rem; /* the page grid: the header and a page share its measure and gutter */
-    --gutter: var(--space-9);
+    --gutter: var(--space-12);
     /* the inline padding that puts a full-width band's content on the page grid */
     --page-inset: max(var(--gutter), (100% - var(--measure)) / 2 + var(--gutter));
     --measure-prose: 65ch; /* the reading measure: running text and captions */

@@ -34,7 +34,7 @@
     /* starts at its widest, so setting a filter wraps the sentence instead of narrowing the field */
     flex: 1 1 var(--measure-query);
     max-inline-size: var(--search-field-max, var(--measure-query));
-    padding: var(--search-field-pad, var(--space-1) var(--space-2));
+    padding: var(--search-field-pad, var(--pad-control-block) var(--space-2));
     font: inherit;
     /* what was typed is content, in ink; the sentence around it and the placeholder stay quieter */
     color: var(--ink);
@@ -134,7 +134,7 @@
 
   /* ---- the tool row's selection tools (owner 2026-09-30): they fill the row's start ---- */
   .bulk {
-    gap: var(--space-2) var(--space-4);
+    column-gap: var(--gap-group);
     flex: 1;
     font: var(--type-meta);
   }
@@ -182,10 +182,10 @@
   }
   .pane > div {
     position: sticky;
-    top: var(--space-4); /* nothing sticky stands above it: the frame's own gap */
+    top: var(--gap-group); /* nothing sticky stands above it: the frame's own gap */
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
-    padding: var(--space-4);
+    padding: var(--pad-panel);
   }
   /* the sheet's own column gap is the one unit through header, toolbar and meta */
   .pane header {
@@ -225,7 +225,7 @@
   }
   .pane li p {
     gap: 0 var(--space-3);
-    margin-top: var(--space-1);
+    margin-top: var(--gap-label);
     font: var(--type-meta);
     color: var(--ink-2);
   }
@@ -235,7 +235,7 @@
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   body > header {
     --control-height: var(--touch-target-compact);
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-3) var(--gap-group);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
     /* above any sticky element its panels drop over (the scale: --z-* in tokens.css) */
@@ -256,7 +256,7 @@
     display: flex;
     margin-block-start: auto;
     justify-content: flex-end;
-    padding: var(--space-8) var(--page-inset);
+    padding: var(--gap-block) var(--page-inset);
   }
   /* the wordmark: the ONE place a display face has character (owner 2026-08-07) */
   .wordmark {
@@ -313,7 +313,7 @@
     display: grid;
     grid-template-columns: [main] minmax(0, 1fr);
     align-items: start;
-    gap: var(--space-4);
+    gap: var(--gap-group);
     /* on the page grid, like the header (body > header): the list starts where the wordmark starts */
     padding: var(--space-4) var(--page-inset);
   }
@@ -341,11 +341,11 @@
        fourth track beside a row-spanning area; 15rem, the narrowest, still fits three at M (~900px) */
     grid-template-columns: repeat(
         auto-fit,
-        minmax(min(max(15rem, (100% - 2 * var(--space-8)) / 3), 100%), 1fr)
+        minmax(min(max(15rem, (100% - 2 * var(--gap-block)) / 3), 100%), 1fr)
       );
     align-items: start;
-    gap: var(--space-8);
-    padding: var(--space-6) var(--page-inset) var(--space-8);
+    gap: var(--gap-block);
+    padding: var(--pad-page) var(--page-inset) var(--gap-block);
   }
   .start > [data-span="all"] {
     grid-column: 1 / -1;
@@ -369,7 +369,7 @@
     display: grid;
     /* a ~24-character Collection name in the entry face beside its count; no token measures a tile */
     grid-template-columns: repeat(auto-fit, minmax(min(32ch, 100%), 1fr));
-    column-gap: var(--space-8);
+    column-gap: var(--gap-block);
   }
 
   .tiles[data-rows] {
@@ -388,7 +388,7 @@
 
   /* ---- the Feld chooser's place: under what precedes it ---- */
   .chooser {
-    margin-top: var(--space-3);
+    margin-top: var(--gap-stack);
   }
 
   /* ---- the preview pane's place: the frame's second column ---- */
@@ -407,7 +407,7 @@
     width: 100%;
     max-width: var(--column-width);
     margin: 0 auto;
-    padding: var(--space-6) var(--space-4) var(--space-8);
+    padding: var(--pad-page) var(--space-4) var(--gap-block);
   }
   .column.narrow {
     --column-width: 34rem;
@@ -432,7 +432,7 @@
     margin-block-end: var(--space-6);
   }
   .column > .section-head {
-    margin-block: var(--space-7) var(--space-3);
+    margin-block: var(--space-7) var(--gap-stack);
   }
   /* the record's place over the question (a3 loeschen.html) */
   .column > .crumbs {
@@ -461,12 +461,12 @@
   /* ---- dev login page stub (dev.py) ---- */
   .stub {
     max-width: 40rem; /* dev-only reading width — one structural size, no token fits */
-    margin: var(--space-6) auto;
+    margin: var(--pad-page) auto;
     padding: 0 var(--space-4);
   }
   .stub h1 {
     font: var(--type-display);
-    margin-block-end: var(--space-3);
+    margin-block-end: var(--gap-stack);
   }
   .stub p {
     margin-block: 1em;
@@ -494,11 +494,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "lead" "meta" "body";
-    gap: var(--space-8);
+    gap: var(--gap-block);
     width: 100%;
     max-width: var(--measure);
     margin: 0 auto;
-    padding: var(--space-6) var(--gutter) var(--space-8);
+    padding: var(--pad-page) var(--gutter) var(--gap-block);
   }
   .form-sheet > header {
     grid-area: lead;
@@ -507,7 +507,7 @@
     grid-area: meta;
   }
   .form-sheet > div {
-    gap: var(--space-8);
+    gap: var(--gap-block);
     grid-area: body;
     min-width: 0;
     container-type: inline-size;
@@ -537,10 +537,10 @@
     display: grid;
     grid-template-columns: repeat(
         auto-fill,
-        minmax(max(min(100%, var(--column-min)), calc((100% - var(--space-8)) / 2)), 1fr)
+        minmax(max(min(100%, var(--column-min)), calc((100% - var(--gap-block)) / 2)), 1fr)
       );
     align-items: start;
-    gap: var(--space-6) var(--space-8);
+    gap: var(--space-6) var(--gap-block);
   }
   .field-grid > [data-span="all"] {
     grid-column: 1 / -1;
@@ -552,7 +552,7 @@
     --field-display: grid;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
-    gap: var(--space-4) var(--space-5);
+    gap: var(--gap-group) var(--space-5);
   }
   .pairs > .field {
     --field-rows: subgrid;
