@@ -22,7 +22,6 @@
   :where(input, select, textarea, button) {
     font: inherit;
     color: inherit;
-    letter-spacing: inherit;
   }
   ::placeholder {
     color: var(--ink-2);
@@ -41,7 +40,6 @@
 
   :where(summary) {
     cursor: pointer;
-    font: var(--type-label);
     color: var(--ink-2);
   }
 
@@ -50,8 +48,7 @@
   ::file-selector-button {
     --button-hover: light-dark(var(--ink), var(--page-lift));
     --button-hover-ink: light-dark(var(--ground), var(--ink));
-    display: inline-block;
-    /* an inline-block a.button stretched past its line box does not centre as a <button> does */
+    /* an a.button stretched past its line box does not centre as a <button> does */
     align-content: center;
     font: var(--type-meta);
     padding: 0;
@@ -90,7 +87,6 @@
     text-decoration: underline;
   }
   button.link:disabled {
-    color: var(--ink-2);
     cursor: default;
     text-decoration: none;
   }
@@ -109,9 +105,6 @@
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
     padding: var(--space-1) var(--space-2);
-  }
-  input[type="file"] {
-    font: var(--type-meta);
   }
   :is(textarea, select, input):focus-visible {
     border-color: var(--ink);
@@ -254,11 +247,6 @@
   [role="toolbar"] {
     --hit-fallback: var(--touch-target-compact);
     justify-content: var(--toolbar-justify, normal);
-  }
-  /* a mutating action is its own <form>, inline in the row; :not([popover]), or a display rule
-     would show a closed panel */
-  .actions form:not([popover]) {
-    display: inline;
   }
   [role="toolbar"] > a:not(.button) {
     font: var(--type-meta);
@@ -466,14 +454,11 @@
   /* sizes="auto" keeps the picture from sizing itself (the browser contains its size): its width
      is the box's, up to the width attribute, its largest version's own pixels */
   .media-tile-thumb {
-    display: block;
     max-inline-size: 100%;
     block-size: auto;
     border: var(--line-width) solid var(--edge);
   }
   .media-tile-placeholder > svg {
-    display: block;
-    inline-size: auto;
     block-size: auto;
     max-inline-size: 100%;
   }
@@ -580,7 +565,6 @@
 
   /* ---- help — the ⓘ at the end of a hint; the hint owns its look and the space before it ---- */
   .help {
-    font: inherit;
     color: inherit;
   }
   @supports (anchor-name: --anchor-probe) and
@@ -806,7 +790,6 @@
     }
     .autocomplete-list {
       position-anchor: --suggest;
-      inset: auto;
       inset-block: anchor(end) var(--space-2);
       inset-inline: anchor(start) anchor(end);
       inline-size: auto;
@@ -862,10 +845,6 @@
     padding: var(--space-1) var(--space-2);
     white-space: nowrap;
     color: var(--ink);
-  }
-  /* an entry that POSTs is a line, even in an .actions row */
-  .menu li > form.menu-form {
-    display: block;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (ul:not(.menu)) */
   .menu li > a {
@@ -1185,7 +1164,6 @@
       padding-block-end: var(--space-1);
     }
     .ledger td:not(.title, .select) {
-      flex: 0 1 auto;
       min-width: 0;
       font: var(--type-meta);
     }

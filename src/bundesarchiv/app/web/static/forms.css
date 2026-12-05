@@ -21,10 +21,6 @@
   .column footer > button {
     white-space: normal;
   }
-
-  .column > .conflict-notice {
-    margin-bottom: var(--space-6);
-  }
 }
 
 @layer components {

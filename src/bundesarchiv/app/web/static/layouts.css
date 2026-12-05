@@ -62,9 +62,7 @@
   /* a slot is one unit, "in" and the dot inside it: "in" never ends a line alone and no line
      starts with a dot (it trails the slot before it) */
   .search-sentence-slots > div {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-2);
+    --row-align: baseline;
   }
   .search-sentence-slots > div:has(~ div)::after {
     content: "·";
@@ -119,7 +117,6 @@
     }
     /* "Filter" holds the folded slots' lists: between the gutters, scrolling in the room left */
     .search-sentence-more > .toolpanel {
-      inline-size: auto;
       inset-inline: var(--gutter);
       inset-block-end: var(--gutter);
       align-self: start;

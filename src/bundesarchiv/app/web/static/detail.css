@@ -78,7 +78,6 @@
       overlay var(--motion-fade) allow-discrete,
       display var(--motion-fade) allow-discrete;
     &[open] {
-      display: block;
       opacity: 1;
       @starting-style {
         opacity: 0;
