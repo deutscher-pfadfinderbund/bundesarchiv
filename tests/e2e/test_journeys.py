@@ -149,7 +149,7 @@ _COUNT_HTMX_JS = """() => {
     });
 }"""
 
-#: Just past the type-to-search debounce on #results, run on the fake clock: a debounced request
+#: Just past the type-to-search debounce, run on the fake clock: a debounced request
 #: WOULD have fired; the assertions are on the request counter above.
 _PAST_SEARCH_DEBOUNCE_MS = 450
 
@@ -398,6 +398,21 @@ def test_the_count_rides_the_pager_and_a_live_swap_announces_it(
     assert page.evaluate("() => document.querySelector('#hit-count').__probe") == "same-node", (
         "the count's aria-live node was replaced by the swap — announcements die silently"
     )
+
+
+def test_a_key_that_changes_no_text_does_not_search_again(
+    archivist_page: Page, live_workbench: str
+) -> None:
+    page = archivist_page
+    page.clock.install()
+    page.goto(live_workbench + LIST)
+    page.locator('input[name="q"]').press_sequentially("Sommerfahrt")
+    expect(page.locator(".pager")).to_contain_text("1\N{EN DASH}1 von 1")
+    expect(page.locator("#results")).not_to_have_class(re.compile(r"\bhtmx-request\b"))
+    page.evaluate(_COUNT_HTMX_JS)
+    page.keyboard.press("ArrowDown")
+    page.clock.run_for(_PAST_SEARCH_DEBOUNCE_MS)
+    assert page.evaluate("() => window.__requests") == []
 
 
 def test_the_way_back_keeps_the_lists_filters(archivist_page: Page, live_workbench: str) -> None:
@@ -1693,8 +1708,8 @@ def test_bulk_enhancement_survives_a_history_restore(
     # ...and the enhancement is WIRED again: a fresh tick moves the live count
     page.check(f'input[name="selection"][value="{e2e_corpus.published_ulid}"]')
     expect(page.get_by_text("1 ausgewählt")).to_be_visible()
-    # the TYPE-TO-SEARCH enhancement has to survive the same restore: it lives on #results (the
-    # region it swaps), which the restore replaces, so the new #results must be processed (H.8).
+    # the TYPE-TO-SEARCH enhancement has to survive the same restore: it lives on the frame around
+    # #results, which the restore replaces, so the new frame must be processed (H.8).
     page.locator('input[name="q"]').press_sequentially("Herbstlager")
     page.wait_for_url("**q=Herbstlager**")
     expect(page.get_by_text("Herbstlager 1963")).to_be_visible()

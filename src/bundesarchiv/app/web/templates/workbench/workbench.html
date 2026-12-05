@@ -14,7 +14,12 @@ The workbench page. A plain GET renders it whole; an HX-Request GET renders only
 {% block body %}
 {% include "workbench/_search_field.html" %}
 {% include "workbench/_hit_count.html" with total=total only %}
-<div class="frame">
+{% comment %}Type-to-search sits on the frame, not on #results: htmx keeps the `changed` memory on the
+trigger's element, and a swapped-in one would search again on the next keyup.{% endcomment %}
+<div class="frame"
+     hx-get="{% url 'workbench' %}" hx-target="#results" hx-swap="outerHTML"
+     hx-include="[role=search] input" hx-push-url="true"
+     hx-trigger="keyup changed delay:400ms from:input[name=q]">
   {% include "workbench/_results.html" %}
   {% if pane %}{% include "workbench/_pane.html" %}{% endif %}
 </div>
