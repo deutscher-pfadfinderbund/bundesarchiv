@@ -232,9 +232,12 @@ trapezoid register tab lapsed with the square-corner ruling.
    outranks components, so a descendant selector is a silent override of any
    component that happens to sit inside. This is C4 made enforceable:
    components own the inside.
+
+**C15 to C18 are proposals, not binding.** Recorded 2026-11-21 beside the owner's decisions of
+that day; the owner holds them until a consolidation has happened (2026-12-05).
+
 15. **Write only the difference** (the "Inherit first" principle of `design-system.md` as a
-   cascade rule; 15 to 18 recorded 2026-11-21 with the owner's decisions of that day, owner
-   may veto). Before a declaration, ask what the element gets without it: from its parent,
+   cascade rule). Before a declaration, ask what the element gets without it: from its parent,
    the elements layer, its family. A voice (a type role and an ink tier) is set once, on the
    root of the region that speaks it; a part declares only where it differs.
 16. **An undo is a defect in a default.** A declaration that only cancels one of our own
@@ -247,8 +250,8 @@ trapezoid register tab lapsed with the square-corner ruling.
 18. **A declaration must bite, and consolidation is its own wave.** Every new declaration
    changes a computed value in at least one gallery state; otherwise it goes, or the state
    that needs it joins the gallery. Merging restated CSS is a wave of its own that only
-   deletes and merges; its gate is a gallery diff of zero differing PNGs and zero differing
-   style fingerprints (`mise run test:gallery-diff`).
+   deletes and merges; its writer runs `mise run test:gallery-diff -- <ref>
+   --fail-on-style-diff` and reports zero differing PNGs and zero differing style fingerprints.
 
 ## Themability law (owner, 2026-08-06)
 

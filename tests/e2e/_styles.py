@@ -1,6 +1,6 @@
-"""A computed-style fingerprint of a page: the check for a wave that claims to change no look
-(design-review-law C18). ``render_state`` writes it beside each gallery state's screenshots, and
-``scripts/gallery_diff.py`` reports the states whose fingerprint differs between two refs.
+"""A computed-style fingerprint of a page: the check for a change that claims to move no look.
+``render_state`` writes it beside each gallery screenshot, and ``scripts/gallery_diff.py`` reports
+the ones whose fingerprint differs between two refs.
 """
 
 from playwright.sync_api import BrowserContext, Page

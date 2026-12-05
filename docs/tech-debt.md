@@ -23,7 +23,7 @@ Source: the 2026-09-01 architecture review (two explorers: web layer, domain/per
 migrated here from `ARCHITECTURE-CANDIDATES.local.md`. Numbering is that review's; new entries
 continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are in the evidence lines);
 #64–76 from the 2026-11-07 deepening review (web layer and spine scouts, weighted to the work since 2026-10-01).
-#77–79 from the 2026-11-21 stylesheet analysis and the owner's decisions of that day (design-review-law C1, C3, C5, C15 to C18).
+#77–79 from the 2026-11-21 stylesheet analysis and the owner's decisions of that day (design-review-law C1, C3, C5).
 
 ## Domain language
 
@@ -275,11 +275,11 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Indicator:** 31 `margin: 0`; 26 rules restating the quiet voice (meta or label type with `--ink-2`); 6 rules stripping the button frame for 23 of 48 `<button>`s; 56 hand-written stacks and wrap-rows; 12 hover-underline rules (2026-11-21)
 - **Evidence:** `components.css` elements layer (`:where(button, a.button)`, no margin reset), `button.link`, `.remove`, `.theme-toggle`, `.add`, `.help`, `.menu-button`; the mock's `system.css` elements layer and `.stack`; accreted, one component section per task
 - **Deletion test:** a component declares only its difference; the six undo blocks, most margin resets and the per-component flex bundles go
-- **Sketch:** law C1 and C15 to C17: a bare `button` is text and `.button` frames; one margin reset; a voice set once per region; stack, wrap-row and page grid as classes. One consolidation wave each (C18)
+- **Sketch:** law C1: a bare `button` is text and `.button` frames; stack, wrap-row and page grid as classes. Proposed, not binding (C15, C16): one margin reset, a voice set once per region. One consolidation wave each
 
 ### 78. Literals and control sizes the amended C5 refuses — Worth exploring
 - **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); every control padded in `rem` (2026-11-21, after nine values became tokens the same day)
-- **Evidence:** `layouts.css` `.form-sheet`, `.field-grid`; `components.css` `.file-row`, `ul.menu[popover]`, `.toolpanel:has(> ul)`; `detail.css` `.lightbox`; the elements layer's button and field padding; `design-system.md` "Tokens" lists `--space-9`, `--space-10`, `--gap-*`, `--pad-row` and `--measure-title`, which `tokens.css` lacks
+- **Evidence:** `detail.css` `--_row-height`; the elements layer's button and field padding (`components.css`); `design-system.md` "Tokens" lists `--gap-*` and `--pad-row`, which `tokens.css` lacks
 - **Deletion test:** the comments defending a literal go; a control in a larger type role needs no padding knob (`--search-field-pad`)
 - **Sketch:** port the mock's tokens the app uses twice; control padding, gap and icon size in `em`
 
