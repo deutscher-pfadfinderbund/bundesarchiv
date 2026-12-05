@@ -228,7 +228,7 @@
   /* header row: Signatur tab + Titel side by side, ✕ at the end. The sheet's own column gap is the
      ONE unit through header → toolbar → meta. */
   .pane header {
-    --row-gap: var(--space-2) var(--space-3);
+    --row-gap: var(--space-3);
     --row-align: baseline;
   }
   .pane header h2 {
@@ -267,7 +267,6 @@
   }
   .pane li p {
     --row-gap: 0 var(--space-3);
-    --row-align: normal;
     margin-top: var(--space-1);
     font: var(--type-meta);
     color: var(--ink-2);
@@ -371,12 +370,6 @@
     padding: var(--space-4) var(--page-inset);
   }
 
-  /* the workbench's bulk form repeats the stack of the work column it sits in */
-  .frame main > form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
   .frame main {
     grid-column: main;
     min-width: 0;
@@ -514,12 +507,6 @@
   .column header {
     --row-gap: var(--space-2) var(--space-3);
     margin-bottom: var(--space-6);
-  }
-  .column header > span {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
   }
   /* a confirm page names WHICH record: the quoted title next to its Signatur mark */
   .column header strong {

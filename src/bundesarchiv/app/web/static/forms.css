@@ -3,13 +3,6 @@
    per-group fills, no card shadows; that flatness is load-bearing. */
 
 @layer compositions {
-  /* the standalone forms (Collection, delete confirm) are near-empty: their fields are the focal point */
-  .column.narrow form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
   /* fields fill the column. The display is a knob on the column, not a declaration on the field, so
      the Feld chooser can still hide its unchosen widgets here. */
   .column {

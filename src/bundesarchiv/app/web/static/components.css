@@ -788,7 +788,6 @@
   .c-sig {
     display: inline-flex;
     align-items: baseline;
-    gap: var(--space-2);
     max-width: 100%;
     font: var(--type-mono);
     font-variant-numeric: tabular-nums;
@@ -1426,7 +1425,6 @@
      switch marks its view */
   .pager-sizes {
     --row-gap: var(--space-4);
-    --row-align: normal;
   }
   .pager-sizes > [aria-current] {
     color: var(--ink);
@@ -1498,7 +1496,6 @@
   }
   .view-switch > nav {
     --row-gap: var(--space-4);
-    --row-align: normal;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
   .view-switch a {
