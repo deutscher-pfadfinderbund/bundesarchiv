@@ -11,8 +11,8 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
 {% block header %}{% include "workbench/_header.html" %}{% endblock %}
 {% block body %}
 <main id="content" class="article-page">
-  <article aria-labelledby="article-title">
-    <header>
+  <article class="stack" aria-labelledby="article-title">
+    <header class="stack">
       <div class="record-head">
         <nav class="crumbs" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
         {% if last_change or is_archivist %}
@@ -77,7 +77,7 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
       <p class="byline">{% if ref_code %}<data value="{{ ref_code }}">{{ ref_code }}</data>{% endif %}{% if doc_type %}<span>{{ doc_type }}</span>{% endif %}{% if date %}<span>{% for part in date %}{% if not forloop.first %} – {% endif %}{% if part.datetime %}<time datetime="{{ part.datetime }}">{{ part.text }}</time>{% else %}{{ part.text }}{% endif %}{% endfor %}</span>{% endif %}{% if place %}<span>{{ place }}</span>{% endif %}{% if creator %}<span>von {{ creator }}</span>{% endif %}</p>
       {% endif %}
       {% if body_paragraphs %}
-      <div class="prose">{% for paragraph in body_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div>
+      <div class="stack prose">{% for paragraph in body_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div>
       {% endif %}
       {% comment %}The labelled facts stay in the head, before the media: they are the record's
       context, which the files need to be read.{% endcomment %}

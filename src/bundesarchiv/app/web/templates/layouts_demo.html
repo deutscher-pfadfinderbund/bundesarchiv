@@ -64,7 +64,7 @@ the demo. {% endcomment %}
 <div class="frame">
 
   {% comment %} Main column: the ledger, then the pager that holds the count. {% endcomment %}
-  <main>
+  <main class="stack">
     {% include "components/ledger.html" with ledger=ledger bulk=False only %}
     {% include "components/pagination.html" with pager=pager only %}
   </main>

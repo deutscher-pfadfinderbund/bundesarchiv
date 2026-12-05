@@ -331,6 +331,7 @@ inventory.
 | Door | `.door` | `workbench/door` | `layouts.css` door | proposed |
 | Dev stub | `.stub` | `dev.py` (the dev realm's login page, ADR 0025) | `layouts.css` dev stub | proposed |
 | Back link | `.back` | none: no template emits it | `layouts.css` back link | proposed |
+| Stack | `.stack` | the work column and its bulk form, the pane, the start page's areas, the form sheet's lead, body and sections, the article and its head, the record margin, the conflict notice, a Lesesaal hit | `components.css` layouts | proposed |
 
 
 ### Roles

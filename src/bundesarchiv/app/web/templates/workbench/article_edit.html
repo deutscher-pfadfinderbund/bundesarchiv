@@ -20,7 +20,7 @@ save gets HX-Redirect.{% endcomment %}
 <div id="form-region">
 <main id="content" class="form-sheet">
 
-  <header>
+  <header class="stack">
     <nav class="crumbs" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
     {% include "workbench/_field_title.html" with field=card_fields.lead.0 form="edit-form" novalidate=True only %}
   </header>
@@ -28,7 +28,7 @@ save gets HX-Redirect.{% endcomment %}
   {% comment %}The margin: the record's state, its Status and audience, then the actions. Speichern is
   the form's FIRST submit button in tree order, so implicit submission (Enter) fires it; it applies
   the Status (a1 round 4). The publish refusal is the server's (catalog_views._handle_edit_post).{% endcomment %}
-  <aside class="record-meta" aria-label="Status und Aktionen">
+  <aside class="stack record-meta" aria-label="Status und Aktionen">
     {% if conflict %}
     {% include "components/conflict_notice.html" with what="Eintrag" rows=conflict_rows only %}
     {% endif %}
@@ -48,7 +48,7 @@ save gets HX-Redirect.{% endcomment %}
     </div>
   </aside>
 
-  <div>
+  <div class="stack">
   {% comment %}#edit-form closes BEFORE Medien: #media-drawer must hold real <form> children
   and forms cannot nest, so every control outside it rides its single POST via form=. Its swap
   triple must stay NOT :inherited — the two GET enhancements inside answer with their own partials,
@@ -60,26 +60,26 @@ save gets HX-Redirect.{% endcomment %}
     {% csrf_token %}
     <input type="hidden" id="expected-version" name="expected_version" value="{{ version }}">
 
-    <section aria-labelledby="h-core">
+    <section class="stack" aria-labelledby="h-core">
       <header class="section-head"><h2 id="h-core">Kerndaten</h2></header>
       <div class="field-grid">{% for field in card_fields.core %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     {% comment %}The section heading IS the Beschreibung's label (aria-labelledby), never both (Q2).{% endcomment %}
     {% with field=card_fields.description.0 base="field-body" %}
-    <section aria-labelledby="field-body-label">
+    <section class="stack" aria-labelledby="field-body-label">
       <header class="section-head"><h2 id="field-body-label">{{ field.label }}</h2></header>
       <div class="field"><textarea id="{{ field.control_id }}" name="{{ field.name }}" rows="6" {% include "workbench/_field_aria.html" %}>{{ field.value }}</textarea>
         {% include "workbench/_field_saved.html" %}</div>
     </section>
     {% endwith %}
 
-    <section aria-labelledby="h-filing">
+    <section class="stack" aria-labelledby="h-filing">
       <header class="section-head"><h2 id="h-filing">Einordnung</h2></header>
       <div class="field-grid">{% for field in card_fields.filing %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
-    <section aria-labelledby="h-provenance">
+    <section class="stack" aria-labelledby="h-provenance">
       <header class="section-head"><h2 id="h-provenance">Herkunft</h2></header>
       <div class="field-grid">{% for field in card_fields.provenance %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
@@ -94,7 +94,7 @@ save gets HX-Redirect.{% endcomment %}
     swap selector must resolve where it fires. The hidden forms are siblings inside the
     section (forms cannot nest), so a swap delivers fresh forms for the current rows. The include
     carries the unsaved captions too, so a swap shows them back unsaved.{% endcomment %}
-    <section id="media-drawer" aria-labelledby="h-media"
+    <section class="stack" id="media-drawer" aria-labelledby="h-media"
              hx-target:inherited="#media-drawer" hx-select:inherited="#media-drawer"
              hx-swap:inherited="outerHTML"
              hx-include:inherited="#expected-version, #media-drawer input[form=edit-form]" hx-select-oob:inherited="#expected-version">
@@ -196,7 +196,7 @@ save gets HX-Redirect.{% endcomment %}
     </section>
 
     {% comment %}Weitere Angaben (the custom bag): the escape hatch.{% endcomment %}
-    <section id="custom-bag" aria-labelledby="h-more">
+    <section class="stack" id="custom-bag" aria-labelledby="h-more">
       <header class="section-head"><h2 id="h-more">Weitere Angaben <span class="note">intern</span></h2></header>
       {% if errors.custom %}<p class="error" role="alert">{{ errors.custom }}</p>{% endif %}
       {% for key, val in values.custom_rows %}

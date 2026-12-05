@@ -223,8 +223,8 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <aside class="record-meta" aria-label="Status und Aktionen">
-      <div class="conflict-notice" role="alert">
+    <aside class="stack record-meta" aria-label="Status und Aktionen">
+      <div class="stack conflict-notice" role="alert">
         <p class="conflict-notice-head">Inzwischen geändert</p>
         <p>Ein anderer Bearbeiter hat diesen Eintrag gespeichert, während du ihn bearbeitet hast. Prüfe <a href="#demo-date-conflict-{{ mode }}">Datierung</a> und speichere erneut.</p>
       </div>
@@ -260,7 +260,7 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <aside class="record-meta" aria-label="Status und Aktionen">
+    <aside class="stack record-meta" aria-label="Status und Aktionen">
       <p class="record-meta-state">Neuer Eintrag</p>
       <p class="record-meta-line">Wird als Entwurf angelegt; die übrigen Angaben folgen danach.</p>
       <div class="record-meta-actions">

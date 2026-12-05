@@ -22,7 +22,7 @@ new count into its surviving aria-live node (the pager shows it; the node announ
 {% comment %}Type-to-search (spec §5) sits on the region it swaps, so it exists exactly where its
 target does. It listens on the sentence's q input, sends the whole search form (q plus the
 active-filter inputs, GH #21) and pushes the URL. Submit is not bound: Enter navigates.{% endcomment %}
-<main id="results"
+<main id="results" class="stack"
       hx-get="{% url 'workbench' %}" hx-target="this" hx-swap="outerHTML"
       hx-include="[role=search] input" hx-push-url="true"
       hx-trigger="keyup changed delay:400ms from:input[name=q]">

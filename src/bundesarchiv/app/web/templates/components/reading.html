@@ -6,7 +6,7 @@ escaped; its loop stays on one line because the whitespace between runs is the f
 {% endcomment %}
 <ol class="reading">
   {% for row in rows %}
-  <li>
+  <li class="stack">
     <p class="reading-title">
       <a href="{{ row.href }}">{{ row.title }}</a>
       {% include "components/mark_lifecycle.html" with draft=row.draft template=row.template only %}

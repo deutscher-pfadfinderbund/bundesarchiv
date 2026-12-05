@@ -157,6 +157,18 @@
    COMPONENTS — named structures (atoms/molecules with real anatomy).
    ============================================================ */
 @layer components {
+  /* ---- layouts — a component composes them in its template (class="stack record-meta") and
+     sets only their knobs. In :where() (law C13), so every component outranks them. Each knob is
+     declared on the layout itself, not read with a fallback, so a nested layout starts from its own
+     default instead of its parent's setting. ---- */
+  /* stack — blocks one above the other. Knob: --stack-gap. */
+  :where(.stack) {
+    --stack-gap: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap);
+  }
+
   /* ---- control rows (law C8): a row sets --control-height once and every interactive child
      consumes it, so equal heights hold by construction. Outside a row --hit-fallback decides, and
      outside that the control keeps its content height. A bare <a> or <p> in a row cannot use
@@ -730,9 +742,7 @@
      open. It outranks everything around it: the heavy rule and a red subhead (rows 5, 15), then a
      quiet sentence. ---- */
   .conflict-notice {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    --stack-gap: var(--space-1);
     padding-block-start: var(--space-3);
     border-block-start: var(--state-border) solid var(--error);
     font: var(--type-meta);
@@ -746,11 +756,6 @@
   /* ---- record-meta — the form's margin: the conflict notice, the record's Status and audience,
      then the actions. Parts: .record-meta-state (the page's state in words, the create step),
      .record-meta-line (a quiet sentence), .record-meta-actions (Speichern first). ---- */
-  .record-meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
   /* Gruppen means something only at the GROUPS rung */
   .record-meta:not(:has(option[value="groups"]:checked)) > .field[data-shows-with="groups"] {
     --field-display: none;
@@ -1496,9 +1501,7 @@
   }
   .reading > li {
     --byline-font: var(--type-meta);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    --stack-gap: var(--space-1);
   }
   .reading > li + li {
     margin-block-start: var(--space-6);

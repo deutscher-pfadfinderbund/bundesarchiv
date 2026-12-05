@@ -229,9 +229,6 @@
   .pane > div {
     position: sticky;
     top: var(--space-4); /* nothing sticky stands above it: the frame's own gap */
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
     padding: var(--space-4);
@@ -265,11 +262,6 @@
     color: var(--ink-2);
   }
   /* media list — cover first (ADR 0015); no media shows one hollow placeholder */
-  .pane ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
   .pane li {
     min-width: 0;
   }
@@ -401,10 +393,7 @@
     padding: var(--space-4) var(--page-inset);
   }
 
-  /* the work column: a vertical stack, whatever the screen puts in it. The workbench's bulk form
-     repeats the stack of the column it sits in, so ONE rule serves both. DIRECT child only (law
-     C14). */
-  .frame main,
+  /* the workbench's bulk form repeats the stack of the work column it sits in */
   .frame main > form {
     display: flex;
     flex-direction: column;
@@ -452,11 +441,6 @@
     --search-field-pad: var(--space-4) var(--space-5);
     --search-field-basis: 0;
     --edge: var(--ink);
-  }
-  .start > section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
   }
   @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
     .start > [data-absent~="s"] {
@@ -642,20 +626,15 @@
   }
   .form-sheet > header {
     grid-area: lead;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
   }
   .form-sheet > aside {
     grid-area: meta;
   }
   .form-sheet > div {
+    --stack-gap: var(--space-8);
     grid-area: body;
     min-width: 0;
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
   }
   /* the form takes part in submission, not in layout: its sections are the body's stack items */
   .form-sheet > div > form {
@@ -663,9 +642,7 @@
     display: contents;
   }
   .form-sheet > div section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+    --stack-gap: var(--space-4);
   }
   @media (width >= 80rem) /* space budget L (design-system.md): the margin takes a side column */ {
     .form-sheet {

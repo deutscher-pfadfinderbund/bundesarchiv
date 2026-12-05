@@ -6,7 +6,7 @@ goes through the gated /media routes. Below the pane switch (layouts.css) the pa
 The layout demo includes this file too.
 {% endcomment %}
 <aside class="pane" aria-label="Vorschau">
-  <div>
+  <div class="stack">
     <header>
       {% include "components/ref_code_tab.html" with ref_code=pane.ref_code only %}
       <h2>{{ pane.title }}</h2>
@@ -23,7 +23,7 @@ The layout demo includes this file too.
     </p>
     {% endif %}
     {% if pane.media %}
-    <ul>
+    <ul class="stack">
       {% for m in pane.media %}
       <li>
         {% include "components/media_tile.html" with file=m only %}
