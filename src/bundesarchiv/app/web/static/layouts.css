@@ -27,7 +27,7 @@
     /* the containing block for its menus' panels (law C12) */
     position: relative;
     font: var(--type-query);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   /* the start page sets these knobs for its large search */
   .search-sentence-field {
@@ -70,7 +70,7 @@
   }
   /* an open slot is quieter: a context, it re-points the ink its button reads */
   .search-sentence-slots > .is-minor {
-    --ink: var(--ink-2);
+    --ink: var(--ink-quiet);
   }
   .search-sentence .is-set > a {
     color: var(--ink);
@@ -87,7 +87,7 @@
     }
   }
   :is(.search-sentence-add, .search-sentence-more) {
-    --ink: var(--ink-2);
+    --ink: var(--ink-quiet);
     padding-inline-start: var(--space-3);
   }
   .search-sentence-more {
@@ -151,7 +151,7 @@
     }
   }
   .bulk > [role="status"] {
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* ---- Feld chooser — exactly one value widget shows, the select's :checked option's, with no
@@ -203,7 +203,7 @@
   }
   .pane .meta span + span::before {
     content: " · ";
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   /* media list — cover first (ADR 0015); no media shows one hollow placeholder */
   .pane li {
@@ -222,7 +222,7 @@
     gap: 0 var(--space-3);
     margin-top: var(--gap-label);
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 }
 
@@ -239,7 +239,7 @@
     padding: var(--space-3) var(--page-inset);
     --ground: var(--band-ground);
     --ink: var(--band-ink);
-    --ink-2: var(--band-ink-2);
+    --ink-quiet: var(--band-ink-quiet);
     background: var(--ground);
     color: var(--ink);
     border-bottom: var(--line-width) solid var(--band-edge);
@@ -447,7 +447,7 @@
   /* the look for the plain paragraph only: this layer sits above the components', so an
      unnarrowed rule would outrank a classed paragraph's own role (C13) */
   .column > p:not([class]) {
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .column > p:not([class]) > strong {
     color: var(--ink);
@@ -465,7 +465,7 @@
   }
   .stub p {
     margin-block: 1em;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* ==== THE PANE SWITCH: an open pane adds the frame's second column; the defaults above are

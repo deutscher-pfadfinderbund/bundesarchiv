@@ -34,9 +34,9 @@
           "#ffffff"
         ]
       },
-      "secondary-ink": {
+      "quiet-ink": {
         "role": "neutral",
-        "displayName": "Secondary Ink",
+        "displayName": "Quiet Ink",
         "canonical": "light-dark(#595959, #a0a0a0)",
         "tonalRamp": [
           "#0b0b0b",
@@ -49,10 +49,10 @@
           "#ffffff"
         ]
       },
-      "quiet-ink": {
+      "quietest-ink": {
         "role": "neutral",
-        "displayName": "Quiet Ink",
-        "canonical": "light-dark(#767676, #7c7c7c)",
+        "displayName": "Quietest Ink",
+        "canonical": "light-dark(#767676, #797979)",
         "tonalRamp": [
           "#0b0b0b",
           "#262626",
@@ -139,9 +139,9 @@
           "#ffffff"
         ]
       },
-      "band-secondary-ink": {
+      "band-quiet-ink": {
         "role": "neutral",
-        "displayName": "Band Secondary Ink",
+        "displayName": "Band Quiet Ink",
         "canonical": "light-dark(#b3b3b3, #a0a0a0)",
         "tonalRamp": [
           "#0b0b0b",
@@ -173,51 +173,47 @@
     "typographyMeta": {
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "The top bar's Bundesarchiv only."
+        "purpose": "The top bar's Bundesarchiv only; serif small caps 600, 22/28."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Page h1: article title, start heading; the edit form's title field."
-      },
-      "heading": {
-        "displayName": "Heading",
-        "purpose": "Section h2."
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "The page h1: the article title, the start heading; serif 700, 48/52 (S 32/36)."
       },
       "subhead": {
         "displayName": "Subhead",
-        "purpose": "Secondary sections; a title in a side column."
-      },
-      "entry": {
-        "displayName": "Entry",
-        "purpose": "The lead of a list row."
+        "purpose": "Section heads (the form's sections, onward lists); serif 700, 22/28."
       },
       "query": {
         "displayName": "Query",
-        "purpose": "The search sentence and large search field."
+        "purpose": "The search sentence and the large search field; sans 400, 22/28 (S 18/24)."
+      },
+      "entry": {
+        "displayName": "Entry",
+        "purpose": "The lead of a list row; sans 400, 18/24."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The sans title of a section head or a card; pager steps; sans 600, 16/24."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text; prose <= 65ch."
-      },
-      "control": {
-        "displayName": "Control",
-        "purpose": "Pager steps (600, 0.95rem); buttons themselves use the meta face."
+        "purpose": "Running text, inputs; prose at most 65ch; sans 400, 16/24."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Asides (.register-aside), column heads, crumbs, hints; also buttons and field text. 0.85rem in the shipped tokens."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Field and fact labels, marks; mixed case, 0.85rem."
-      },
-      "note": {
-        "displayName": "Note",
-        "purpose": "A quiet annotation touching its label or heading ('intern')."
+        "purpose": "Asides, column heads, crumbs, hints, field and fact labels, buttons; mixed case; sans 400, 14/20."
       },
       "data": {
         "displayName": "Data",
-        "purpose": "Counts, dates, Signaturen in columns; tabular. 0.85rem, or 0.78rem as the register figure and lead."
+        "purpose": "Dates, Signaturen, counts standing in a column; mono 400, 14/20, tabular."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "An annotation touching its label or heading ('intern'); sans 400, 12/16."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "A count beside a label; mono 400, 12/16, tabular."
       }
     },
     "shadows": [],
@@ -244,7 +240,7 @@
       "refersTo": "button-primary",
       "description": "The one committing action per surface (Speichern, Anlegen, Suchen). Meta type, one compact control height (2rem). Dark: outlined in ink, hover lifts to #262626.",
       "html": "<button class=\"ds-btn-primary\">Speichern</button>",
-      "css": ".ds-btn-primary { font: 400 0.85rem/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.75rem; display: inline-block; align-content: center; color: #fff; background: #000; border: 1px solid #000; border-radius: 0; cursor: pointer; white-space: nowrap; } .ds-btn-primary:hover { color: #000; background: #fff; } .ds-btn-primary:focus-visible { outline: 3px solid #000; outline-offset: 3px; }"
+      "css": ".ds-btn-primary { font: 400 0.875rem/1.25rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.75rem; display: inline-block; align-content: center; color: #fff; background: #000; border: 1px solid #000; border-radius: 0; cursor: pointer; white-space: nowrap; } .ds-btn-primary:hover { color: #000; background: #fff; } .ds-btn-primary:focus-visible { outline: 3px solid #000; outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
@@ -252,7 +248,7 @@
       "refersTo": "button-secondary",
       "description": "Outline button for a second action; same compact height; hover fills with ink (light).",
       "html": "<button class=\"ds-btn\">Bearbeiten</button>",
-      "css": ".ds-btn { font: 400 0.85rem/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.75rem; display: inline-block; align-content: center; color: #000; background: #fff; border: 1px solid #000; border-radius: 0; cursor: pointer; white-space: nowrap; } .ds-btn:hover { color: #fff; background: #000; } .ds-btn:focus-visible { outline: 3px solid #000; outline-offset: 3px; }"
+      "css": ".ds-btn { font: 400 0.875rem/1.25rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.75rem; display: inline-block; align-content: center; color: #000; background: #fff; border: 1px solid #000; border-radius: 0; cursor: pointer; white-space: nowrap; } .ds-btn:hover { color: #fff; background: #000; } .ds-btn:focus-visible { outline: 3px solid #000; outline-offset: 3px; }"
     },
     {
       "name": "Field",
@@ -260,7 +256,7 @@
       "refersTo": "field-input",
       "description": "Label over a framed control; required '*' and the quiet note 'intern' ride the label line.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Standort <span class=\"ds-note\">intern</span></span><input value=\"Bund -- Zeitschrift -- Die Kompassnadel\"></label>",
-      "css": ".ds-field { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: inline-flex; flex-direction: column; gap: 0.25rem; } .ds-field-label { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.85rem; line-height: 1.3; color: #595959; } .ds-note { font-size: 0.8rem; color: #767676; } .ds-field input { font: 400 0.85rem/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.5rem; color: #000; background: #fff; border: 1px solid #8f8f8f; border-radius: 0; } .ds-field input:hover { border-color: #000; } .ds-field input:focus-visible { border-color: #000; outline: 3px solid #000; outline-offset: 3px; }"
+      "css": ".ds-field { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: inline-flex; flex-direction: column; gap: 0.25rem; } .ds-field-label { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; color: #595959; } .ds-note { font-size: 0.75rem; line-height: 1rem; color: #767676; } .ds-field input { font: 400 0.875rem/1.25rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.75rem; color: #000; background: #fff; border: 1px solid #8f8f8f; border-radius: 0; } .ds-field input:hover { border-color: #000; } .ds-field input:focus-visible { border-color: #000; outline: 3px solid #000; outline-offset: 3px; }"
     },
     {
       "name": "Field in conflict",
@@ -268,7 +264,7 @@
       "refersTo": "field-input",
       "description": "aria-invalid doubles the edge in Correction Red; the stored value sits under the field.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Datierung</span><input value=\"1960~\" aria-invalid=\"true\"><span class=\"ds-was\">Inzwischen gespeichert: 1960-03</span></label>",
-      "css": ".ds-field { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: inline-flex; flex-direction: column; gap: 0.25rem; } .ds-field-label { font-size: 0.85rem; color: #595959; } .ds-field input { font: 400 0.85rem/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.5rem; background: #fff; border: 1px solid #c4000b; box-shadow: inset 0 0 0 1px #c4000b; border-radius: 0; } .ds-was { font-size: 0.85rem; color: #000; }"
+      "css": ".ds-field { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: inline-flex; flex-direction: column; gap: 0.25rem; } .ds-field-label { font-size: 0.875rem; line-height: 1.25rem; color: #595959; } .ds-field input { font: 400 0.875rem/1.25rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; min-height: 2rem; padding: 0.25rem 0.75rem; background: #fff; border: 1px solid #c4000b; box-shadow: inset 0 0 0 1px #c4000b; border-radius: 0; } .ds-was { font-size: 0.875rem; line-height: 1.25rem; color: #000; }"
     },
     {
       "name": "Autocomplete (multiple)",
@@ -284,7 +280,7 @@
       "refersTo": "menu",
       "description": "A text button ending in '...' opens a native popover list: page ground, full-ink edge, 0.5rem padding, entries on the compact 2rem height; a destructive entry turns red on hover.",
       "html": "<div class=\"ds-menu-demo\"><button class=\"ds-menu-button\">Mehr …</button><ul class=\"ds-menu\"><li><a href=\"#\">Zur Artikelseite</a></li><li><a href=\"#\">Duplizieren</a></li><li><a class=\"ds-danger\" href=\"#\">Löschen</a></li></ul></div>",
-      "css": ".ds-menu-demo { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; } .ds-menu-button { font-size: 0.85rem; line-height: 1.4; min-height: 2rem; padding-inline: 0; background: none; border: 0; cursor: pointer; } .ds-menu-button:hover { text-decoration: underline; } .ds-menu { min-width: 12rem; margin: 0; padding: 0.5rem; list-style: none; background: #fff; color: #000; border: 1px solid #000; } .ds-menu a { display: flex; align-items: center; min-height: 2rem; padding: 0.25rem 0.5rem; white-space: nowrap; color: #000; } .ds-menu a:hover { text-decoration: underline; } .ds-menu .ds-danger:hover { color: #c4000b; }"
+      "css": ".ds-menu-demo { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; } .ds-menu-button { font-size: 0.875rem; line-height: 1.25rem; min-height: 2rem; padding-inline: 0; background: none; border: 0; cursor: pointer; } .ds-menu-button:hover { text-decoration: underline; } .ds-menu { min-width: 12rem; margin: 0; padding: 0.5rem; list-style: none; background: #fff; color: #000; border: 1px solid #000; } .ds-menu a { display: flex; align-items: center; min-height: 2rem; padding: 0.25rem 0.75rem; white-space: nowrap; color: #000; } .ds-menu a:hover { text-decoration: underline; } .ds-menu .ds-danger:hover { color: #c4000b; }"
     },
     {
       "name": "Top bar",
@@ -292,15 +288,15 @@
       "refersTo": "topbar",
       "description": "Inverse band (page in dark, with an edge): small-caps wordmark left; '+ Neu ...' and Abmelden right. A control row at the compact 2rem height, padding 0.75rem; no fixed bar height.",
       "html": "<header class=\"ds-topbar\"><a class=\"ds-mark\" href=\"#\">Bundesarchiv</a><nav><button>+ Neu …</button><a href=\"#\">Abmelden</a></nav></header>",
-      "css": ".ds-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.75rem 1.5rem; color: #fff; background: #000; font: 400 0.85rem/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-mark { font: small-caps 600 1.5rem/1.2 ui-serif, Georgia, serif; letter-spacing: 0.06em; color: inherit; text-decoration: none; white-space: nowrap; } .ds-topbar nav { display: flex; gap: 1rem; align-items: center; } .ds-topbar button { font: inherit; min-height: 2rem; padding-inline: 0; color: inherit; background: none; border: 0; cursor: pointer; } .ds-topbar button:hover { text-decoration: underline; } .ds-topbar nav a { color: #b3b3b3; }"
+      "css": ".ds-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.75rem 1.5rem; color: #fff; background: #000; font: 400 0.875rem/1.25rem system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-mark { font: small-caps 600 1.375rem/1.75rem ui-serif, Georgia, serif; letter-spacing: 0.06em; color: inherit; text-decoration: none; white-space: nowrap; } .ds-topbar nav { display: flex; gap: 1rem; align-items: center; } .ds-topbar button { font: inherit; min-height: 2rem; padding-inline: 0; color: inherit; background: none; border: 0; cursor: pointer; } .ds-topbar button:hover { text-decoration: underline; } .ds-topbar nav a { color: #b3b3b3; }"
     },
     {
       "name": "Register",
       "kind": "custom",
       "refersTo": "",
-      "description": "Ruled-free list of entries: label left (entry type), figure at the end edge (mono meta, secondary ink), or an aside (meta face, secondary ink) that follows its label.",
+      "description": "Ruled-free list of entries: label left (entry type), figure at the end edge (mono meta, quiet ink), or an aside (meta face, quiet ink) that follows its label.",
       "html": "<ul class=\"ds-register\"><li><a href=\"#\"><span class=\"ds-label\">Gruppen des DPB</span><span class=\"ds-figure\">1.187</span></a></li><li><a href=\"#\"><span class=\"ds-label\">Kompassnadel 3/1962</span><span class=\"ds-aside\">Bund</span></a></li></ul>",
-      "css": ".ds-register { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; list-style: none; max-width: 26rem; } .ds-register a { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.5rem; text-decoration: none; color: #000; } .ds-register a:hover .ds-label { text-decoration: underline; } .ds-label { flex: 1 1 auto; font-size: 1.1rem; line-height: 1.35; } .ds-label:has(+ .ds-aside) { flex-grow: 0; } .ds-figure { font: 400 0.78rem/1.4 ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; color: #595959; } .ds-aside { font-size: 0.85rem; line-height: 1.4; color: #595959; }"
+      "css": ".ds-register { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; list-style: none; max-width: 26rem; } .ds-register a { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.5rem; text-decoration: none; color: #000; } .ds-register a:hover .ds-label { text-decoration: underline; } .ds-label { flex: 1 1 auto; font-size: 1.125rem; line-height: 1.5rem; } .ds-label:has(+ .ds-aside) { flex-grow: 0; } .ds-figure { font: 400 0.75rem/1rem ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; color: #595959; } .ds-aside { font-size: 0.875rem; line-height: 1.25rem; color: #595959; }"
     },
     {
       "name": "Register bar (Zeitleiste)",
@@ -308,7 +304,7 @@
       "refersTo": "",
       "description": "A register row with a <meter> bar between label and figure: ink, 3px thick, never thinner than it is thick.",
       "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><span class=\"ds-decade\">1960er</span><meter class=\"ds-bar\" min=\"0\" max=\"100\" value=\"70\"></meter><span class=\"ds-figure\">463</span></div><div class=\"ds-row\"><span class=\"ds-decade\">1970er</span><meter class=\"ds-bar\" min=\"0\" max=\"100\" value=\"30\"></meter><span class=\"ds-figure\">211</span></div></div>",
-      "css": ".ds-rows { max-width: 26rem; } .ds-row { display: flex; align-items: center; gap: 1rem; padding-block: 0.25rem; } .ds-decade { flex: 0 0 10ch; font: 400 0.85rem/1.4 ui-monospace, 'SF Mono', Menlo, monospace; } .ds-bar { flex: 1 1 auto; block-size: 3px; appearance: none; border: 0; background: transparent; } .ds-bar::-webkit-meter-bar { background: transparent; border: 0; block-size: 3px; } .ds-bar::-webkit-meter-optimum-value { background: #000; min-inline-size: 3px; } .ds-bar::-moz-meter-bar { background: #000; } .ds-figure { font: 400 0.78rem/1.4 ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; color: #595959; }"
+      "css": ".ds-rows { max-width: 26rem; } .ds-row { display: flex; align-items: center; gap: 1rem; padding-block: 0.25rem; } .ds-decade { flex: 0 0 10ch; font: 400 0.875rem/1.25rem ui-monospace, 'SF Mono', Menlo, monospace; } .ds-bar { flex: 1 1 auto; block-size: 3px; appearance: none; border: 0; background: transparent; } .ds-bar::-webkit-meter-bar { background: transparent; border: 0; block-size: 3px; } .ds-bar::-webkit-meter-optimum-value { background: #000; min-inline-size: 3px; } .ds-bar::-moz-meter-bar { background: #000; } .ds-figure { font: 400 0.75rem/1rem ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; color: #595959; }"
     }
   ],
   "narrative": {

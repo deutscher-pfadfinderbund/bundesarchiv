@@ -95,7 +95,7 @@ lint (E) onto these rows; components still carrying retired cues are listed in `
 | 14 | Hairline row rule | `--rule` 1px between the rows of a register or ledger that have two ends (a lead and a figure) | forbidden — never above the first or below the last row, never under headers, filter bars or section heads |
 | 15 | Heavy rule | 3px, `--error`: the top of the edit-conflict notice only (`.conflict-notice`) | forbidden — section rules were removed (`r3-linien`) |
 | 16 | Help mark ⓘ | the character U+24D8 at the end of a field hint (`.help`), opening a `.popover` | forbidden — no "?" glyphs, no hover-only tooltips; exception: a `<time>` that shows its date may add the time on hover (owner, 2026-10-21) |
-| 17 | Note | `.note` (note type, `--ink-3`) touching a label or heading ("intern") | forbidden — never at a far edge, never boxed |
+| 17 | Note | `.note` (note type, `--ink-quietest`) touching a label or heading ("intern") | forbidden — never at a far edge, never boxed |
 | 19 | Gray fill | **RETIRED** (owner 2026-09-27: the door's login is a primary button). | forbidden |
 | 20 | Underline | links and crumb steps at rest; text controls (menu entries, "+ …", suggestion options, field asides) on hover only | forbidden as decoration |
 
@@ -121,7 +121,7 @@ trapezoid register tab lapsed with the square-corner ruling.
    scope, `@container`), never via variant modifier classes. A context may sit on
    the element itself: `.danger` re-points `--ink` to `--error` and sets no property,
    so `.button`, `.remove` and a menu entry turn red without knowing it; `.quiet`
-   re-points `--ink` to `--ink-2` for a fact, a row or a section (2026-09-27). The test: a context re-points roles or knobs and works on any
+   re-points `--ink` to `--ink-quiet` for a fact, a row or a section (2026-09-27). The test: a context re-points roles or knobs and works on any
    component; a variant sets one component's own properties (`.button-danger`). **State
    modifiers are exempt**: a class encoding runtime state (`--aktiv`) is
    legal — but prefer styling on `aria-current`/`aria-selected`/`[hidden]`
@@ -244,7 +244,7 @@ only it:
 - **A redesign is a retint of `tokens.css`.** If changing the look requires
   touching component CSS, the token layer has a hole — that hole is the
   defect, fix it there. (The monochrome redesign is the test case: it needs new roles —
-  `--ink-3`, `--faint`, `--edge` — and removes others; component CSS changes only where a
+  `--ink-quietest`, `--faint`, `--edge` — and removes others; component CSS changes only where a
   component itself changed.)
 - **A mode is a token remap.** Light/dark exist today (`light-dark()` per
   role). A **high-contrast mode** is the planned third: a

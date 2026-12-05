@@ -27,18 +27,18 @@ components; this storyboard updates in lockstep with them.
       margin-inline: auto;
     }
     h1 { font: var(--type-subhead); margin: 0 0 var(--space-2); }
-    .lead { color: var(--ink-2); margin: 0 0 var(--space-6); }
+    .lead { color: var(--ink-quiet); margin: 0 0 var(--space-6); }
     /* Section headings only — direct children of body, so the chrome style can never leak
        into a component's own headings. */
     body > h2 {
       font: var(--type-meta);
-      color: var(--ink-2);
+      color: var(--ink-quiet);
       margin: var(--space-8) 0 var(--space-3);
       border-bottom: var(--line-width) solid var(--rule);
       padding-bottom: var(--space-1);
     }
     /* the inventory status of the sample's component (design-system.md, component rules) */
-    .status { font: var(--type-meta); color: var(--ink-3); margin-inline-start: var(--space-2); }
+    .status { font: var(--type-meta); color: var(--ink-quietest); margin-inline-start: var(--space-2); }
     .probe {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -60,12 +60,12 @@ components; this storyboard updates in lockstep with them.
       top: var(--space-1);
       right: var(--space-2);
       font: var(--type-meta);
-      color: var(--ink-2);
+      color: var(--ink-quiet);
     }
     .doc {
       display: block;
       font: var(--type-data);
-      color: var(--ink-2);
+      color: var(--ink-quiet);
       margin: 0 0 var(--space-4);
       overflow-x: auto;
       white-space: nowrap;
@@ -117,7 +117,7 @@ components; this storyboard updates in lockstep with them.
     /* the label candidates the tile does not offer (an open decision), drawn by this page around
        a tile with label=False: below every stand-in, or over every stand-in's foot */
     .demo-mock { display: flex; flex-direction: column; gap: var(--space-1); }
-    .demo-mock > span { font: var(--type-meta); color: var(--ink-2); overflow-wrap: anywhere; }
+    .demo-mock > span { font: var(--type-meta); color: var(--ink-quiet); overflow-wrap: anywhere; }
     .demo-mock-foot { position: relative; }
     .demo-mock-foot > span {
       position: absolute;
@@ -150,7 +150,7 @@ components; this storyboard updates in lockstep with them.
   </div>
   {% endfor %}
 </div>
-<code class="doc">static/tokens.css · the monochrome roles: ink, ink-2 (secondary text), ink-3 (the note) on ground; the primary inversion; error; the header band</code>
+<code class="doc">static/tokens.css · the monochrome roles: ink, ink-quiet (secondary text), ink-quietest (the note) on ground; the primary inversion; error; the header band</code>
 
 <h2>Tokens — lines &amp; focus ring</h2>
 <div class="probe">
