@@ -104,7 +104,7 @@
     font: var(--field-font, var(--type-meta));
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
-    padding: var(--pad-control-block) var(--space-2);
+    padding: var(--pad-control-block) var(--pad-control-inline);
   }
   :is(textarea, select, input):focus-visible {
     border-color: var(--ink);
@@ -835,7 +835,7 @@
     align-items: center;
     width: 100%;
     text-align: start;
-    padding: var(--pad-control-block) var(--space-2);
+    padding: var(--pad-control-block) var(--pad-control-inline);
     white-space: nowrap;
     color: var(--ink);
   }
@@ -924,7 +924,7 @@
 
   /* ---- autocomplete-list — what a field suggests for what is typed (combobox.js) ---- */
   .autocomplete-list [role="option"] {
-    padding: var(--pad-control-block) var(--space-2);
+    padding: var(--pad-control-block) var(--pad-control-inline);
     overflow-wrap: anywhere;
     cursor: pointer;
   }
@@ -954,7 +954,7 @@
   }
   .autocomplete-kind {
     flex: 0 0 6rem; /* the kind column: "Schlagworte" in the label type, one structural size */
-    padding-inline-start: var(--space-2); /* on the options' text edge */
+    padding-inline-start: var(--pad-control-inline); /* on the options' text edge */
     font: var(--type-label);
     color: var(--ink-2);
   }

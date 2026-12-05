@@ -34,7 +34,7 @@
     /* starts at its widest, so setting a filter wraps the sentence instead of narrowing the field */
     flex: 1 1 var(--measure-query);
     max-inline-size: var(--search-field-max, var(--measure-query));
-    padding: var(--search-field-pad, var(--pad-control-block) var(--space-2));
+    padding: var(--search-field-pad, var(--pad-control-block) var(--pad-control-inline));
     font: inherit;
     /* what was typed is content, in ink; the sentence around it and the placeholder stay quieter */
     color: var(--ink);
