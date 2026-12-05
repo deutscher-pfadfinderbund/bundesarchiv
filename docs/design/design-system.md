@@ -222,8 +222,9 @@ page. Values: `DESIGN.md` frontmatter (light) and `.impeccable/design.json` (the
   note, data. Every text node maps to exactly one role; an ad-hoc size or weight is the
   typographic raw hex. Families: system serif (wordmark, section headings, article titles),
   system sans (everything else), system mono (data in columns).
-- **Space:** the 4px scale `--space-1` … `--space-10`, with roles `--gap-section`, `--gap-block`,
-  `--gap-head`, `--gap-page`, `--pad-row`, `--gutter`. A section gap beats every inner gap by far.
+- **Space:** the 4px scale `--space-1` … `--space-24`, with roles `--pad-control-block`,
+  `--pad-control-inline`, `--pad-cell`, `--pad-panel`, `--pad-page`, `--gap-label`, `--gap-row`,
+  `--gap-stack`, `--gap-group`, `--gap-block`, `--gutter`. A section gap beats every inner gap by far.
 - **Lines and sizes:** `--line-width` 1px, `--focus-width` 3px, measures (`--measure`,
   `--measure-prose` 65ch, `--measure-title` 30ch, field and column measures).
 - **Shape:** square corners everywhere; no radius, no bevel, no shadow.

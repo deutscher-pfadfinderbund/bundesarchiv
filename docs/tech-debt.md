@@ -272,16 +272,16 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
 ### 77. Stylesheets restate and undo instead of inheriting — Strong
-- **Indicator:** 21 rules restating the quiet voice (meta or label type with `--ink-2`); 12 hover-underline rules; 2 declarations undoing the button default's font or ink; selector score 1001 over 455 selectors, 28 scoring 5+ (`scripts/css_selectors.py`, 2026-12-05)
+- **Indicator:** 21 rules restating the quiet voice (meta or label type with `--ink-2`); 12 hover-underline rules; 2 declarations undoing the button default's font or ink; selector score 999 over 454 selectors, 28 scoring 5+ (`scripts/css_selectors.py`, 2026-12-05)
 - **Evidence:** `.help` (`color: inherit`), `.search-sentence .menu-button` (`font: inherit`); accreted, one component section per task
 - **Deletion test:** a component declares only its difference
 - **Sketch:** a page grid as a class; a voice set once per region. One consolidation wave each
 
 ### 78. Literals and control sizes the amended C5 refuses — Worth exploring
-- **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); every control padded in `rem` (2026-11-21, after nine values became tokens the same day)
-- **Evidence:** `detail.css` `--_row-height`; the elements layer's button and field padding (`components.css`); `design-system.md` "Tokens" lists `--gap-*` and `--pad-row`, which `tokens.css` lacks
+- **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); control padding is `--pad-control-block`/`-inline` in `rem`; 1 width read from the space scale (`--file-row-thumb` on S); 48 gap, padding and margin declarations read a `--space-*` step directly (2026-12-05)
+- **Evidence:** `detail.css` `--_row-height`; `tokens.css` `--pad-control-*`; `components.css` `.file-row`
 - **Deletion test:** the comments defending a literal go; a control in a larger type role needs no padding knob (`--search-field-pad`)
-- **Sketch:** port the mock's tokens the app uses twice; control padding, gap and icon size in `em`
+- **Sketch:** control padding, gap and icon size in `em`; a thumbnail measure token
 
 ## Tests
 

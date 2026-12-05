@@ -91,12 +91,11 @@ spacing:
   space-2: "0.5rem"
   space-3: "0.75rem"
   space-4: "1rem"
-  space-5: "1.25rem"
   space-6: "1.5rem"
-  space-7: "1.75rem"
   space-8: "2rem"
-  space-9: "3rem"
-  space-10: "5.5rem"
+  space-12: "3rem"
+  space-16: "4rem"
+  space-24: "6rem"
 components:
   button-primary:
     backgroundColor: "{colors.print-black}"
@@ -253,8 +252,8 @@ defect; counts never appear at display size.
 ## Layout
 
 One main column capped at 80rem (content box ~74rem), a 3rem gutter (S: 1rem). Space is the main
-structural tool: section gap 5.5rem (S: 3rem), block gap 2rem, a head sits 1rem above its content
-so it belongs to it, rows pad 0.75rem. The 4px scale (`space-1` … `space-10`) is the only source
+structural tool: section gap 6rem (S: 3rem), block gap 2rem, a head sits 1rem above its content
+so it belongs to it, rows pad 0.75rem. The 4px scale (`space-1` … `space-24`) is the only source
 of distances.
 
 Three sizes, judged on the container: **S** < 40rem (phone), **M** 40–80rem, **L** ≥ 80rem. Every
