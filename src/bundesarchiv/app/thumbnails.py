@@ -101,11 +101,9 @@ def version_size(
 def generate_thumbnail(
     store: ObjectStore, ulid: ULID, content_hash: str, thumbnail_root: Path
 ) -> bool:
-    """True iff a tile was written; never raises for the file's content. A tile already cached
-    stands: its key is the file's content hash. An image's display version is derived beside it,
-    so a page can offer it before a lightbox asks."""
-    if is_cached(thumbnail_root, content_hash):
-        return False
+    """True iff a tile was written; never raises for the file's content. Only the versions the
+    cache lacks are derived: a key is the file's content hash. An image's display version is
+    derived beside its tile, so a page can offer it before a lightbox asks."""
     articles = ArticleRepository(store)
     try:
         media = articles.load(ulid).article.media
@@ -114,9 +112,11 @@ def generate_thumbnail(
     ref = next((entry for entry in media if entry.content_hash == content_hash), None)
     if ref is None:
         return False  # the file left the Article before the job ran
-    tile = _derive(articles, ulid, ref, thumbnail_root, Size.TILE)
-    if tile:  # bytes that yield no tile yield no display version either
-        cached(articles, ulid, ref, thumbnail_root, Size.DISPLAY)
+    if is_cached(thumbnail_root, content_hash):
+        tile = False
+    elif not (tile := _derive(articles, ulid, ref, thumbnail_root, Size.TILE)):
+        return False  # bytes that yield no tile yield no display version either
+    cached(articles, ulid, ref, thumbnail_root, Size.DISPLAY)
     return tile
 
 

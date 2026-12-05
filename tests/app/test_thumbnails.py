@@ -157,6 +157,24 @@ def test_a_cached_tile_is_not_derived_again(tmp_path: Path) -> None:
     assert tile.read_bytes() == b"the tile an earlier job wrote"
 
 
+def test_a_cached_tile_still_gets_its_missing_display_version(tmp_path: Path) -> None:
+    """A tile cached before the job also derived the display version still lacks one."""
+    store = LocalFsObjectStore(tmp_path / "canonical")
+    ref = _stored(tmp_path, "scan.png", _png((2400, 1800)), "image/png")
+    ArticleRepository(store).save(
+        make_article(_ULID, collection_id="ROOT", media=(ref,)), 0, changed_by="tester"
+    )
+    tile = thumbnail_path(tmp_path / "thumbs", ref.content_hash)
+    tile.parent.mkdir(parents=True)
+    tile.write_bytes(b"the tile an earlier job wrote")
+
+    generate_thumbnail(store, _ULID, ref.content_hash, tmp_path / "thumbs")
+
+    with Image.open(thumbnail_path(tmp_path / "thumbs", ref.content_hash, Size.DISPLAY)) as display:
+        assert (display.format, display.size) == ("AVIF", (1600, 1200))
+    assert tile.read_bytes() == b"the tile an earlier job wrote"
+
+
 def test_the_kind_is_asked_before_the_cache(tmp_path: Path) -> None:
     """The same bytes stored as an image elsewhere left a display version; as a PDF they have none."""
     ref = _stored(tmp_path, "brief.pdf", _png(), "application/pdf")
