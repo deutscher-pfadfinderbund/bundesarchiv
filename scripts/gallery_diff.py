@@ -1,16 +1,18 @@
 """Gallery before/after: render a git ref and the working tree, pixel-diff the two galleries.
 
-Usage: mise run test:gallery-diff [-- REF]      (REF defaults to main)
+Usage: mise run test:gallery-diff [-- REF] [--fail-on-style-diff]      (REF defaults to main)
 
 The ref is checked out into a throwaway worktree under var/ (removed afterwards), both trees render
 with `pytest -m gallery`, and every PNG that is changed, new (only in the tree) or missing (only in
-the ref) is reported. Exits 1 on any difference.
+the ref) is reported, then every computed-style fingerprint that differs. Exits 1 on any PNG
+difference; with --fail-on-style-diff, on any fingerprint difference too.
 
 The ref's render is cached under var/gallery-diff/ref-cache/<commit>-pw<playwright>: a commit renders
 the same with the same browser build, so every diff against one main renders it once. Only the
 KEEP most recently used renders stay.
 """
 
+import argparse
 import importlib.metadata
 import os
 import shutil
@@ -36,7 +38,7 @@ def render(cwd: Path, out: Path) -> None:
     subprocess.run(cmd, cwd=cwd, env=env, check=True)  # noqa: S603 — fixed command
 
 
-def compare(ref: Path, tree: Path) -> int:
+def compare(ref: Path, tree: Path, *, fail_on_style_diff: bool = False) -> int:
     names = sorted({p.name for p in (*ref.glob("*.png"), *tree.glob("*.png"))})
     bad = 0
     for name in names:
@@ -57,14 +59,14 @@ def compare(ref: Path, tree: Path) -> int:
         if verdict != "identical":
             print(f"{verdict:9} {name}")
     print(f"{len(names)} PNGs, {bad} differ")
-    # Computed styles (tests/e2e/_styles.py): reported, never the exit code. A ref rendered before
-    # the fingerprint existed has none, and a change may move a value without moving a pixel.
+    # Computed styles (tests/e2e/_styles.py): a change may move a value without moving a pixel. A
+    # ref rendered before the fingerprint existed has none.
     styles = sorted(p.name for p in tree.glob("*.styles.json") if (ref / p.name).exists())
     moved = [name for name in styles if (ref / name).read_text() != (tree / name).read_text()]
     for name in moved:
         print(f"styles    {name}")
     print(f"{len(styles)} style fingerprints, {len(moved)} differ")
-    return int(bad > 0)
+    return int(bad > 0 or (fail_on_style_diff and bool(moved)))
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -103,10 +105,14 @@ def ref_render(ref: str) -> Path:
 
 
 def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("ref", nargs="?", default="main")
+    parser.add_argument("--fail-on-style-diff", action="store_true")
+    args = parser.parse_args(argv)
     shutil.rmtree(WORK / "ref", ignore_errors=True)  # the uncached layout's leftover
-    ref = ref_render(argv[0] if argv else "main")
+    ref = ref_render(args.ref)
     render(ROOT, WORK / "tree")
-    return compare(ref, WORK / "tree")
+    return compare(ref, WORK / "tree", fail_on_style_diff=args.fail_on_style_diff)
 
 
 if __name__ == "__main__":

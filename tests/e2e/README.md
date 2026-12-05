@@ -71,11 +71,14 @@ state alone and `mise run test:gallery -k edit-conflict` renders just one.
 ```
 mise run test:gallery-diff            # main vs the working tree
 mise run test:gallery-diff <ref>      # any git ref
+mise run test:gallery-diff <ref> --fail-on-style-diff
 ```
 
 Renders the ref (in a throwaway worktree under `var/`, removed afterwards) and the working
 tree, then prints each PNG that is `changed`, `new` or `missing` and exits 1 if any is. It is the
-proof for a refactor you claim is pixel-neutral. The ref's render is cached per commit and
+proof for a refactor you claim is pixel-neutral. It then prints each state, mode and width whose
+computed-style fingerprint (`_styles.py`, at rest and with hover and focus forced) differs; that
+fails the run only with `--fail-on-style-diff`. The ref's render is cached per commit and
 Playwright version under `var/gallery-diff/ref-cache/` (the 3 most recently used stay), so only
 the first diff against a commit pays for two full renders (~1 min); later ones render the tree
 alone.
