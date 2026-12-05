@@ -1044,11 +1044,14 @@
      tighter dot in its end margin: a wrapped line ends with one, never begins with one. The run
      wraps beside its label while its widest item fits there, else below it; the pair's own dot
      must not shrink, or the label slides into the line's clip. */
-  .byline-links {
-    --byline-link-sep: 0.82em;
+  .byline-links,
+  .byline-links > dd {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
+  }
+  .byline-links {
+    --byline-link-sep: 0.82em;
   }
   .byline-links::before,
   .byline-links > dt {
@@ -1056,9 +1059,6 @@
   }
   .byline-links > dd {
     flex: 1 1 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
   }
   .byline-links > dd > :not(:last-child) {
     margin-inline-end: var(--byline-link-sep);
@@ -1100,7 +1100,7 @@
   /* parts of a grouped list (the search field's): each group's kind hangs in a start column; where
      the list is too narrow for both, the options wrap under it */
   .autocomplete-group {
-    --row-gap: normal var(--space-3);
+    --row-gap: 0 var(--space-3);
     --row-align: baseline; /* the kind sits on its first option's baseline */
   }
   .autocomplete-group + .autocomplete-group,

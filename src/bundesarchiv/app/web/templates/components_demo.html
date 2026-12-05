@@ -91,7 +91,7 @@ components; this storyboard updates in lockstep with them.
       outline-offset: var(--focus-width);
     }
     .col > :is(p, dl) { margin-block: 1em; }
-    .demo-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .demo-row { --row-gap: var(--space-3); }
     /* the expandable list's caller list: the start page uses .tiles, which lives in layouts.css,
        and this page does not load layouts.css (it restyles the page) — so a plain one-column list */
     .demo-list { margin: 0; padding: 0; list-style: none; }
@@ -167,7 +167,7 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <div class="demo-row">
+    <div class="wrap-row demo-row">
       <button class="primary" type="submit">Speichern</button>
       <button class="button" type="button">Bearbeiten</button>
       <a class="button" href="#demo">Öffnen</a>
@@ -183,7 +183,7 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <div class="demo-row">
+    <div class="wrap-row demo-row">
       <input type="search" name="q" placeholder="Titel, Ort, Autor …" aria-label="Suche">
       <label class="field"><span>Titel</span><input type="text" name="titel" value="Sommerfahrt 1962"></label>
       <label class="field"><span>Sortierung</span>
@@ -297,7 +297,7 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <div class="demo-row">
+    <div class="wrap-row demo-row">
       {% include "components/mark_lifecycle.html" with draft=True only %}
       <span class="doc">draft=False renders nothing (published is the quiet default)</span>
     </div>
@@ -310,7 +310,7 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <div class="demo-row">
+    <div class="wrap-row demo-row">
       {% include "components/ref_code_tab.html" with ref_code="F12" only %}
       {% include "components/ref_code_tab.html" with ref_code="F12/3-b2" only %}
       <span class="sig-narrow">{% include "components/ref_code_tab.html" with ref_code="F12/3-b2" only %}</span>
@@ -325,7 +325,7 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <div class="demo-row">
+    <div class="wrap-row demo-row">
       <span title="pencil (Bearbeiten)">{% include "components/icon.html" with name="pencil" only %}</span>
       <span title="panel (Vorschau)">{% include "components/icon.html" with name="panel" only %}</span>
       <span title="x (Schließen / Entfernen)">{% include "components/icon.html" with name="x" only %}</span>

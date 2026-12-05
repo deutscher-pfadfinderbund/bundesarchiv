@@ -272,8 +272,8 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
 ### 77. Stylesheets restate and undo instead of inheriting — Strong
-- **Indicator:** 22 rules restating the quiet voice (meta or label type with `--ink-2`); 23 rules writing their own flex bundle beside `.stack`, `.row` and `.wrap-row`; 12 hover-underline rules; 3 declarations undoing the button default's font or ink (2026-12-05)
-- **Evidence:** `.help` and `.search-sentence .menu-button` (`font: inherit`); the flex bundles left are inline (`.actions`, `.c-sig`), hit areas (the icon control) or a component's own mechanics (`.byline`, `.menu li > a`); accreted, one component section per task
+- **Indicator:** 22 rules restating the quiet voice (meta or label type with `--ink-2`); 12 hover-underline rules; 3 declarations undoing the button default's font or ink (2026-12-05)
+- **Evidence:** `.help` and `.search-sentence .menu-button` (`font: inherit`); accreted, one component section per task
 - **Deletion test:** a component declares only its difference
 - **Sketch:** a page grid as a class; a voice set once per region. One consolidation wave each
 
