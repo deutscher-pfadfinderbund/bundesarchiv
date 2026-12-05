@@ -265,6 +265,17 @@
     min-width: var(--_icon-hit);
     min-height: var(--_icon-hit);
   }
+  /* beside the pane's title the close shares its baseline, vertical-align: middle puts the ×'s
+     centre on the x-height's, and the hit area overhangs the title's line, taking no block space */
+  .pane .pane-close {
+    display: block;
+    line-height: var(--_icon-hit);
+    margin-block: calc(-0.5 * var(--_icon-hit));
+    text-align: center;
+    & > svg {
+      vertical-align: middle;
+    }
+  }
   /* quiet until the pointer is on it; disabled, it is no false affordance (Q6) */
   :where(
     [role="toolbar"] > :is(a:not(.button), button.link),

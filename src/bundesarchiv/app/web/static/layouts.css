@@ -196,10 +196,6 @@
     min-width: 0;
     font: var(--type-title);
   }
-  /* an icon-only flex item has no text baseline to share, so it aligns to the start */
-  .pane-close {
-    align-self: flex-start;
-  }
   /* a named hook (law C1): positional selectors made every pane reshuffle a silent retarget */
   .pane .meta {
     font: var(--type-mono);
