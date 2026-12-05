@@ -259,10 +259,6 @@ def _page(raw: str | None) -> int:
     return parsed if parsed is not None and parsed >= 1 else 1
 
 
-def select_page_query(selection: Sequence[str], page_ulids: Sequence[str]) -> str:
-    return SearchState().query(list(dict.fromkeys([*selection, *page_ulids])))
-
-
 def has_next_page(*, page: int, page_size: int, hits_on_page: int, total: int) -> bool:
     """Counts full windows before this page, not ``page * hits_on_page``, which understates on a
     short last page."""
