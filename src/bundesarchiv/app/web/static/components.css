@@ -42,12 +42,10 @@
     color: var(--ink-2);
   }
 
-  /* Default = outline (the native file chooser's button too); .primary = inversion (register row
-     3), and every button inverts under the pointer — in light; dark never fills with ink (DESIGN.md
-     Buttons). The tokens sit on the button, not on :root, so they resolve against its surface (the
-     band). Declared in :where() (law C13) so .primary, button.link and every component outrank it
-     without a contest. */
-  :where(button, a.button),
+  /* A bare button is text (law C1); .button and .primary frame it, on a <button> or an <a>. The
+     tokens sit on the button, not on :root, so they resolve against its surface (the band).
+     Declared in :where() (law C13) so every component outranks it without a contest. */
+  :where(button, .button, .primary),
   ::file-selector-button {
     --button-fill: light-dark(var(--ink), var(--ground));
     --button-fill-ink: light-dark(var(--ground), var(--ink));
@@ -60,34 +58,39 @@
        one geometry for both elements. */
     align-content: center;
     font: var(--type-meta);
-    padding: var(--space-1) var(--space-3);
-    background: var(--ground);
+    padding: 0;
+    background: none;
     color: var(--ink); /* bound to the role, so a context (.danger) can re-point it */
-    border: var(--line-width) solid var(--ink);
+    border: 0;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
   }
-  :where(button, a.button):hover,
+  /* The frame: an outline; .primary = inversion (register row 3), and every framed button inverts
+     under the pointer — in light; dark never fills with ink (DESIGN.md Buttons). */
+  :where(.button, .primary),
+  ::file-selector-button {
+    padding: var(--space-1) var(--space-3);
+    background: var(--ground);
+    border: var(--line-width) solid var(--ink);
+  }
+  :where(.button, .primary):hover,
   ::file-selector-button:hover {
     background: var(--button-hover);
     color: var(--button-hover-ink);
   }
-  :where(button, a.button).primary {
+  .primary {
     background: var(--button-fill);
     color: var(--button-fill-ink);
   }
-  :where(button, a.button).primary:hover {
+  .primary:hover {
     background: var(--button-primary-hover);
     color: var(--ink);
   }
   /* a button that reads as inline text — or, in a toolbar slot, an icon control (the shared
-     icon-control rule below gives it the hit area; this one takes the chrome away) */
+     icon-control rule below gives it the hit area) */
   button.link {
-    background: none;
-    border: none;
-    padding: var(--space-1) 0;
-    color: var(--ink);
+    padding-block: var(--space-1);
   }
   button.link:hover {
     text-decoration: underline;
@@ -308,9 +311,6 @@
   /* ---- remove — the one × for every removal (DESIGN.md Remove); it carries .danger, so the ink it
      takes on hover, press and focus is red. Hit area: the icon control's. ---- */
   .remove {
-    padding: 0;
-    background: none;
-    border: 0;
     color: var(--ink-2);
   }
   .remove:is(:hover, :active, :focus-visible) {
@@ -320,9 +320,6 @@
   /* ---- theme toggle — the light/dark toggle in the page footer: a quiet glyph, in ink while
      pointed at. Hit area: the icon control's. ---- */
   .theme-toggle {
-    padding: 0;
-    background: none;
-    border: 0;
     color: var(--ink-2);
   }
   .theme-toggle:is(:hover, :active, :focus-visible) {
@@ -335,8 +332,6 @@
     align-self: start; /* one more row of its kind, not a bar: it keeps its own width in a stack */
     padding: var(--space-1) 0;
     font: var(--type-meta);
-    background: none;
-    border: 0;
     color: var(--ink);
     cursor: pointer;
   }
@@ -635,11 +630,8 @@
   /* ---- help — the ⓘ at the end of a hint (register row 16); it opens a .popover. Everything
      comes from the hint it sits in, which also owns the space before it (law C4). ---- */
   .help {
-    padding: 0;
     font: inherit;
-    background: none;
     color: inherit;
-    border: 0;
   }
   /* its popover hangs from it (overlay placement) */
   @supports (anchor-name: --anchor-probe) and
@@ -932,13 +924,8 @@
 
   /* ---- menu: a button that opens a list of actions, a native popover (button.menu-button +
      ul.menu[popover]) — the form margin's "Mehr …". ---- */
-  /* the button is text, not a framed button (DESIGN.md "Menu"). Its ink binds to the role,
-     because the elements layer's button hover would otherwise invert it. */
   .menu-button {
-    padding-inline: 0;
-    background: none;
-    color: var(--ink);
-    border: 0;
+    padding-block: var(--space-1);
     text-underline-offset: var(--underline-offset);
   }
   .menu-button:hover {

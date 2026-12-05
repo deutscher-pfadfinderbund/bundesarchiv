@@ -18,7 +18,7 @@ without JS when it was older than the record. Archivist-only (the view gates it)
     {% csrf_token %}
     <input type="hidden" name="expected_version" value="{{ version }}">
     <footer>
-      <button class="{{ tone }}" type="submit">{{ button }}</button>
+      <button class="button {{ tone }}" type="submit">{{ button }}</button>
       <a class="button" href="{{ cancel_href }}">Abbrechen</a>
     </footer>
   </form>

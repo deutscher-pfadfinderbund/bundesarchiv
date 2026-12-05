@@ -14,7 +14,7 @@ from typing import Literal
 
 from django.template.loader import render_to_string
 from playwright.sync_api import Browser, FilePayload, Page, Route, expect
-from tests.e2e._corpus import TEMPLATE_ULID, CorpusHandles, _png
+from tests.e2e._corpus import KARTEN_ULID, TEMPLATE_ULID, CorpusHandles, _png
 from tests.e2e._pages import (
     LIST,
     READING_QUERY,
@@ -100,9 +100,22 @@ def _reach_suggestions_marked(path: str) -> Callable[[Page, str, CorpusHandles],
     def reach(page: Page, base: str, _corpus: CorpusHandles) -> None:
         page.route(re.compile(r"/suggestions(/list)?\?"), long_suggestions)
         page.goto(base + path)
-        page.locator("#search-field").press_sequentially("lager")
+        # a slow run may also ask for "la": the list on show is the answer for the whole word
+        with page.expect_response(re.compile(r"/suggestions(/list)?\?(.*&)?q=lager(&|$)")):
+            page.locator("#search-field").press_sequentially("lager")
         expect(page.locator(".autocomplete-list")).to_be_visible()
-        page.keyboard.press("ArrowDown")
+        results = page.locator("#results")
+        if results.count():
+            # the list answers the typing too; htmx pushes the URL before its swap and drops the
+            # request class only after it
+            expect(page).to_have_url(re.compile(r"[?&]q=lager(&|$)"))
+            expect(results).not_to_have_class(re.compile(r"\bhtmx-request\b"))
+        # no keyup: the first one after a swap searches the list again (htmx re-arms `changed`
+        # on the new #results)
+        page.keyboard.down("ArrowDown")
+        expect(page.locator(".autocomplete-list [role='option']").first).to_have_attribute(
+            "aria-selected", "true"
+        )
 
     return reach
 
@@ -176,6 +189,13 @@ def _reach_not_found(page: Page, base: str, _corpus: CorpusHandles) -> None:
 def _reach_edit_more_open(page: Page, base: str, corpus: CorpusHandles) -> None:
     page.goto(f"{base}/articles/{corpus.draft_ulid}/edit")
     page.click(".record-meta .menu-button")
+
+
+def _reach_edit_remove_confirm(page: Page, base: str, corpus: CorpusHandles) -> None:
+    """The no-JS remove's first step: its form submitted natively, past htmx's confirm."""
+    page.goto(f"{base}/articles/{corpus.published_ulid}/edit")
+    page.locator("form[id^='remove-prompt-']").first.evaluate("form => form.submit()")
+    page.locator(".file-row-tools.confirm").wait_for()
 
 
 def _reach_edit_delete_open(page: Page, base: str, corpus: CorpusHandles) -> None:
@@ -432,6 +452,13 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         reach_at(f"{LIST}?templates=1"),
     ),
     GalleryState(
+        "workbench-empty-collection",
+        "workbench filtered to a Sammlungsteil holding no record: its empty state with"
+        " '+ Neuer Eintrag'",
+        True,
+        reach_at(f"{LIST}?collection={KARTEN_ULID}"),
+    ),
+    GalleryState(
         "bulk-confirm-error",
         "bulk edit, confirm surface rejected: the chooser re-rendered under the message",
         True,
@@ -454,6 +481,12 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         "the edit surface after two chosen files failed: one too large, one aborted, each named",
         True,
         _reach_edit_upload_failed,
+    ),
+    GalleryState(
+        "edit-remove-confirm",
+        "the edit surface, the no-JS remove asking 'Wirklich entfernen? Ja Nein' in a media row",
+        True,
+        _reach_edit_remove_confirm,
     ),
     GalleryState(
         "edit-delete-open",

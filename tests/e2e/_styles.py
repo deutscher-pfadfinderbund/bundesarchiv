@@ -5,7 +5,8 @@ the ones whose fingerprint differs between two refs.
 
 from playwright.sync_api import BrowserContext, Page
 
-#: Per element and its ``::before`` / ``::after``: the longhands the app's stylesheets set.
+#: Per element, its ``::before`` / ``::after`` and a file input's ``::file-selector-button``: the
+#: longhands the app's stylesheets set.
 _FINGERPRINT_JS = r"""
 () => {
   const names = new Set();
@@ -20,7 +21,9 @@ _FINGERPRINT_JS = r"""
   const longhands = [...names].sort();
   const out = [];
   for (const el of document.querySelectorAll('*')) {
-    for (const pseudo of [null, '::before', '::after']) {
+    const pseudos = [null, '::before', '::after'];
+    if (el.matches('input[type="file"]')) pseudos.push('::file-selector-button');
+    for (const pseudo of pseudos) {
       const cs = getComputedStyle(el, pseudo);
       if (pseudo && cs.content === 'none') continue;
       // htmx's swap classes (htmx-added, htmx-settling) come and go with the timing of the run
