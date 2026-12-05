@@ -14,7 +14,7 @@ from typing import Literal
 
 from django.template.loader import render_to_string
 from playwright.sync_api import Browser, FilePayload, Page, Route, expect
-from tests.e2e._corpus import TEMPLATE_ULID, CorpusHandles, _png
+from tests.e2e._corpus import KARTEN_ULID, TEMPLATE_ULID, CorpusHandles, _png
 from tests.e2e._pages import (
     LIST,
     READING_QUERY,
@@ -189,6 +189,13 @@ def _reach_not_found(page: Page, base: str, _corpus: CorpusHandles) -> None:
 def _reach_edit_more_open(page: Page, base: str, corpus: CorpusHandles) -> None:
     page.goto(f"{base}/articles/{corpus.draft_ulid}/edit")
     page.click(".record-meta .menu-button")
+
+
+def _reach_edit_remove_confirm(page: Page, base: str, corpus: CorpusHandles) -> None:
+    """The no-JS remove's first step: its form submitted natively, past htmx's confirm."""
+    page.goto(f"{base}/articles/{corpus.published_ulid}/edit")
+    page.locator("form[id^='remove-prompt-']").first.evaluate("form => form.submit()")
+    page.locator(".file-row-tools.confirm").wait_for()
 
 
 def _reach_edit_delete_open(page: Page, base: str, corpus: CorpusHandles) -> None:
@@ -445,6 +452,13 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         reach_at(f"{LIST}?templates=1"),
     ),
     GalleryState(
+        "workbench-empty-collection",
+        "workbench filtered to a Sammlungsteil holding no record: its empty state with"
+        " '+ Neuer Eintrag'",
+        True,
+        reach_at(f"{LIST}?collection={KARTEN_ULID}"),
+    ),
+    GalleryState(
         "bulk-confirm-error",
         "bulk edit, confirm surface rejected: the chooser re-rendered under the message",
         True,
@@ -467,6 +481,12 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         "the edit surface after two chosen files failed: one too large, one aborted, each named",
         True,
         _reach_edit_upload_failed,
+    ),
+    GalleryState(
+        "edit-remove-confirm",
+        "the edit surface, the no-JS remove asking 'Wirklich entfernen? Ja Nein' in a media row",
+        True,
+        _reach_edit_remove_confirm,
     ),
     GalleryState(
         "edit-delete-open",
