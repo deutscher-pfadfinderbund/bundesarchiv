@@ -52,8 +52,8 @@
     --type-body: 400 var(--text-16) var(--font-sans);
     --type-meta: 400 var(--text-14) var(--font-sans);
     --type-data: 400 var(--text-14) var(--font-mono);
-    --type-count: 400 0.78rem / 1.4 var(--font-mono);
-    --type-note: 400 0.8rem / 1.3 var(--font-sans);
+    --type-count: 400 var(--text-13) var(--font-mono);
+    --type-note: 400 var(--text-13) var(--font-sans);
     --type-page-title: 700 var(--text-48) var(--font-serif);
     --type-subhead: 700 var(--text-22) var(--font-serif);
     --type-entry: 400 var(--text-18) var(--font-sans); /* the lead of a list row */
