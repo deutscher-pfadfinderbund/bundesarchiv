@@ -198,7 +198,7 @@
   }
   /* a named hook (law C1): positional selectors made every pane reshuffle a silent retarget */
   .pane .meta {
-    font: var(--type-mono);
+    font: var(--type-data);
     font-variant-numeric: tabular-nums;
   }
   .pane .meta span + span::before {

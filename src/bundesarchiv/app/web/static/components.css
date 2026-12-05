@@ -339,7 +339,7 @@
   /* a panel entry's count (.entry-count) in a row of its own: the same face, kept per component
      because a shared `data` element rule would also restyle the pager and the byline */
   .register-figure {
-    font: var(--type-mono-meta);
+    font: var(--type-count);
     font-variant-numeric: tabular-nums;
     color: var(--ink-2);
   }
@@ -356,7 +356,7 @@
 
   .register-lead {
     flex: 0 0 var(--measure-date);
-    font: var(--type-mono-meta);
+    font: var(--type-count);
     color: var(--ink-2);
   }
   /* a narrow list keeps only the titles: the date and the aside would squeeze them */
@@ -374,7 +374,7 @@
   }
   .register-label:has(+ .register-bar) {
     flex: 0 0 var(--measure-decade);
-    font: var(--type-mono);
+    font: var(--type-data);
   }
   .register-bar {
     flex: 1 1 auto;
@@ -693,7 +693,7 @@
     display: inline-flex;
     align-items: baseline;
     max-width: 100%;
-    font: var(--type-mono);
+    font: var(--type-data);
     font-variant-numeric: tabular-nums;
     color: var(--ink-2);
   }
@@ -747,7 +747,7 @@
   }
   :is(.menu, .toolpanel, .autocomplete-list) .entry-count {
     margin-inline-start: auto;
-    font: var(--type-mono-meta);
+    font: var(--type-count);
     font-variant-numeric: tabular-nums;
     color: var(--ink-2);
   }
@@ -986,7 +986,7 @@
     gap: var(--gap-label) var(--gap-group);
   }
   .popover dt {
-    font: var(--type-mono);
+    font: var(--type-data);
   }
 
   /* ---- toolpanel — one action's own small panel (components/toolpanel_cancel) ---- */
@@ -1098,7 +1098,7 @@
   }
   /* mono aligns a column of values (DESIGN.md "The Mono Column Rule"); their ch counts in it */
   .ledger td:is(.date, .ref-code) {
-    font: var(--type-mono);
+    font: var(--type-data);
     font-variant-numeric: tabular-nums;
   }
   /* the column sizes, in :where() so the fold at S outranks them (law C13) */
