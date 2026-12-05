@@ -1,6 +1,7 @@
 """The state gallery: every inventory screen plus the interaction states declared here, shot per mode
 and width to ``var/gallery/<state>.<mode>.<width>.png`` (``BUNDESARCHIV_GALLERY_DIR`` overrides),
-each width's computed-style fingerprint beside them (``_styles.py``).
+each one's computed-style fingerprint beside it as ``<state>.<mode>.<width>.styles.json``
+(``_styles.py``).
 """
 
 import json
@@ -629,16 +630,20 @@ def render_state(
                 add_archivist_cookies(context, base_url)
             page = context.new_page()
             state.reach(page, base_url, corpus)
+            rest: dict[str, list[str]] = {}
             for mode in MODES:
                 page.emulate_media(color_scheme=mode)
                 target = out / f"{state.name}.{mode}.{width}.png"
                 page.screenshot(path=str(target), full_page=state.full_page)
                 written.append(target)
+                rest[mode] = fingerprint(page)
             # after the shots: forcing hover and focus must never reach a PNG
-            styles = {"rest": fingerprint(page)}
             force_interaction(context, page)
-            styles["forced"] = fingerprint(page)
-            (out / f"{state.name}.{width}.styles.json").write_text(json.dumps(styles))
+            for mode in MODES:
+                page.emulate_media(color_scheme=mode)
+                target = out / f"{state.name}.{mode}.{width}.styles.json"
+                target.write_text(json.dumps({"rest": rest[mode], "forced": fingerprint(page)}))
+                written.append(target)
         finally:
             context.close()
     return written
