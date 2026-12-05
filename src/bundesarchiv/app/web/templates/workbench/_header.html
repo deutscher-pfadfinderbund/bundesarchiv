@@ -21,7 +21,7 @@ screen without #results.
 <form role="search" method="get" action="{% url 'workbench' %}">
   {% include "workbench/_search_input.html" %}
   {% for key, value in filter_params %}<input type="hidden" name="{{ key }}" value="{{ value }}">
-  {% endfor %}<button type="submit">Suchen</button>
+  {% endfor %}<button class="button" type="submit">Suchen</button>
 </form>
 {% endif %}
 {% comment %}The header's create slot: a second create action makes this button a menu

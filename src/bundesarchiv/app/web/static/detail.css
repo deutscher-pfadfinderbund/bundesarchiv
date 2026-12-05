@@ -134,7 +134,6 @@
     place-items: center;
     width: var(--touch-target);
     height: var(--touch-target);
-    padding: 0;
     border: var(--line-width) solid var(--edge);
     background: var(--band-ground);
     color: var(--ink);

@@ -148,7 +148,7 @@ save gets HX-Redirect.{% endcomment %}
       {% endif %}
       <div class="upload">
         <label class="add">+ Dateien hinzufügen <input type="file" name="files" form="media-upload" multiple></label>
-        <button type="submit" form="media-upload">Hochladen</button>
+        <button class="button" type="submit" form="media-upload">Hochladen</button>
         <span class="mark" id="upload-progress" hidden></span>
       </div>
       {% if media_error %}<p class="error" role="alert">{{ media_error }}</p>{% endif %}

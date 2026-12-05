@@ -272,10 +272,10 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
 ### 77. Stylesheets restate and undo instead of inheriting — Strong
-- **Indicator:** 31 `margin: 0`; 26 rules restating the quiet voice (meta or label type with `--ink-2`); 6 rules stripping the button frame for 23 of 48 `<button>`s; 56 hand-written stacks and wrap-rows; 12 hover-underline rules (2026-11-21)
-- **Evidence:** `components.css` elements layer (`:where(button, a.button)`, no margin reset), `button.link`, `.remove`, `.theme-toggle`, `.add`, `.help`, `.menu-button`; the mock's `system.css` elements layer and `.stack`; accreted, one component section per task
-- **Deletion test:** a component declares only its difference; the six undo blocks, most margin resets and the per-component flex bundles go
-- **Sketch:** law C1: a bare `button` is text and `.button` frames; stack, wrap-row and page grid as classes. Proposed, not binding (C15, C16): one margin reset, a voice set once per region. One consolidation wave each
+- **Indicator:** 31 `margin: 0`; 26 rules restating the quiet voice (meta or label type with `--ink-2`); 56 hand-written stacks and wrap-rows; 12 hover-underline rules (2026-11-21); 0 rules stripping the button frame, 3 declarations undoing the button default's font or ink (2026-12-05)
+- **Evidence:** `components.css` elements layer (no margin reset), `.help` and `.search-sentence .menu-button` (`font: inherit`); the mock's `system.css` elements layer and `.stack`; accreted, one component section per task
+- **Deletion test:** a component declares only its difference; most margin resets and the per-component flex bundles go
+- **Sketch:** law C1: stack, wrap-row and page grid as classes (the button is done: a bare `button` is text, `.button` and `.primary` frame). Proposed, not binding (C15, C16): one margin reset, a voice set once per region. One consolidation wave each
 
 ### 78. Literals and control sizes the amended C5 refuses — Worth exploring
 - **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); every control padded in `rem` (2026-11-21, after nine values became tokens the same day)

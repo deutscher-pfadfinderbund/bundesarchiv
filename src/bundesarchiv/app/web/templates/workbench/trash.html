@@ -18,7 +18,7 @@ needs no third column. "Endgültig löschen …" opens the confirm page, which n
           <span class="affected-old">{% if row.collection %}{{ row.collection }} · {% endif %}gelöscht am {{ row.deleted_at }} von {{ row.deleted_by }}</span></td>
         <td>
           <div class="actions">
-            <form method="post" action="{% url 'article-restore' row.ulid %}">{% csrf_token %}<input type="hidden" name="expected_version" value="{{ row.version }}"><button type="submit" aria-label="Wiederherstellen: {{ row.title }}">Wiederherstellen</button></form>
+            <form method="post" action="{% url 'article-restore' row.ulid %}">{% csrf_token %}<input type="hidden" name="expected_version" value="{{ row.version }}"><button class="button" type="submit" aria-label="Wiederherstellen: {{ row.title }}">Wiederherstellen</button></form>
             <a class="button danger" href="{% url 'article-delete-permanently' row.ulid %}" aria-label="Endgültig löschen: {{ row.title }}">Endgültig löschen …</a>
           </div>
         </td>
