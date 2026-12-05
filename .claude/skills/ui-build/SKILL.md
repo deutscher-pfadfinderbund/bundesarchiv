@@ -46,9 +46,8 @@ properties, it is a variant and law C2 forbids it. A context reaches only parts 
 
 ## CSS economy
 
-The rules are law C1, C3 and C5 in `docs/design/design-review-law.md` (owner, 2026-11-21). The
-layout primitives C1 asks for (stack, wrap-row, page grid) are not built yet (`docs/tech-debt.md`
-#77): until they are, a new `display: flex` and `gap` bundle goes under "Found, not fixed".
+The rules are law C1, C3 and C5 in `docs/design/design-review-law.md` (owner, 2026-11-21). A
+new column or row composes `stack`, `row` or `wrap-row` (`components.css` layouts) in the template.
 
 ## CSS that reaches into a container
 
