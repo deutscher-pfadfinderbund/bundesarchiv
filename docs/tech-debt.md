@@ -272,10 +272,10 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
 ### 77. Stylesheets restate and undo instead of inheriting — Strong
-- **Indicator:** 31 `margin: 0`; 26 rules restating the quiet voice (meta or label type with `--ink-2`); 56 hand-written stacks and wrap-rows; 12 hover-underline rules (2026-11-21); 3 declarations undoing the button default's font or ink (2026-12-05)
-- **Evidence:** `components.css` elements layer (no margin reset), `.help` and `.search-sentence .menu-button` (`font: inherit`); the mock's `system.css` elements layer and `.stack`; accreted, one component section per task
-- **Deletion test:** a component declares only its difference; most margin resets and the per-component flex bundles go
-- **Sketch:** stack, wrap-row and page grid as classes. Proposed, not binding (C15, C16): one margin reset, a voice set once per region. One consolidation wave each
+- **Indicator:** 25 rules restating the quiet voice (meta or label type with `--ink-2`); 56 hand-written stacks and wrap-rows; 12 hover-underline rules; 3 declarations undoing the button default's font or ink (2026-12-05)
+- **Evidence:** `.help` and `.search-sentence .menu-button` (`font: inherit`); the mock's `system.css` `.stack`; accreted, one component section per task
+- **Deletion test:** a component declares only its difference; the per-component flex bundles go
+- **Sketch:** stack, wrap-row and page grid as classes. Proposed, not binding (C15, C16): a voice set once per region. One consolidation wave each
 
 ### 78. Literals and control sizes the amended C5 refuses — Worth exploring
 - **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); every control padded in `rem` (2026-11-21, after nine values became tokens the same day)
