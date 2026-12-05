@@ -46,19 +46,18 @@
     --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
     /* Type roles: a component sets a role, never an ad-hoc font-size or weight. */
-    --type-wordmark: small-caps 600 1.5rem / 1.2 var(--font-serif);
+    --type-wordmark: small-caps 600 var(--text-22) var(--font-serif);
     --wordmark-tracking: 0.06em;
-    --type-display: 600 1.35rem / 1.2 var(--font-sans);
     --type-title: 600 var(--text-16) var(--font-sans);
     --type-body: 400 var(--text-16) var(--font-sans);
     --type-meta: 400 var(--text-14) var(--font-sans);
     --type-data: 400 var(--text-14) var(--font-mono);
     --type-count: 400 0.78rem / 1.4 var(--font-mono);
     --type-note: 400 0.8rem / 1.3 var(--font-sans);
-    --type-page-title: 700 3rem / 1.08 var(--font-serif);
-    --type-subhead: 700 1.35rem / 1.25 var(--font-serif);
-    --type-entry: 400 1.1rem / 1.35 var(--font-sans); /* the lead of a list row */
-    --type-query: 400 1.25rem / 1.4 var(--font-sans); /* the search sentence */
+    --type-page-title: 700 var(--text-48) var(--font-serif);
+    --type-subhead: 700 var(--text-22) var(--font-serif);
+    --type-entry: 400 var(--text-18) var(--font-sans); /* the lead of a list row */
+    --type-query: 400 var(--text-22) var(--font-sans); /* the search sentence */
     --underline-offset: 0.2em;
 
     /* The scale: --space-n is n × 4px */
@@ -122,8 +121,8 @@
   /* S (DESIGN.md): the Title and the gutter step down; they follow the viewport, not a container */
   @media (width < 40rem) {
     :root {
-      --type-page-title: 700 2rem / 1.08 var(--font-serif);
-      --type-query: 400 1.1rem / 1.4 var(--font-sans);
+      --type-page-title: 700 var(--text-32) var(--font-serif);
+      --type-query: 400 var(--text-18) var(--font-sans);
       --gutter: var(--space-4);
     }
   }

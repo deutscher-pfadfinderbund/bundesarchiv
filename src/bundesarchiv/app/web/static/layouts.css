@@ -418,10 +418,11 @@
   }
   .door .wordmark {
     font-size: clamp(2.75rem, 9vw, 5.25rem); /* the door only: the X3 mock's 44–84px wordmark */
+    line-height: 1.2; /* the role's line suits 22px only */
   }
   .column h1 {
     margin-block-end: var(--space-6);
-    font: var(--type-display);
+    font: var(--type-subhead);
   }
   .column > .affected {
     margin-block-end: var(--space-6);
@@ -459,7 +460,7 @@
     padding: 0 var(--space-4);
   }
   .stub h1 {
-    font: var(--type-display);
+    font: var(--type-subhead);
     margin-block-end: var(--gap-stack);
   }
   .stub p {
