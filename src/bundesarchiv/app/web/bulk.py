@@ -5,7 +5,7 @@ from bundesarchiv.app import articles
 from bundesarchiv.app.archive import Archive
 from bundesarchiv.app.result import Conflicted, Missing, Updated
 from bundesarchiv.app.web import card, catalog, vocab
-from bundesarchiv.app.web.catalog import none_if_blank
+from bundesarchiv.app.web.catalog import trim_or_none
 from bundesarchiv.app.web.collection_chooser import CollectionChooser
 from bundesarchiv.domain.models import ULID, Article
 from bundesarchiv.persistence.errors import ArchiveError
@@ -84,7 +84,7 @@ def _validate_media_type(
 
 def _media_type_clears(article: Article, value: str) -> bool:
     return article.document_type is not None and not vocab.is_valid_pair(
-        none_if_blank(value), article.document_type
+        trim_or_none(value), article.document_type
     )
 
 
@@ -92,7 +92,7 @@ def _with_media_type(article: Article, value: str) -> Article:
     """Clears the Dokumenttyp the new Medienart does not admit, never leaving an invalid pair."""
     return replace(
         article,
-        media_type=none_if_blank(value),
+        media_type=trim_or_none(value),
         document_type=None if _media_type_clears(article, value) else article.document_type,
     )
 
@@ -101,7 +101,7 @@ def _validate_document_type(
     value: str, selected: Sequence[Article], _chooser: CollectionChooser
 ) -> str | None:
     """All-or-nothing: one selected Article whose Medienart does not admit it refuses the apply."""
-    document_type = none_if_blank(value)
+    document_type = trim_or_none(value)
     if all(vocab.is_valid_pair(a.media_type, document_type) for a in selected):
         return None
     return (
@@ -132,21 +132,21 @@ FIELDS: tuple[BulkField, ...] = (
         "Standorte",
         TEXT_INPUT,
         lambda a: a.physical_location,
-        lambda a, v, _: replace(a, physical_location=none_if_blank(v)),
+        lambda a, v, _: replace(a, physical_location=trim_or_none(v)),
     ),
     BulkField(
         "creator",
         "Autoren",
         TEXT_INPUT,
         lambda a: a.creator,
-        lambda a, v, _: replace(a, creator=none_if_blank(v)),
+        lambda a, v, _: replace(a, creator=trim_or_none(v)),
     ),
     BulkField(
         "subject_place",
         "Orte",
         TEXT_INPUT,
         lambda a: a.subject_place,
-        lambda a, v, _: replace(a, subject_place=none_if_blank(v)),
+        lambda a, v, _: replace(a, subject_place=trim_or_none(v)),
     ),
     BulkField(
         "media_type",
@@ -163,7 +163,7 @@ FIELDS: tuple[BulkField, ...] = (
         "Dokumenttypen",
         "value_document_type",
         lambda a: a.document_type,
-        lambda a, v, _: replace(a, document_type=none_if_blank(v)),
+        lambda a, v, _: replace(a, document_type=trim_or_none(v)),
         validate=_validate_document_type,
         reads_selection=True,
     ),

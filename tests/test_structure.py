@@ -45,6 +45,7 @@ _DOTTED = re.compile(r"bundesarchiv(\.\w+)+")
 UNREFERENCED: dict[str, str] = {
     "bundesarchiv/app/apps.py:AppServicesConfig": "Django app config, named by INSTALLED_APPS",
     "bundesarchiv/index/apps.py:IndexConfig": "Django app config, named by INSTALLED_APPS",
+    "bundesarchiv/app/tasks.py:prune_finished_jobs": "periodic job, the worker defers it",
     "bundesarchiv/app/push_record.py:InMemoryPushRecord": "test fake",
     "bundesarchiv/index/refresh.py:InMemoryIndex": "test fake",
     "bundesarchiv/persistence/adapters/memory.py:InMemoryObjectStore": "test fake",
@@ -230,7 +231,7 @@ TEST_PATCHES: dict[str, tuple[int, str]] = {
         1,
         _CRASH,
     ),
-    "app/web/test_leak_matrix.py:test_route_tier_matrix:bundesarchiv.app.web.browse_views.search": (
+    "app/web/test_leak_matrix.py:test_route_tier_matrix:bundesarchiv.index.query.search": (
         1,
         _DEBT,
     ),
@@ -239,10 +240,6 @@ TEST_PATCHES: dict[str, tuple[int, str]] = {
         _DEBT,
     ),
     "app/web/test_leak_matrix.py:test_route_tier_matrix:bundesarchiv.app.web.start.dateless_count": (
-        1,
-        _DEBT,
-    ),
-    "app/web/test_leak_matrix.py:test_route_tier_matrix:bundesarchiv.app.web.start.search": (
         1,
         _DEBT,
     ),
