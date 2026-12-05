@@ -32,12 +32,9 @@
     padding: var(--_search-sentence-pad);
   }
   .search-sentence {
+    --row-align: baseline;
     /* the containing block for its menus' panels (law C12) */
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2);
     font: var(--type-query);
     color: var(--ink-2);
   }
@@ -162,11 +159,8 @@
      count and "Feld ändern …" (owner 2026-09-30). They fill the row's start, which keeps
      "Spalten …" at the end edge. ---- */
   .bulk {
-    display: flex;
+    --row-gap: var(--space-2) var(--space-4);
     flex: 1;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
     font: var(--type-meta);
   }
   /* its panel hangs from its own tool (overlay placement) */
@@ -193,10 +187,8 @@
      Knobs: --chooser-control-height (its action row's height). ---- */
   .chooser {
     --_chooser-height: var(--chooser-control-height, auto);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: var(--space-3);
+    --row-gap: var(--space-3);
+    --row-align: flex-end;
   }
   .chooser .actions {
     --control-height: var(--_chooser-height);
@@ -236,9 +228,8 @@
   /* header row: Signatur tab + Titel side by side, ✕ at the end. The sheet's own column gap is the
      ONE unit through header → toolbar → meta. */
   .pane header {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-3);
+    --row-gap: var(--space-2) var(--space-3);
+    --row-align: baseline;
   }
   .pane header h2 {
     flex: 1 1 auto;
@@ -275,9 +266,8 @@
     border: var(--line-width) solid var(--edge);
   }
   .pane li p {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-3);
+    --row-gap: 0 var(--space-3);
+    --row-align: normal;
     margin-top: var(--space-1);
     font: var(--type-meta);
     color: var(--ink-2);
@@ -289,15 +279,12 @@
   body > header {
     /* a CONTROL ROW (law C8) — the compact height */
     --control-height: var(--touch-target-compact);
+    --row-gap: var(--space-3) var(--space-4);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
     /* ...and it must out-stack whatever sticky element its panels drop over. The
        scale, in order: --z-* in tokens.css. */
     z-index: var(--z-header);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-4);
     /* the band spans the viewport; its content sits on the page grid (the measure, then the gutter) */
     padding: var(--space-3) var(--page-inset);
     /* the band: re-points the roles for its subtree (tokens.css) */
@@ -326,9 +313,6 @@
     white-space: nowrap;
   }
   header [role="search"] {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
     flex: 1 1 20rem; /* the search field is the header's one growing track */
     min-width: 0;
   }
@@ -534,10 +518,7 @@
   }
   /* the screen header: h1 / context + the reserved marks, once */
   .column header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
+    --row-gap: var(--space-2) var(--space-3);
     margin-bottom: var(--space-6);
   }
   .column header h1 {

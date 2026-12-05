@@ -7,7 +7,7 @@ The layout demo includes this file too.
 {% endcomment %}
 <aside class="pane" aria-label="Vorschau">
   <div class="stack">
-    <header>
+    <header class="row">
       {% include "components/ref_code_tab.html" with ref_code=pane.ref_code only %}
       <h2>{{ pane.title }}</h2>
       <a href="{{ pane.close_href }}" aria-label="Vorschau schließen" title="Vorschau schließen">{% include "components/icon.html" with name="x" only %}</a>
@@ -27,7 +27,7 @@ The layout demo includes this file too.
       {% for m in pane.media %}
       <li>
         {% include "components/media_tile.html" with file=m only %}
-        <p>{% if m.caption %}<span>{{ m.caption }}</span>{% endif %}<a href="{{ m.file_url }}" download>Herunterladen</a></p>
+        <p class="wrap-row">{% if m.caption %}<span>{{ m.caption }}</span>{% endif %}<a href="{{ m.file_url }}" download>Herunterladen</a></p>
       </li>
       {% endfor %}
     </ul>

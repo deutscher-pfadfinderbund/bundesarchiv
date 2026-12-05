@@ -332,6 +332,8 @@ inventory.
 | Dev stub | `.stub` | `dev.py` (the dev realm's login page, ADR 0025) | `layouts.css` dev stub | proposed |
 | Back link | `.back` | none: no template emits it | `layouts.css` back link | proposed |
 | Stack | `.stack` | the work column and its bulk form, the pane, the start page's areas, the form sheet's lead, body and sections, the article and its head, the record margin, the conflict notice, a Lesesaal hit | `components.css` layouts | proposed |
+| Row | `.row` | the header's search, a search slot, a checkbox field, a register row, a suggestion, a check list entry, the pane's head, the pager's steps and sizes, the view switch's views, the no-JS remove confirm | `components.css` layouts | proposed |
+| Wrap-row | `.wrap-row` | the header band, the search sentence, the selection tools, the Feld chooser, a pane file's line, the column pages' head and footer, the record head, the media rows, a file row's name, the upload, the section head, the record margin's actions, a suggestion group, the pager, a Lesesaal title, the view switch | `components.css` layouts | proposed |
 
 
 ### Roles

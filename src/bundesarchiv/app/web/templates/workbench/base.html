@@ -32,7 +32,7 @@ carries the CSRF header of every htmx request (absent on the error page, which h
 target is a BLOCK because the workbench's landmark is the htmx swap target #results and cannot
 take a second id; every other screen leaves the default.{% endcomment %}
 <a class="button skip" href="#{% block skip_target %}content{% endblock %}">Zum Inhalt springen</a>
-{% block band %}<header>
+{% block band %}<header class="wrap-row">
   <a class="wordmark" href="{% url 'start' %}">Bundesarchiv</a>
   {% block header %}{% endblock %}
 </header>{% endblock %}

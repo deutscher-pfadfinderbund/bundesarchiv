@@ -6,12 +6,12 @@ selection survives paging.
 {% endcomment %}
 {% if pager %}
 {% if pager.stepped %}
-<nav class="pager" aria-label="Seiten">
+<nav class="wrap-row pager" aria-label="Seiten">
 {% else %}
-<p class="pager">
+<p class="wrap-row pager">
 {% endif %}
   {% if pager.sizes %}
-  <span class="pager-sizes">
+  <span class="row pager-sizes">
     Pro Seite
     {% for size in pager.sizes %}
     {% if size.query is None %}
@@ -22,7 +22,7 @@ selection survives paging.
     {% endfor %}
   </span>
   {% endif %}
-  <span class="pager-steps">
+  <span class="row pager-steps">
     {% if pager.stepped %}
     {% if pager.prev_query is not None %}
     <a href="?{{ pager.prev_query }}" rel="prev" aria-label="Zurück">‹ <span>Zurück</span></a>

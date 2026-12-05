@@ -238,7 +238,7 @@ SCREENS: tuple[Screen, ...] = (
         reach_at("/articles/new"),
         "article-create",
         overlays=1,
-        control_rows=("header", "div.record-meta-actions"),
+        control_rows=("header", "div.wrap-row.record-meta-actions"),
     ),
     Screen(
         "edit-form",
@@ -247,7 +247,7 @@ SCREENS: tuple[Screen, ...] = (
         _goto(lambda c: f"/articles/{c.draft_ulid}/edit"),
         "article-edit",
         overlays=4,
-        control_rows=("header", "div.record-meta-actions"),
+        control_rows=("header", "div.wrap-row.record-meta-actions"),
     ),
     # A screen with media composes the media register's icon toolbar.
     Screen(
@@ -257,7 +257,7 @@ SCREENS: tuple[Screen, ...] = (
         _goto(lambda c: f"/articles/{c.published_ulid}/edit"),
         "article-edit",
         overlays=3,
-        control_rows=("header", "div.record-meta-actions", "span.file-row-tools[toolbar]"),
+        control_rows=("header", "div.wrap-row.record-meta-actions", "span.file-row-tools[toolbar]"),
     ),
     Screen(
         "edit-sound",
@@ -266,7 +266,7 @@ SCREENS: tuple[Screen, ...] = (
         _goto(lambda c: f"/articles/{c.sound_ulid}/edit"),
         "article-edit",
         overlays=3,
-        control_rows=("header", "div.record-meta-actions", "span.file-row-tools[toolbar]"),
+        control_rows=("header", "div.wrap-row.record-meta-actions", "span.file-row-tools[toolbar]"),
     ),
     Screen(
         "read-published",

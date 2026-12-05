@@ -13,7 +13,7 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
 <main id="content" class="article-page">
   <article class="stack" aria-labelledby="article-title">
     <header class="stack">
-      <div class="record-head">
+      <div class="wrap-row record-head">
         <nav class="crumbs" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
         {% if last_change or is_archivist %}
         <div class="actions">
@@ -104,7 +104,7 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
     {% if more_media %}
     <section class="media-rows">
       <h2>{{ plates_heading }}</h2>
-      <div>
+      <div class="wrap-row">
         {% for plate in more_media %}
         <figure>
           {% include "components/media_tile.html" with file=plate only %}

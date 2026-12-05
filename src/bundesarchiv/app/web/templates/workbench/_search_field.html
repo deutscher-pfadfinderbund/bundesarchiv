@@ -8,7 +8,7 @@ Params: text and filter_params (both optional), and _filterset.html's slots, set
 filter_checks, clear_all_query; or field_only (the start page): the field and its "Suchen" button, without the slots, label and heading role.
 {% endcomment %}
 <form role="search" class="search-form" method="get" action="{% url 'workbench' %}">
-  <div class="search-sentence"{% if not field_only %} role="heading" aria-level="1"{% endif %}>
+  <div class="wrap-row search-sentence"{% if not field_only %} role="heading" aria-level="1"{% endif %}>
     {% if not field_only %}<span class="search-sentence-label">Suche</span>{% endif %}
     {% if is_signed_in %}{% if field_only %}{% url 'suggestions' as suggest_url %}{% else %}{% url 'suggestions-list' as suggest_url %}{% endif %}{% endif %}
     {% include "workbench/_search_input.html" with sentence=True %}

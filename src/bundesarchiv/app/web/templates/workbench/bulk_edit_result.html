@@ -13,7 +13,7 @@ listed, each leading to its edit form, plus one collective recovery.
   {% if missing_count %}<p>{{ missing_count }} {{ missing_count|pluralize:"Eintrag,Einträge" }} gibt es nicht mehr.</p>{% endif %}
 
   {% if conflicted %}
-  <div class="section-head"><h2>Nicht gespeichert</h2></div>
+  <div class="wrap-row section-head"><h2>Nicht gespeichert</h2></div>
   <p>Jemand anderes hat diese Einträge inzwischen geändert; sie sind unverändert.</p>
   <table class="affected">
     <tbody>
@@ -24,7 +24,7 @@ listed, each leading to its edit form, plus one collective recovery.
   </table>
   {% endif %}
 
-  <footer>
+  <footer class="wrap-row">
     {% if conflicted %}<a class="button" href="{% url 'workbench' %}?{{ retry_query }}">Diese {{ conflicted|length }} erneut auswählen</a>{% endif %}
     <a class="button" href="{% url 'workbench' %}" data-list-link>Zurück zur Suche</a>
   </footer>

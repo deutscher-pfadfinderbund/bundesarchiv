@@ -35,7 +35,7 @@ save gets HX-Redirect.{% endcomment %}
     <output id="dirty-flag" class="mark" hidden>Nicht gespeicherte Änderungen</output>
     {% include "components/index_lag.html" %}
     {% for field in card_fields.margin %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}
-    <div class="record-meta-actions">
+    <div class="wrap-row record-meta-actions">
       <button class="primary" type="submit" form="edit-form">Speichern</button>
       <button class="menu-button" type="button" popovertarget="more-menu">Mehr …</button>
       <ul class="menu" id="more-menu" popover>
@@ -61,26 +61,26 @@ save gets HX-Redirect.{% endcomment %}
     <input type="hidden" id="expected-version" name="expected_version" value="{{ version }}">
 
     <section class="stack" aria-labelledby="h-core">
-      <header class="section-head"><h2 id="h-core">Kerndaten</h2></header>
+      <header class="wrap-row section-head"><h2 id="h-core">Kerndaten</h2></header>
       <div class="field-grid">{% for field in card_fields.core %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     {% comment %}The section heading IS the Beschreibung's label (aria-labelledby), never both (Q2).{% endcomment %}
     {% with field=card_fields.description.0 base="field-body" %}
     <section class="stack" aria-labelledby="field-body-label">
-      <header class="section-head"><h2 id="field-body-label">{{ field.label }}</h2></header>
+      <header class="wrap-row section-head"><h2 id="field-body-label">{{ field.label }}</h2></header>
       <div class="field"><textarea id="{{ field.control_id }}" name="{{ field.name }}" rows="6" {% include "workbench/_field_aria.html" %}>{{ field.value }}</textarea>
         {% include "workbench/_field_saved.html" %}</div>
     </section>
     {% endwith %}
 
     <section class="stack" aria-labelledby="h-filing">
-      <header class="section-head"><h2 id="h-filing">Einordnung</h2></header>
+      <header class="wrap-row section-head"><h2 id="h-filing">Einordnung</h2></header>
       <div class="field-grid">{% for field in card_fields.filing %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     <section class="stack" aria-labelledby="h-provenance">
-      <header class="section-head"><h2 id="h-provenance">Herkunft</h2></header>
+      <header class="wrap-row section-head"><h2 id="h-provenance">Herkunft</h2></header>
       <div class="field-grid">{% for field in card_fields.provenance %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
   </form>
@@ -98,14 +98,14 @@ save gets HX-Redirect.{% endcomment %}
              hx-target:inherited="#media-drawer" hx-select:inherited="#media-drawer"
              hx-swap:inherited="outerHTML"
              hx-include:inherited="#expected-version, #media-drawer input[form=edit-form]" hx-select-oob:inherited="#expected-version">
-      <header class="section-head"><h2 id="h-media">Medien</h2></header>
+      <header class="wrap-row section-head"><h2 id="h-media">Medien</h2></header>
       {% include "components/index_lag.html" with index_lag=drawer_index_lag only %}
       {% if media_rows %}
       <ul class="register">
         {% for row in media_rows %}
         <li class="file-row">
           {% include "components/media_tile.html" with file=row.tile label=False only %}
-          <span class="file-row-name">
+          <span class="wrap-row file-row-name">
             <span>{{ row.tile.name }}</span>
             <small>{{ row.tile.size }}{% if row.is_cover %} <span class="mark">Titelbild</span>{% endif %} <a href="{{ row.tile.file_url }}" download>Herunterladen</a></small>
           </span>
@@ -124,7 +124,7 @@ save gets HX-Redirect.{% endcomment %}
           {% comment %}The end rows' arrows are natively disabled. The no-JS two-step remove keeps its
           words: a confirm is a sentence, not a glyph.{% endcomment %}
           {% if row.confirm_remove %}
-          <span class="file-row-tools confirm">Wirklich entfernen?
+          <span class="row file-row-tools confirm">Wirklich entfernen?
             <button class="link danger" type="submit" form="remove-yes-{{ row.content_hash }}">Ja</button>
             <button class="link" type="submit" form="remove-cancel-{{ row.content_hash }}">Nein</button>
           </span>
@@ -146,7 +146,7 @@ save gets HX-Redirect.{% endcomment %}
       {% else %}
       {% include "components/empty_state.html" with title="Noch keine Medien" hint="Das erste hochgeladene Bild wird zum Titelbild." only %}
       {% endif %}
-      <div class="upload">
+      <div class="wrap-row upload">
         <label class="add">+ Dateien hinzufügen <input type="file" name="files" form="media-upload" multiple></label>
         <button class="button" type="submit" form="media-upload">Hochladen</button>
         <span class="mark" id="upload-progress" hidden></span>
@@ -197,7 +197,7 @@ save gets HX-Redirect.{% endcomment %}
 
     {% comment %}Weitere Angaben (the custom bag): the escape hatch.{% endcomment %}
     <section class="stack" id="custom-bag" aria-labelledby="h-more">
-      <header class="section-head"><h2 id="h-more">Weitere Angaben <span class="note">intern</span></h2></header>
+      <header class="wrap-row section-head"><h2 id="h-more">Weitere Angaben <span class="note">intern</span></h2></header>
       {% if errors.custom %}<p class="error" role="alert">{{ errors.custom }}</p>{% endif %}
       {% for key, val in values.custom_rows %}
       {% if key == "Legacy-ID" %}

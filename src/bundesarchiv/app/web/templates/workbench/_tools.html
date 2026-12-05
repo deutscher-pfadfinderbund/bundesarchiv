@@ -16,7 +16,7 @@ view's bulk context).
   {% if selecting %}
   {% comment %}data-bulk-offpage is the URL-borne selection not on this page, which a client
   counting checkboxes cannot see.{% endcomment %}
-  <div class="bulk" data-bulk-offpage="{{ selection_offpage_count }}">
+  <div class="wrap-row bulk" data-bulk-offpage="{{ selection_offpage_count }}">
     <a href="?{{ cancel_query }}">Abbrechen</a>
     <span role="status" data-bulk-count>{% if selection_count %}{{ selection_count }} ausgewählt{% endif %}</span>
     <button class="menu-button" type="button" popovertarget="field-change">Feld ändern …</button>
@@ -25,7 +25,7 @@ view's bulk context).
     </div>
   </div>
   {% else %}
-  <div class="bulk">
+  <div class="wrap-row bulk">
     <a href="?{{ select_query }}">Auswählen</a>
   </div>
   {% endif %}
@@ -39,7 +39,7 @@ view's bulk context).
     <ul>
       {% for choice in choices %}
       <li>
-        <label>
+        <label class="row">
           <input type="checkbox" name="column" value="{{ choice.key }}" form="columns-form"{% if choice.chosen %} checked{% endif %}>
           {{ choice.label }}
         </label>

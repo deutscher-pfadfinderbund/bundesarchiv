@@ -168,6 +168,18 @@
     flex-direction: column;
     gap: var(--stack-gap);
   }
+  /* row and wrap-row — items side by side; a wrap-row breaks onto as many lines as it needs.
+     Knobs: --row-gap (the gap shorthand), --row-align. */
+  :where(.row, .wrap-row) {
+    --row-gap: var(--space-2);
+    --row-align: center;
+    display: flex;
+    align-items: var(--row-align);
+    gap: var(--row-gap);
+  }
+  :where(.wrap-row) {
+    flex-wrap: wrap;
+  }
 
   /* ---- control rows (law C8): a row sets --control-height once and every interactive child
      consumes it, so equal heights hold by construction. Outside a row --hit-fallback decides, and
@@ -233,12 +245,6 @@
   .field > :is(label, span):first-child {
     font: var(--type-label);
     color: var(--ink-2);
-  }
-  /* a checkbox field: the box leads its label on one line */
-  .field > label:has(> input[type="checkbox"]) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
   }
   /* the edge doubled (register row 5): a 1px red line alone does not stand out from the gray edge */
   .field :is(input, select, textarea)[aria-invalid="true"] {
@@ -370,9 +376,8 @@
      at the end edge. The whole row is the link; only the label underlines, on hover (row 20; no
      mark on the figure, row 6). Parts: .register-label, .register-figure or .register-aside. ---- */
   .register-row {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-4);
+    --row-gap: var(--space-4);
+    --row-align: baseline;
     padding-block: var(--space-2);
     text-decoration: none;
   }
@@ -419,7 +424,7 @@
      <meter> (a style attribute is blocked by the CSP): its value out of its max, never thinner
      than the bar is thick. Browsers draw a meter through vendor pseudo-elements only. */
   .register-row:has(> .register-bar) {
-    align-items: center;
+    --row-align: center;
     padding-block: var(--space-1);
   }
   .register-label:has(+ .register-bar) {
@@ -579,10 +584,8 @@
     grid-column: 2;
   }
   .file-row-name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-3);
+    --row-gap: var(--space-1) var(--space-3);
+    --row-align: baseline;
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
@@ -613,12 +616,6 @@
   /* ---- upload — "+ Dateien hinzufügen" over the file input. Once catalog_form.js marks the root
      the chosen files upload at once, so the input hides and the submit goes; without it both
      stay. While files go up, a .mark beside it says how far ("2/3 · 40 %"). ---- */
-  .upload {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
   .upload label:has(:focus-visible) {
     outline: var(--focus-width) solid var(--ink);
     outline-offset: var(--focus-width);
@@ -720,10 +717,8 @@
      one aside (.section-head-aside, a link or note) that touches the heading. Knob:
      --section-head-type (the h2's role; the form's sections set the Subhead). ---- */
   .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-5);
+    --row-gap: var(--space-2) var(--space-5);
+    --row-align: baseline;
   }
   .section-head-aside {
     font: var(--type-meta);
@@ -767,10 +762,7 @@
   .record-meta-actions {
     /* a CONTROL ROW (law C8): Speichern and "Mehr …" share one height */
     --control-height: var(--touch-target-compact);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-5);
+    --row-gap: var(--space-3) var(--space-5);
   }
   /* its menu hangs from its own button (overlay placement) */
   @supports (anchor-name: --anchor-probe) and
@@ -1075,9 +1067,6 @@
      native [popover] listbox, its surface the floating panel's (register row 12). The option the
      arrow keys reach inverts. Unanchored the browser centres it. ---- */
   .autocomplete-list [role="option"] {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
     padding: var(--space-1) var(--space-2);
     overflow-wrap: anywhere;
     cursor: pointer;
@@ -1101,10 +1090,8 @@
   /* parts of a grouped list (the search field's): each group's kind hangs in a start column; where
      the list is too narrow for both, the options wrap under it */
   .autocomplete-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline; /* the kind sits on its first option's baseline */
-    column-gap: var(--space-3);
+    --row-gap: normal var(--space-3);
+    --row-align: baseline; /* the kind sits on its first option's baseline */
   }
   .autocomplete-group + .autocomplete-group,
   .autocomplete-all {
@@ -1180,9 +1167,7 @@
   /* an entry is the panel's hit height (its checkbox consumes the panel's --control-height) in a
      panel entry's type */
   .toolpanel > ul label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
+    --row-gap: var(--space-3);
     font: var(--type-meta);
   }
   /* a check list of links ("+ Filter"): the box before each entry is filled when it is set */
@@ -1408,12 +1393,10 @@
      step that cannot move yet stays, in Faint (DESIGN.md), and in the same type so nothing moves
      when it becomes active. ---- */
   .pager {
+    --row-gap: var(--space-2) var(--space-5);
+    --row-align: baseline;
     container-type: inline-size;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
     justify-content: flex-end;
-    gap: var(--space-2) var(--space-5);
     font: var(--type-meta);
     color: var(--ink-2);
   }
@@ -1422,9 +1405,8 @@
   }
   /* the steps and the range: one group, so the row wraps between its two parts only */
   .pager-steps {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-5);
+    --row-gap: var(--space-5);
+    --row-align: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell's link */
   .pager-steps > a {
@@ -1471,8 +1453,8 @@
   /* the page-size chooser leads the row; the size on screen in ink and no link, as the view
      switch marks its view */
   .pager-sizes {
-    display: flex;
-    gap: var(--space-4);
+    --row-gap: var(--space-4);
+    --row-align: normal;
   }
   .pager-sizes > [aria-current] {
     color: var(--ink);
@@ -1507,10 +1489,8 @@
     margin-block-start: var(--space-6);
   }
   .reading-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-3);
+    --row-gap: var(--space-1) var(--space-3);
+    --row-align: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
   .reading-title > a {
@@ -1534,10 +1514,7 @@
   /* ---- view-switch — the hit count and the two views of one search, "Lesesaal · Tabelle"
      (components/view_switch): words in the meta type. ---- */
   .view-switch {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-5);
+    --row-gap: var(--space-2) var(--space-5);
     font: var(--type-meta);
     color: var(--ink-2);
   }
@@ -1548,8 +1525,8 @@
     padding-inline-end: calc(var(--space-5) - var(--space-2));
   }
   .view-switch > nav {
-    display: flex;
-    gap: var(--space-4);
+    --row-gap: var(--space-4);
+    --row-align: normal;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
   .view-switch a {

@@ -763,7 +763,7 @@ def test_a_one_page_list_shows_its_range_and_no_steps(indexed_corpus: Corpus) ->
 def _sizes(body: str) -> dict[str, list[str] | None]:
     """The page-size chooser: each size's link query split into pairs, ``None`` for the current
     size, which is no link."""
-    chooser = re.split(r" rel=|</p>", body.split('class="pager-sizes"', 1)[1], maxsplit=1)[0]
+    chooser = re.split(r" rel=|</p>", body.split('pager-sizes"', 1)[1], maxsplit=1)[0]
     links = {
         label: unescape(query).split("&")
         for query, label in re.findall(r'<a href="\?([^"]*)">(\d+)</a>', chooser)

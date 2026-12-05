@@ -46,15 +46,10 @@
     /* the row is the ONE height source for its controls (law C8); without it a button falls back to
        its content height, ~29px, under the AA target floor (ruling D) */
     --control-height: var(--touch-target-compact);
+    --row-gap: var(--space-3);
   }
   .column .chooser {
     --chooser-control-height: var(--touch-target-compact);
-  }
-  .column footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
   }
   /* a button that names a whole consequence can outgrow S; it wraps rather than push the page wide */
   .column footer > button {
@@ -70,9 +65,7 @@
 @layer components {
   /* the no-JS two-step remove: a sentence in the file-row's tools slot */
   .confirm {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-2);
+    --row-align: baseline;
     font: var(--type-meta);
     color: var(--ink-2);
   }
