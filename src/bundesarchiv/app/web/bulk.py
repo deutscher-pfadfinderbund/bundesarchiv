@@ -180,19 +180,12 @@ FIELDS: tuple[BulkField, ...] = (
 BY_TARGET: Mapping[str, BulkField] = {f.target: f for f in FIELDS}
 
 
-#: The Feld ``<select>``'s options: the placeholder first (empty, server-rejected with "Bitte ein
-#: Feld wählen."), then every field in spec §1 order.
-_FIELD_OPTIONS: tuple[tuple[str, str], ...] = (
-    ("", "Feld wählen"),
-    *((f.target, f.label) for f in FIELDS),
+#: The Feld ``<select>``'s options as (value, caption, widget): the placeholder first (empty,
+#: server-rejected with "Bitte ein Feld wählen.", no widget), then every field in spec §1 order.
+_FIELD_OPTIONS: tuple[tuple[str, str, str], ...] = (
+    ("", "Feld wählen", ""),
+    *((f.target, f.label, f.value_input) for f in FIELDS),
 )
-
-#: value_input → the space-separated targets that widget serves, the chooser's ``data-bulk-value``
-#: tokens (layouts.css matches them to show exactly one widget). Derived, never typed out.
-_WIDGET_TARGETS: dict[str, str] = {
-    value_input: " ".join(f.target for f in FIELDS if f.value_input == value_input)
-    for value_input in dict.fromkeys(f.value_input for f in FIELDS)
-}
 
 
 def field_picker_context(
@@ -204,7 +197,6 @@ def field_picker_context(
         "field_picker_field": field,
         "field_picker_value": value,
         "field_picker_field_options": _FIELD_OPTIONS,
-        "field_picker_targets": _WIDGET_TARGETS,
         "field_picker_media_type_options": vocab.media_type_options(),
         "field_picker_document_type_groups": vocab.grouped_document_type_options(),
         "field_picker_collection_options": chooser.options(),

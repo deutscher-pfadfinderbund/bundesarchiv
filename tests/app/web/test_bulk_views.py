@@ -114,7 +114,8 @@ def test_every_field_echoes_its_rejected_value(two_drafts: Corpus, field: str) -
     )
     body = response.content.decode()
     assert "Keine Einträge ausgewählt." in body  # verbatim error
-    assert f'<option value="{field}" selected>' in body  # the chosen Feld stays chosen
+    # the chosen Feld stays chosen
+    assert re.search(f'<option value="{field}"[^>]* selected>', body)
     echoed = (
         f'name="{widget}" value="{value}"'
         if widget == "value_text"
@@ -123,16 +124,21 @@ def test_every_field_echoes_its_rejected_value(two_drafts: Corpus, field: str) -
     assert echoed in body
 
 
-def test_every_bulk_field_has_exactly_one_value_widget(two_drafts: Corpus) -> None:
-    # data-bulk-value is what layouts.css matches to reveal a widget, so every target from
-    # bulk.FIELDS must sit on exactly one widget.
+def test_every_field_option_names_a_widget_the_chooser_renders_once(two_drafts: Corpus) -> None:
+    # layouts.css shows the widget whose data-bulk-value equals the checked option's data-widget
     body = (
         client_as(Archivist())
         .post("/articles/bulk-edit", {"field": "creator", "value_text": "x", "confirmed": "1"})
         .content.decode()
     )
-    tokens = [t for attr in re.findall(r'data-bulk-value="([^"]*)"', body) for t in attr.split()]
-    assert sorted(tokens) == sorted(f.target for f in bulk.FIELDS)
+    feld = body.split('<select name="field">', 1)[1].split("</select>", 1)[0]
+    options = dict(re.findall(r'<option value="([^"]*)"(?: data-widget="([^"]*)")?', feld))
+    assert {f.target: options[f.target] for f in bulk.FIELDS} == {
+        f.target: f.value_input for f in bulk.FIELDS
+    }
+    assert options[""] == ""  # the placeholder shows no widget
+    widgets = re.findall(r'data-bulk-value="([^"]*)"', body)
+    assert sorted(widgets) == sorted({f.value_input for f in bulk.FIELDS})
 
 
 def test_placeholder_field_re_render_preserves_the_typed_value(two_drafts: Corpus) -> None:
