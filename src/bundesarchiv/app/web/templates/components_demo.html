@@ -90,6 +90,7 @@ components; this storyboard updates in lockstep with them.
       outline: var(--focus-width) solid var(--ink);
       outline-offset: var(--focus-width);
     }
+    .col > :is(p, dl) { margin-block: 1em; }
     .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
     /* the expandable list's caller list: the start page uses .tiles, which lives in layouts.css,
        and this page does not load layouts.css (it restyles the page) — so a plain one-column list */

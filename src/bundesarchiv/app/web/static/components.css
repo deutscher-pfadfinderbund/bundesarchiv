@@ -11,6 +11,10 @@
   ::after {
     box-sizing: border-box;
   }
+  /* a popover keeps the UA's auto margin: it centres the panel where anchor positioning is missing */
+  :is(p, h1, h2, ul, ol, dl, dd, figure):not([popover]) {
+    margin: 0;
+  }
 
   /* form controls do not inherit by browser default; reset once, so parts never restate it */
   :where(input, select, textarea, button) {
@@ -254,7 +258,6 @@
      A form inside a PANEL is a list line instead — `.menu-form` owns that. */
   .actions form:not([popover]) {
     display: inline;
-    margin: 0;
   }
   /* a toolbar's text link (the list's "Papierkorb") takes the meta type its buttons set */
   [role="toolbar"] > a:not(.button) {
@@ -345,7 +348,6 @@
   ul.register {
     display: flex;
     flex-direction: column;
-    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -466,12 +468,11 @@
   }
   .resume > h2 {
     display: inline;
-    margin: 0 var(--space-2) 0 0;
+    margin-inline-end: var(--space-2);
     font: inherit;
   }
   .resume > ul {
     display: inline;
-    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -721,7 +722,6 @@
     color: var(--ink);
   }
   .section-head > :is(h1, h2) {
-    margin: 0;
     --_head-type: var(--section-head-type, var(--type-title));
     font: var(--_head-type);
   }
@@ -738,9 +738,6 @@
     font: var(--type-meta);
     color: var(--ink-2);
   }
-  .conflict-notice > p {
-    margin: 0;
-  }
   .conflict-notice-head {
     font: var(--type-subhead);
     color: var(--error);
@@ -753,9 +750,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-  }
-  .record-meta > p {
-    margin: 0;
   }
   /* Gruppen means something only at the GROUPS rung */
   .record-meta:not(:has(option[value="groups"]:checked)) > .field[data-shows-with="groups"] {
@@ -976,7 +970,6 @@
   /* an entry that POSTs is a line, even in an .actions row */
   .menu li > form.menu-form {
     display: block;
-    margin: 0;
   }
   /* an entry with a count (a filter slot's value): the words, then the count at the end edge */
   /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (ul:not(.menu)) */
@@ -1034,7 +1027,6 @@
   }
   .byline :is(dt, dd) {
     display: inline;
-    margin: 0;
   }
   .byline dt {
     margin-inline-end: var(--space-2);
@@ -1121,7 +1113,6 @@
   }
   .autocomplete-group > ul {
     flex: 1 1 20rem; /* below this the options wrap under their kind: a title keeps its width */
-    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -1138,13 +1129,9 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--space-1) var(--space-5);
-    margin: 0;
   }
   .popover dt {
     font: var(--type-mono);
-  }
-  .popover dd {
-    margin: 0;
   }
 
   /* ---- toolpanel — one action's own small panel, a native [popover] opened by its button: a
@@ -1174,9 +1161,6 @@
       inset-inline: var(--_toolpanel-inset);
       justify-self: var(--_toolpanel-justify);
     }
-  }
-  .toolpanel > * {
-    margin: 0;
   }
   .toolpanel > * + * {
     margin-block-start: var(--space-5);
@@ -1297,10 +1281,10 @@
   .ledger td.title > a:first-child:hover {
     text-decoration: underline;
   }
-  /* the matching pages under the title; the margin also drops the dl's own */
+  /* the matching pages under the title */
   .ledger td.title > .byline {
     --byline-font: var(--type-meta);
-    margin: var(--space-1) 0 0;
+    margin-block-start: var(--space-1);
   }
   .ledger td:not(.title, .select) {
     font: var(--type-meta);
@@ -1503,11 +1487,11 @@
     text-align: center;
   }
   .empty-state > p {
-    margin: 0 0 var(--space-1);
+    margin-block-end: var(--space-1);
     font: var(--type-title);
   }
   .empty-state > p + p {
-    margin: 0;
+    margin-block-end: 0;
     font: var(--type-body);
     color: var(--ink-2);
   }
@@ -1516,7 +1500,6 @@
      title as the entry, then meta lines one tier quieter — the why line (its matched words in ink),
      the matching pages, the facts. Rows part by air, no rule. ---- */
   ol.reading {
-    margin: 0;
     padding: 0;
     list-style: none;
     max-inline-size: 48rem; /* a hit's reading width: one structural size, no token fits */
@@ -1526,9 +1509,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-  }
-  .reading > li > p {
-    margin: 0;
   }
   .reading > li + li {
     margin-block-start: var(--space-6);
