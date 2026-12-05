@@ -255,6 +255,16 @@ def test_apply_bulk_property_every_ulid_in_exactly_one_bucket() -> None:
     assert outcome.saved + len(outcome.conflicted) + len(outcome.missing) == distinct
 
 
+def test_apply_bulk_a_collection_gone_at_commit_conflicts_and_writes_nothing() -> None:
+    archive = _archive_with(_article(ulid="01A"))  # the archive holds no Collection at all
+    before = archive.articles.load(ID_01A)
+    outcome = bulk.apply_bulk(
+        archive, [ID_01A], bulk.BY_TARGET["collection_id"], "C2", changed_by="tester"
+    )
+    assert (outcome.saved, [r.ulid for r in outcome.conflicted]) == (0, ["01A"])
+    assert archive.articles.load(ID_01A) == before
+
+
 def test_apply_bulk_media_type_reports_doctype_cleared() -> None:
     archive = _archive_with(_article(ulid="01A", media_type="Schrifttum", document_type="Brief"))
     outcome = bulk.apply_bulk(
