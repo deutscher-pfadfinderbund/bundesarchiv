@@ -149,20 +149,17 @@
 
 /* ==== COMPONENTS ==== */
 @layer components {
-  /* ---- layouts — composed in the template beside a component, which sets only their knobs.
-     A knob is declared here, never read with a fallback: a nested layout starts from its own ---- */
+  /* ---- layouts — composed in the template beside a component. In :where(), so the component's
+     own gap and align-items win. ---- */
   :where(.stack) {
-    --stack-gap: var(--space-3);
     display: flex;
     flex-direction: column;
-    gap: var(--stack-gap);
+    gap: var(--space-3);
   }
   :where(.row, .wrap-row) {
-    --row-gap: var(--space-2);
-    --row-align: center;
     display: flex;
-    align-items: var(--row-align);
-    gap: var(--row-gap);
+    align-items: center;
+    gap: var(--space-2);
   }
   :where(.wrap-row) {
     flex-wrap: wrap;
@@ -319,8 +316,8 @@
 
   /* ---- register-row — the whole row is the link; only the label underlines (rows 6, 20) ---- */
   .register-row {
-    --row-gap: var(--space-4);
-    --row-align: baseline;
+    gap: var(--space-4);
+    align-items: baseline;
     padding-block: var(--space-2);
     text-decoration: none;
   }
@@ -364,7 +361,7 @@
   /* the bar is a <meter> (the CSP blocks a style attribute); browsers draw a meter through vendor
      pseudo-elements only */
   .register-row:has(> .register-bar) {
-    --row-align: center;
+    align-items: center;
     padding-block: var(--space-1);
   }
   .register-label:has(+ .register-bar) {
@@ -511,8 +508,8 @@
     grid-column: 2;
   }
   .file-row-name {
-    --row-gap: var(--space-1) var(--space-3);
-    --row-align: baseline;
+    gap: var(--space-1) var(--space-3);
+    align-items: baseline;
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
@@ -635,8 +632,8 @@
 
   /* ---- section-head — a heading over its section; at most one aside touches it ---- */
   .section-head {
-    --row-gap: var(--space-2) var(--space-5);
-    --row-align: baseline;
+    gap: var(--space-2) var(--space-5);
+    align-items: baseline;
   }
   .section-head-aside {
     font: var(--type-meta);
@@ -652,7 +649,7 @@
 
   /* ---- conflict notice — it outranks everything around it (register rows 5, 15) ---- */
   .conflict-notice {
-    --stack-gap: var(--space-1);
+    gap: var(--space-1);
     padding-block-start: var(--space-3);
     border-block-start: var(--state-border) solid var(--error);
     font: var(--type-meta);
@@ -674,7 +671,7 @@
   }
   .record-meta-actions {
     --control-height: var(--touch-target-compact);
-    --row-gap: var(--space-3) var(--space-5);
+    gap: var(--space-3) var(--space-5);
   }
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
@@ -951,8 +948,8 @@
   }
   /* a grouped list: each group's kind in a start column; too narrow, the options wrap under it */
   .autocomplete-group {
-    --row-gap: 0 var(--space-3);
-    --row-align: baseline; /* the kind sits on its first option's baseline */
+    gap: 0 var(--space-3);
+    align-items: baseline; /* the kind sits on its first option's baseline */
   }
   .autocomplete-group + .autocomplete-group,
   .autocomplete-all {
@@ -1010,12 +1007,12 @@
     min-inline-size: var(--measure-menu);
   }
   .toolpanel > ul label {
-    --row-gap: var(--space-3);
+    gap: var(--space-3);
     font: var(--type-meta);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
   .checks a {
-    --row-gap: var(--space-3);
+    gap: var(--space-3);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a crumb */
   .checks a::before {
@@ -1178,8 +1175,8 @@
 
   /* ---- pager: a step that cannot move yet stays, in Faint and the same type ---- */
   .pager {
-    --row-gap: var(--space-2) var(--space-5);
-    --row-align: baseline;
+    gap: var(--space-2) var(--space-5);
+    align-items: baseline;
     container-type: inline-size;
     justify-content: flex-end;
     font: var(--type-meta);
@@ -1190,8 +1187,8 @@
   }
   /* the steps and the range: one group, so the row wraps between its two parts only */
   .pager-steps {
-    --row-gap: var(--space-5);
-    --row-align: baseline;
+    gap: var(--space-5);
+    align-items: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell's link */
   .pager-steps > a {
@@ -1234,7 +1231,7 @@
     }
   }
   .pager-sizes {
-    --row-gap: var(--space-4);
+    gap: var(--space-4);
   }
   .pager-sizes > [aria-current] {
     color: var(--ink);
@@ -1261,14 +1258,14 @@
   }
   .reading > li {
     --byline-font: var(--type-meta);
-    --stack-gap: var(--space-1);
+    gap: var(--space-1);
   }
   .reading > li + li {
     margin-block-start: var(--space-6);
   }
   .reading-title {
-    --row-gap: var(--space-1) var(--space-3);
-    --row-align: baseline;
+    gap: var(--space-1) var(--space-3);
+    align-items: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
   .reading-title > a {
@@ -1291,7 +1288,7 @@
 
   /* ---- view-switch — the hit count and the two views of one search ---- */
   .view-switch {
-    --row-gap: var(--space-2) var(--space-5);
+    gap: var(--space-2) var(--space-5);
     font: var(--type-meta);
     color: var(--ink-2);
   }
@@ -1301,7 +1298,7 @@
     padding-inline-end: calc(var(--space-5) - var(--space-2));
   }
   .view-switch > nav {
-    --row-gap: var(--space-4);
+    gap: var(--space-4);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
   .view-switch a {

@@ -8,11 +8,11 @@
     padding: var(--space-8) var(--gutter);
   }
   .article-page > article {
-    --stack-gap: var(--space-8);
+    gap: var(--space-8);
   }
   /* inside the head the stack owns every gap: its parts read as one block */
   .article-page > article > header {
-    --stack-gap: var(--space-4);
+    gap: var(--space-4);
   }
   .article-page h1 {
     max-width: var(--measure-title);
@@ -20,7 +20,7 @@
   }
 
   .record-head {
-    --row-gap: var(--space-3) var(--space-6);
+    gap: var(--space-3) var(--space-6);
     justify-content: space-between;
   }
   .record-head > .actions {
@@ -39,7 +39,7 @@
   }
 
   .prose {
-    --stack-gap: var(--space-4);
+    gap: var(--space-4);
     max-width: var(--measure-prose);
   }
 }
@@ -244,8 +244,8 @@
   }
   .media-rows > div {
     --_row-height: 13.5rem; /* the mocks' row: no token names a picture height */
-    --row-gap: var(--space-4) var(--space-3);
-    --row-align: normal;
+    gap: var(--space-4) var(--space-3);
+    align-items: normal;
   }
   @media (width < 40rem) /* S (DESIGN.md space budget) */ {
     .media-rows > div {

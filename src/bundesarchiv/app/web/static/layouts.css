@@ -23,7 +23,7 @@
     padding: var(--search-sentence-pad, var(--space-4) var(--page-inset) var(--space-2));
   }
   .search-sentence {
-    --row-align: baseline;
+    align-items: baseline;
     /* the containing block for its menus' panels (law C12) */
     position: relative;
     font: var(--type-query);
@@ -62,7 +62,7 @@
   /* a slot is one unit, "in" and the dot inside it: "in" never ends a line alone and no line
      starts with a dot (it trails the slot before it) */
   .search-sentence-slots > div {
-    --row-align: baseline;
+    align-items: baseline;
   }
   .search-sentence-slots > div:not(:last-child)::after {
     content: "·";
@@ -134,7 +134,7 @@
 
   /* ---- the tool row's selection tools (owner 2026-09-30): they fill the row's start ---- */
   .bulk {
-    --row-gap: var(--space-2) var(--space-4);
+    gap: var(--space-2) var(--space-4);
     flex: 1;
     font: var(--type-meta);
   }
@@ -157,8 +157,8 @@
   /* ---- Feld chooser — exactly one value widget shows, the select's :checked option's, with no
      JS. A new widget needs its selector here; a new field does not. ---- */
   .chooser {
-    --row-gap: var(--space-3);
-    --row-align: flex-end;
+    gap: var(--space-3);
+    align-items: flex-end;
   }
   .chooser .actions {
     --control-height: var(--touch-target-compact);
@@ -189,8 +189,8 @@
   }
   /* the sheet's own column gap is the one unit through header, toolbar and meta */
   .pane header {
-    --row-gap: var(--space-3);
-    --row-align: baseline;
+    gap: var(--space-3);
+    align-items: baseline;
   }
   .pane header h2 {
     flex: 1 1 auto;
@@ -224,7 +224,7 @@
     border: var(--line-width) solid var(--edge);
   }
   .pane li p {
-    --row-gap: 0 var(--space-3);
+    gap: 0 var(--space-3);
     margin-top: var(--space-1);
     font: var(--type-meta);
     color: var(--ink-2);
@@ -235,7 +235,7 @@
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   body > header {
     --control-height: var(--touch-target-compact);
-    --row-gap: var(--space-3) var(--space-4);
+    gap: var(--space-3) var(--space-4);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
     /* above any sticky element its panels drop over (the scale: --z-* in tokens.css) */
@@ -439,7 +439,7 @@
     margin-block-end: var(--space-4);
   }
   .column header {
-    --row-gap: var(--space-2) var(--space-3);
+    gap: var(--space-2) var(--space-3);
     margin-bottom: var(--space-6);
   }
   .column header strong {
@@ -507,7 +507,7 @@
     grid-area: meta;
   }
   .form-sheet > div {
-    --stack-gap: var(--space-8);
+    gap: var(--space-8);
     grid-area: body;
     min-width: 0;
     container-type: inline-size;
@@ -518,7 +518,7 @@
     display: contents;
   }
   .form-sheet > div section {
-    --stack-gap: var(--space-4);
+    gap: var(--space-4);
   }
   @media (width >= 80rem) /* space budget L (design-system.md): the margin takes a side column */ {
     .form-sheet {
