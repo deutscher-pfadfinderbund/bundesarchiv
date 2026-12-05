@@ -275,7 +275,7 @@
 }
 
 @layer compositions {
-  /* ---- header bar: wordmark + screen chrome (search / back link) ---- */
+  /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   body > header {
     /* a CONTROL ROW (law C8) — the compact height */
     --control-height: var(--touch-target-compact);
@@ -331,13 +331,8 @@
       margin-left: auto;
     }
   }
-  /* the return-to-work link; on screens whose header holds nothing else it docks right */
-  .back {
-    font: var(--type-meta);
-  }
-  /* whichever of the two trailing items ENDS the row docks it right: the back link on the screens
-     that carry one, otherwise Abmelden (archivist chrome, ADR 0018) */
-  header > :is(.back, .logout):last-child {
+  /* Abmelden docks right where it ends the row (ADR 0018) */
+  header > .logout:last-child {
     margin-left: auto;
   }
   /* no search (the article forms): nothing grows, so the create menu docks the tools right as one
@@ -354,9 +349,8 @@
 
   /* ---- a control row's TEXT occupants consume the row knob too (law C8: EVERY interactive child).
      A bare <a> or <p> is an inline box, and min-height does nothing to one — so the components-layer
-     consumption rule, which names only button/a.button/summary/input/select, could not reach them and
-     they stood at their own line box: a.back 19px and a breadcrumb crumb 18px beside 32px buttons,
-     both under the WCAG 2.2 AA 24px target floor (law D). DIRECT-CHILD paths through the structures the
+     consumption rule, which names only button/a.button/summary/input/select, cannot reach them: at
+     their own line box they stand under the WCAG 2.2 AA 24px target floor (law D). DIRECT-CHILD paths through the structures the
      compositions placed (law C14), so it can never reach into a dropped overlay panel, whose
      entries are sized by the panel's own re-declared knob. ---- */
   :is(body > header, body > header > nav) > :is(a, p) {
@@ -520,9 +514,6 @@
   .column header {
     --row-gap: var(--space-2) var(--space-3);
     margin-bottom: var(--space-6);
-  }
-  .column header h1 {
-    margin-block-end: 0;
   }
   .column header > span {
     display: inline-flex;

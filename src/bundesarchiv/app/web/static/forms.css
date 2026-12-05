@@ -25,22 +25,6 @@
     opacity: var(--in-flight-opacity);
   }
 
-  /* ---- read-only facts: a <dl>; a solid hairline under each fact (dashed is for what reacts, row 6) ---- */
-  .column dl {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .column dt {
-    font: var(--type-label);
-    color: var(--ink-2);
-  }
-  .column dd {
-    font: var(--type-body);
-    padding: var(--space-1) 0;
-    border-bottom: var(--line-width) solid var(--rule);
-  }
-
   /* ---- footer action bar (spec §3): the create/confirm pages' one action row ---- */
   .column footer {
     /* the row is the ONE height source for its controls (law C8); without it a button falls back to

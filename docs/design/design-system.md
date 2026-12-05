@@ -256,8 +256,8 @@ rail; they are split out only as swap units (law C7).
 | Crumbs | `.crumbs` | inline (edit form, article page) | `components.css` crumbs | approved (2026-10-11) |
 | Section head | `.section-head` | inline (edit form) | `components.css` section-head | approved (2026-10-11) |
 | Record margin | `.record-meta` | inline (edit form, create step) | `components.css` record-meta | approved (2026-10-11) |
-| Remove | `.remove` | inline (edit form: media rows, Weitere Angaben) | `components.css` remove | approved (2026-10-11) |
-| Theme toggle | `.theme-toggle` | inline (`workbench/base`: the page footer), script `theme.js` | `components.css` theme toggle | proposed |
+| Remove | `.remove` | inline (edit form: media rows, Weitere Angaben) | `components.css` icon control | approved (2026-10-11) |
+| Theme toggle | `.theme-toggle` | inline (`workbench/base`: the page footer), script `theme.js` | `components.css` icon control | proposed |
 | Screen-reader text | `.visually-hidden` | inline (`components/ref_code_tab`, `_hit_count`, `_field_title`), `combobox.js` (the suggestions' live status) | `components.css` visually hidden | proposed |
 | Skip link | `.skip` | inline (`workbench/base`) | `components.css` skip link | proposed |
 | Add | `.add` | inline (edit form: Weitere Angaben, upload) | `components.css` add | approved (2026-10-11) |
@@ -306,6 +306,7 @@ and CSS section columns, as for the component inventory.
 | Floating panel | `.menu`, `.popover`, `.toolpanel`, `.autocomplete-list` | `components.css` floating panel | proposed |
 | Panel entry | `.menu`, `.autocomplete-list`, `.toolpanel` | `components.css` panel entry | proposed |
 | Icon control | `[role="toolbar"]`, `.actions`, `.remove`, `.theme-toggle`, `.bulk`, `.pane` | `components.css` icon control | proposed |
+| Figure words | `.cover`, `.media-rows` | `detail.css` figure words | proposed |
 | Visually hidden | `.visually-hidden`, `.skip`, `.upload` | `components.css` visually hidden | proposed |
 
 ### Layout primitives
@@ -330,7 +331,6 @@ inventory.
 | Wordmark | `.wordmark` | `workbench/base`, `workbench/door` | `layouts.css` wordmark | proposed |
 | Door | `.door` | `workbench/door` | `layouts.css` door | proposed |
 | Dev stub | `.stub` | `dev.py` (the dev realm's login page, ADR 0025) | `layouts.css` dev stub | proposed |
-| Back link | `.back` | none: no template emits it | `layouts.css` back link | proposed |
 | Stack | `.stack` | the work column and its bulk form, the pane, the start page's areas, the form sheet's lead, body and sections, the article and its head, the record margin, the conflict notice, a Lesesaal hit | `components.css` layouts | proposed |
 | Row | `.row` | the header's search, a search slot, a checkbox field, a register row, a suggestion, a check list entry, the pane's head, the pager's steps and sizes, the view switch's views, the no-JS remove confirm | `components.css` layouts | proposed |
 | Wrap-row | `.wrap-row` | the header band, the search sentence, the selection tools, the Feld chooser, a pane file's line, the column pages' head and footer, the record head, the media rows, a file row's name, the upload, the section head, the record margin's actions, a suggestion group, the pager, a Lesesaal title, the view switch | `components.css` layouts | proposed |

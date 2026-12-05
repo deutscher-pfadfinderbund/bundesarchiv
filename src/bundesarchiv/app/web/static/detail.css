@@ -53,13 +53,16 @@
 }
 
 @layer components {
-  /* ---- cover Platte — the focal point: the first file's tile, then its caption and the download
-     line, both quiet words ---- */
-  .cover :is(figcaption, .download) {
+  /* ---- figure words — a family: under a file's tile on the cover and in the media rows, its
+     caption and then the download line, both quiet words ---- */
+  :is(.cover, .media-rows) :is(figcaption, .download) {
     margin-block-start: var(--space-2);
     color: var(--ink-2);
     font: var(--type-meta);
   }
+
+  /* ---- cover Platte — the focal point: the first file's tile, then its caption and the download
+     line ---- */
   .cover figcaption {
     max-inline-size: var(--measure-prose); /* a caption never runs the column */
   }
@@ -274,12 +277,6 @@
   /* without the script every tile takes one width and its picture its own height */
   .media-rows figure > .media-tile {
     inline-size: var(--_row-height);
-  }
-  /* under a picture: its caption, then the download line, both quiet words, as under the cover */
-  .media-rows :is(figcaption, .download) {
-    margin-block-start: var(--space-2);
-    color: var(--ink-2);
-    font: var(--type-meta);
   }
   .media-rows figcaption {
     overflow: hidden;

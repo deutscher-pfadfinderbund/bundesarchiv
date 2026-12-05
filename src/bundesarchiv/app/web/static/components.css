@@ -136,6 +136,28 @@
     border-color: var(--ink);
   }
 
+  /* tables (DESIGN.md "Register and Ledger") */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th {
+    padding: 0 var(--space-5) var(--space-3) 0;
+    font: var(--type-label);
+    color: var(--ink-2);
+    text-align: start;
+  }
+  td {
+    padding: var(--space-3) var(--space-5) var(--space-3) 0;
+    vertical-align: baseline;
+  }
+  tbody tr + tr td {
+    border-block-start: var(--line-width) solid var(--rule);
+  }
+  :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
   /* the stored value under a field an edit conflict touches: in ink, it is what to decide on */
   .was {
     font: var(--type-meta);
@@ -312,7 +334,9 @@
   :where(
     [role="toolbar"] > :is(a:not(.button), button.link),
     .pane header > a,
-    [role="toolbar"] > .bulk > a
+    [role="toolbar"] > .bulk > a,
+    .remove,
+    .theme-toggle
   ) {
     color: var(--ink-2);
   }
@@ -325,6 +349,11 @@
   [role="toolbar"] > button.link:disabled {
     color: var(--faint);
   }
+  /* the remove × (DESIGN.md Remove) and the page footer's theme toggle take the ink when pressed
+     or focused too; the remove carries .danger, so its ink is red then */
+  :is(.remove, .theme-toggle):is(:hover, :active, :focus-visible) {
+    color: var(--ink);
+  }
 
   /* ---- mark — a state in words, never a box (Entwurf, Titelbild, the dirty register) ---- */
   .mark {
@@ -332,24 +361,6 @@
     color: var(--ink-2);
     --_mark-wrap: var(--mark-wrap, nowrap);
     white-space: var(--_mark-wrap);
-  }
-
-  /* ---- remove — the one × for every removal (DESIGN.md Remove); it carries .danger, so the ink it
-     takes on hover, press and focus is red. Hit area: the icon control's. ---- */
-  .remove {
-    color: var(--ink-2);
-  }
-  .remove:is(:hover, :active, :focus-visible) {
-    color: var(--ink);
-  }
-
-  /* ---- theme toggle — the light/dark toggle in the page footer: a quiet glyph, in ink while
-     pointed at. Hit area: the icon control's. ---- */
-  .theme-toggle {
-    color: var(--ink-2);
-  }
-  .theme-toggle:is(:hover, :active, :focus-visible) {
-    color: var(--ink);
   }
 
   /* ---- add — "+ …" adds one more of its kind, the header's "+ Neu …" voice: text, no frame. A
@@ -1213,23 +1224,8 @@
     position: relative;
     overflow-x: auto;
   }
-  .ledger > table {
-    width: 100%;
-    border-collapse: collapse;
-  }
   .ledger th {
-    padding: 0 var(--space-5) var(--space-3) 0;
-    font: var(--type-label);
-    color: var(--ink-2);
-    text-align: start;
     white-space: nowrap;
-  }
-  .ledger td {
-    padding: var(--space-3) var(--space-5) var(--space-3) 0;
-    vertical-align: baseline;
-  }
-  .ledger tbody tr + tr td {
-    border-block-start: var(--line-width) solid var(--rule);
   }
   /* the sort lives on the head (register row 13): the active direction shows; another sortable
      head shows its ↕ on hover or focus */
@@ -1294,9 +1290,6 @@
   }
   .ledger :where(th, td):where(.select, :last-child) {
     width: 1%;
-  }
-  .ledger :is(th, td):last-child {
-    padding-inline-end: 0;
   }
   /* a cell that sets its filter reads like the others until hovered (round 11); the link is the
      ellipsizing box, so the cell never clips its focus ring */
@@ -1364,27 +1357,6 @@
   /* ---- affected — the records an action touches, one quiet row each (the consequence disclosure,
      design-system.md). The Titel leads with its Signatur; .affected-old is the value the action
      removes, one tier quieter. Values wrap: the disclosure never cuts what is lost. ---- */
-  .affected {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .affected th {
-    padding: 0 var(--space-5) var(--space-3) 0;
-    font: var(--type-label);
-    color: var(--ink-2);
-    text-align: start;
-  }
-  /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell */
-  .affected td {
-    padding: var(--space-3) var(--space-5) var(--space-3) 0;
-    vertical-align: baseline;
-  }
-  .affected :is(th, td):last-child {
-    padding-inline-end: 0;
-  }
-  .affected tbody tr + tr td {
-    border-block-start: var(--line-width) solid var(--rule);
-  }
   .affected-old {
     color: var(--ink-2);
   }
