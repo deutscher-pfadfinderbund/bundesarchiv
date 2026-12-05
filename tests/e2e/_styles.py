@@ -23,7 +23,8 @@ _FINGERPRINT_JS = r"""
     for (const pseudo of [null, '::before', '::after']) {
       const cs = getComputedStyle(el, pseudo);
       if (pseudo && cs.content === 'none') continue;
-      const cls = typeof el.className === 'string' && el.className ? '.' + el.className : '';
+      // htmx's swap classes (htmx-added, htmx-settling) come and go with the timing of the run
+      const cls = [...el.classList].filter((c) => !c.startsWith('htmx-')).map((c) => '.' + c).join('');
       const values = longhands.map((name) => name + ':' + cs.getPropertyValue(name));
       out.push(el.tagName + cls + (pseudo || '') + '|' + values.join(';'));
     }
