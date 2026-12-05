@@ -1,9 +1,6 @@
-/* The article page (a3 mock, docs/design/explorations/2026-09-26-monochrome/a3-artikel): its
-   composition, the cover Platte, the rows of files and the lightbox. Role tokens only.
-   Loads after tokens.css + components.css + layouts.css. */
+/* The article page (a3 mock, docs/design/explorations/2026-09-26-monochrome/a3-artikel). */
 
 @layer compositions {
-  /* the page on the page grid (the header's measure and gutter): the record, then its media */
   .article-page {
     width: 100%;
     max-width: var(--measure);
@@ -13,8 +10,7 @@
   .article-page > article {
     --stack-gap: var(--space-8);
   }
-  /* inside the head the stack owns every gap: origin, description and the labelled lines read as
-     one block */
+  /* inside the head the stack owns every gap: its parts read as one block */
   .article-page > article > header {
     --stack-gap: var(--space-4);
   }
@@ -23,17 +19,14 @@
     font: var(--type-page-title);
   }
 
-  /* the place at the start, the archivist's tools at the end edge of the same line */
   .record-head {
     --row-gap: var(--space-3) var(--space-6);
     justify-content: space-between;
   }
-  /* the tools are a control row (law C8) */
   .record-head > .actions {
     --control-height: var(--touch-target-compact);
     --mark-wrap: normal; /* its marks name a person: a long name wraps instead of widening the page */
   }
-  /* the version list hangs from its own button (components.css overlay placement) */
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
     (justify-self: anchor-center) {
@@ -45,7 +38,6 @@
     }
   }
 
-  /* the Beschreibung: the record's lede, at reading measure */
   .prose {
     --stack-gap: var(--space-4);
     max-width: var(--measure-prose);
@@ -53,27 +45,21 @@
 }
 
 @layer components {
-  /* ---- figure words — a family: under a file's tile on the cover and in the media rows, its
-     caption and then the download line, both quiet words ---- */
+  /* ---- figure words — a family: a file's caption and download line, both quiet words ---- */
   :is(.cover, .media-rows) :is(figcaption, .download) {
     margin-block-start: var(--space-2);
     color: var(--ink-2);
     font: var(--type-meta);
   }
 
-  /* ---- cover Platte — the focal point: the first file's tile, then its caption and the download
-     line ---- */
+  /* ---- cover Platte — the focal point: the first file's tile ---- */
   .cover figcaption {
     max-inline-size: var(--measure-prose); /* a caption never runs the column */
   }
 
-  /* ---- the lightbox: the article's images one at a time on the band's black. A scroll-snap
-     strip, so a swipe or the arrow keys move natively; each slide prints its own counter. The
-     dialog box itself is empty (0x0); its parts sit fixed over the viewport, the strip under the
-     buttons covering all of it, so a swipe or a wheel moves it from anywhere on the black (the
-     ::backdrop shows through it; media.js closes on a click there). Opening and closing fade
-     (the top layer needs overlay and display in the transition; without overlay support it
-     appears and goes at once). ---- */
+  /* ---- the lightbox: a scroll-snap strip of the article's images on the band's black. The dialog
+     box is 0x0; its parts sit fixed over the viewport, so a swipe moves the strip from anywhere.
+     The top layer needs overlay and display in the fade's transition. ---- */
   .lightbox {
     --ink: var(--band-ink);
     --ink-2: var(--band-ink-2);
@@ -224,10 +210,8 @@
       transition-duration: 0.01s;
     }
   }
-  /* the morph (media.js marks the clicked pair [data-morph] and types the transition
-     "lightbox"): the tile's image grows into the shown one and back, by whichever side shows,
-     as long as the dialog fades. The page does not cross-fade under it: the dialog keeps its
-     own fade. */
+  /* the morph (media.js marks the clicked pair [data-morph]): the tile's image grows into the shown
+     one and back; the page does not cross-fade under it */
   :where(:root:active-view-transition-type(lightbox) .lightbox:not([open])) [data-morph] img {
     visibility: hidden; /* while the dialog fades out, the morph carries the picture */
   }
@@ -253,10 +237,8 @@
     }
   }
 
-  /* ---- the files after the cover: rows of equal height, each image in its own shape. Without
-     script every tile takes one width and the rows end ragged; media.js sets each figure's --r
-     (its width over its height) and marks the row [data-justified], and every row then fills the
-     width. A caption is one line and never widens its tile. ---- */
+  /* ---- the files after the cover: rows of equal height. media.js sets each figure's --r and marks
+     the row [data-justified]; without it the rows end ragged. ---- */
   .media-rows h2 {
     margin-block-end: var(--space-3);
     font: var(--type-subhead);
@@ -274,7 +256,6 @@
   .media-rows figure {
     min-width: 0;
   }
-  /* without the script every tile takes one width and its picture its own height */
   .media-rows figure > .media-tile {
     inline-size: var(--_row-height);
   }
