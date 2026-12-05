@@ -1253,8 +1253,8 @@ def test_a_suggested_count_is_drawn_as_a_filter_menus_count(
     suggestions = page.locator(".autocomplete-list")
     expect(suggestions).to_be_visible()
     look = "(el) => { const s = getComputedStyle(el); return [s.fontFamily, s.fontSize, s.fontVariantNumeric, s.color]; }"
-    menu_count = page.locator(".menu li > a > span").first
-    count = suggestions.locator(".autocomplete-count").first
+    menu_count = page.locator(".menu .entry-count").first
+    count = suggestions.locator(".entry-count").first
     date = suggestions.locator("[role=option] > .quiet").first
     assert count.evaluate(look) == menu_count.evaluate(look)
     assert date.evaluate(look) != menu_count.evaluate(look)

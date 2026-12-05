@@ -124,7 +124,7 @@
     padding: var(--space-3) var(--space-5) var(--space-3) 0;
     vertical-align: baseline;
   }
-  tbody tr + tr td {
+  tbody tr + tr {
     border-block-start: var(--line-width) solid var(--rule);
   }
   :is(th, td):last-child {
@@ -259,7 +259,7 @@
   .actions > a:not(.button),
   .theme-toggle,
   .remove,
-  .pane header > a,
+  .pane .pane-close,
   [role="toolbar"] > .bulk > a {
     --_icon-hit: var(--control-height, var(--hit-fallback, var(--touch-target)));
     display: inline-flex;
@@ -271,16 +271,16 @@
   /* quiet until the pointer is on it; disabled, it is no false affordance (Q6) */
   :where(
     [role="toolbar"] > :is(a:not(.button), button.link),
-    .pane header > a,
+    .pane .pane-close,
     [role="toolbar"] > .bulk > a,
     .remove,
     .theme-toggle
   ) {
     color: var(--ink-2);
   }
-  [role="toolbar"] > :is(a:not(.button), button.link):hover:not(:disabled),
-  .pane header > a:hover:not(:disabled),
-  [role="toolbar"] > .bulk > a:hover:not(:disabled) {
+  [role="toolbar"] > :is(a:not(.button), button.link:enabled):hover,
+  .pane .pane-close:hover,
+  [role="toolbar"] > .bulk > a:hover {
     color: var(--ink);
     text-decoration: none;
   }
@@ -331,7 +331,7 @@
   a.register-row:hover .register-label {
     text-decoration: underline;
   }
-  /* the menu's count (.menu li > a > span) in a row of its own: the same face, kept per component
+  /* a panel entry's count (.entry-count) in a row of its own: the same face, kept per component
      because a shared `data` element rule would also restyle the pager and the byline */
   .register-figure {
     font: var(--type-mono-meta);
@@ -395,7 +395,7 @@
   }
 
   /* ---- expandable list — the rest behind "Mehr …" / "Weniger" (DESIGN.md) ---- */
-  .expandable:has(details:not([open])) .expandable-rest,
+  .expandable:not(:has([open])) .expandable-rest,
   .expandable [open] .expandable-more,
   .expandable details:not([open]) .expandable-less {
     display: none;
@@ -623,6 +623,7 @@
     font: var(--type-meta);
     color: var(--ink-2);
   }
+  /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
   .crumbs a:hover {
     color: var(--ink);
   }
@@ -664,7 +665,7 @@
 
   /* ---- record-meta — the form's margin ---- */
   /* Gruppen means something only at the GROUPS rung */
-  .record-meta:not(:has(option[value="groups"]:checked)) > .field[data-shows-with="groups"] {
+  .record-meta:not(:has(option[value="groups"]:checked)) > [data-shows-with="groups"] {
     --field-display: none;
   }
   .record-meta-line {
@@ -722,24 +723,22 @@
   /* ---- panel entry — a family (component rule 4): one entry of a floating panel ---- */
   /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
   .menu li > a,
-  :is(.menu li > button.link, .menu li > form > button.link),
+  .menu button.link,
   .autocomplete-list [role="option"],
-  .toolpanel > ul:not(.menu) a {
+  .toolpanel .checks a {
     min-height: var(--control-height, auto);
     font: var(--type-meta);
     text-decoration: none;
   }
-  :is(.menu li > a, .menu li > button.link, .menu li > form > button.link):hover,
+  :is(.menu li > a, .menu button.link):hover,
   .autocomplete-list [role="option"]:hover {
     text-decoration: underline;
   }
   .menu li > a[aria-current],
-  .toolpanel > ul a[aria-current] {
+  .toolpanel .checks a[aria-current] {
     font-weight: 600;
   }
-  .menu li > a > span,
-  .toolpanel > ul:not(.menu) a > span,
-  .autocomplete-list [role="option"] > .autocomplete-count {
+  :is(.menu, .toolpanel, .autocomplete-list) .entry-count {
     margin-inline-start: auto;
     font: var(--type-mono-meta);
     font-variant-numeric: tabular-nums;
@@ -835,9 +834,9 @@
     min-width: var(--measure-menu);
   }
   /* a fixed label neither wraps nor ellipsizes: the entry's own box pads and centres it */
-  /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (ul:not(.menu)) */
+  /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (.checks) */
   .menu li > a,
-  :is(.menu li > button.link, .menu li > form > button.link) {
+  .menu button.link {
     display: flex;
     align-items: center;
     width: 100%;
@@ -846,7 +845,7 @@
     white-space: nowrap;
     color: var(--ink);
   }
-  /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (ul:not(.menu)) */
+  /* biome-ignore lint/style/noDescendingSpecificity: never a check-list link (.checks) */
   .menu li > a {
     justify-content: space-between;
     gap: var(--space-4);
@@ -936,7 +935,6 @@
     cursor: pointer;
   }
   /* what follows the words (a date, a count) keeps its width: only the words give way */
-  /* biome-ignore lint/style/noDescendingSpecificity: never a toolpanel's span */
   .autocomplete-list [role="option"] > span + span {
     flex: none;
   }
@@ -1015,19 +1013,18 @@
     --row-gap: var(--space-3);
     font: var(--type-meta);
   }
-  /* :not(.menu): the same entries (_facet_item.html) also fill a ul.menu */
-  .toolpanel > ul:not(.menu) a {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
+  /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
+  .checks a {
+    --row-gap: var(--space-3);
   }
-  .toolpanel > ul:not(.menu) a::before {
+  /* biome-ignore lint/style/noDescendingSpecificity: never a crumb */
+  .checks a::before {
     content: "";
     inline-size: 1em;
     block-size: 1em;
     border: var(--line-width) solid currentColor;
   }
-  .toolpanel > ul:not(.menu) a[aria-current]::before {
+  .checks a[aria-current]::before {
     background: currentColor;
   }
   /* the head over one list of the phone's "Filter" fold: which slot its entries set */
@@ -1092,7 +1089,7 @@
     --byline-font: var(--type-meta);
     margin-block-start: var(--space-1);
   }
-  .ledger td:not(.title, .select) {
+  .ledger td.fact {
     font: var(--type-meta);
     color: var(--ink-2);
     white-space: nowrap;
@@ -1121,16 +1118,16 @@
   }
   /* a cell that sets its filter reads like the others until hovered (round 11); the link is the
      ellipsizing box, so the cell never clips its focus ring */
-  .ledger td:not(.title):has(> a) {
+  .ledger td.fact:has(> a) {
     overflow: visible;
   }
-  .ledger td:not(.title) > a {
+  .ledger td.fact > a {
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     text-decoration: none;
   }
-  .ledger td:not(.title) > a:hover {
+  .ledger td.fact > a:hover {
     color: var(--ink);
     text-decoration: underline;
   }
@@ -1149,28 +1146,23 @@
       align-items: baseline;
       padding-block: var(--space-3);
     }
-    .ledger tbody tr + tr {
-      border-block-start: var(--line-width) solid var(--rule);
-    }
-    .ledger tbody tr td,
-    .ledger tbody tr + tr td {
+    .ledger td {
       width: auto;
       max-width: none;
       padding: 0;
-      border: 0;
     }
     .ledger td.title {
       flex-basis: 100%;
       padding-block-end: var(--space-1);
     }
-    .ledger td:not(.title, .select) {
+    .ledger td.fact {
       min-width: 0;
       font: var(--type-meta);
     }
-    .ledger td:not(.title) > a {
+    .ledger td.fact > a {
       display: inline;
     }
-    .ledger td:not(.title, .select):not(:empty) ~ td:not(:empty)::before {
+    .ledger td.fact:not(:empty) ~ td.fact:not(:empty)::before {
       content: "·" / "";
       margin-inline: var(--space-2);
     }

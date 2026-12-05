@@ -49,7 +49,7 @@ that removes it.
       {% endif %}
       {% endfor %}
       <p class="toolpanel-head" id="fold-checks">weitere Filter</p>
-      <ul aria-labelledby="fold-checks">
+      <ul class="checks" aria-labelledby="fold-checks">
         {% for check in filter_checks %}
         {% include "workbench/_facet_item.html" with item=check only %}
         {% endfor %}
@@ -60,7 +60,7 @@ that removes it.
   <div class="search-sentence-add">
     <button class="menu-button" type="button" popovertarget="plus-filter">+ Filter</button>
     <div class="toolpanel" id="plus-filter" popover>
-      <ul>
+      <ul class="checks">
         {% for check in filter_checks %}
         {% include "workbench/_facet_item.html" with item=check only %}
         {% endfor %}

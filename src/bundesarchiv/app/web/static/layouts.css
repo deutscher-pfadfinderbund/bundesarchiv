@@ -64,7 +64,7 @@
   .search-sentence-slots > div {
     --row-align: baseline;
   }
-  .search-sentence-slots > div:has(~ div)::after {
+  .search-sentence-slots > div:not(:last-child)::after {
     content: "·";
     margin-inline: calc(var(--space-3) - var(--space-2)) var(--space-2);
   }
@@ -167,13 +167,11 @@
   .chooser [data-bulk-value] {
     --field-display: none;
   }
-  .chooser:has([name="field"] option:checked[data-widget="value_text"])
-    [data-bulk-value="value_text"],
-  .chooser:has([name="field"] option:checked[data-widget="value_media_type"])
-    [data-bulk-value="value_media_type"],
-  .chooser:has([name="field"] option:checked[data-widget="value_document_type"])
+  .chooser:has(option:checked[data-widget="value_text"]) [data-bulk-value="value_text"],
+  .chooser:has(option:checked[data-widget="value_media_type"]) [data-bulk-value="value_media_type"],
+  .chooser:has(option:checked[data-widget="value_document_type"])
     [data-bulk-value="value_document_type"],
-  .chooser:has([name="field"] option:checked[data-widget="value_collection_id"])
+  .chooser:has(option:checked[data-widget="value_collection_id"])
     [data-bulk-value="value_collection_id"] {
     --field-display: inherit; /* whatever display the context gives every other field */
   }
@@ -200,8 +198,7 @@
     font: var(--type-title);
   }
   /* an icon-only flex item has no text baseline to share, so it aligns to the start */
-  /* biome-ignore lint/style/noDescendingSpecificity: never a sentence's or a toolbar's link */
-  .pane header > a {
+  .pane-close {
     align-self: flex-start;
   }
   /* a named hook (law C1): positional selectors made every pane reshuffle a silent retarget */
@@ -467,7 +464,6 @@
     margin: var(--space-6) auto;
     padding: 0 var(--space-4);
   }
-  /* biome-ignore lint/style/noDescendingSpecificity: the dev stub holds no .column */
   .stub h1 {
     font: var(--type-display);
     margin-block-end: var(--space-3);

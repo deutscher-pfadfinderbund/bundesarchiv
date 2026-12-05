@@ -274,9 +274,9 @@
     }
     & figure {
       flex: var(--r) 1 calc(var(--r) * var(--_row-height));
+      & > .media-tile {
+        inline-size: 100%;
+      }
     }
-  }
-  .media-rows > [data-justified] figure > .media-tile {
-    inline-size: 100%;
   }
 }

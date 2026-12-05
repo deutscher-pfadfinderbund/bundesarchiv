@@ -804,7 +804,7 @@ def test_the_ledger_prints_the_columns_its_viewers_cookie_chose(indexed_corpus: 
     body = client.get(list_url()).content.decode()
     assert _heads(body) == ["title", "date", "collection"]
     assert re.search(
-        r'<td class="collection"><a href="\?collection=FOTOS">Fotografien</a></td>', body
+        r'<td class="[^"]*\bcollection"><a href="\?collection=FOTOS">Fotografien</a></td>', body
     )
     assert ">Aktenbestand</a></td>" in body
 
