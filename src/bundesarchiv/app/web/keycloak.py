@@ -125,7 +125,7 @@ class _Claims(JWTClaimsRegistry):
             raise InvalidClaimError(claim_name)
         super().check_value(claim_name, value)
 
-    def validate_iat(self, value: int) -> None:
+    def validate_iat(self, value: object) -> None:
         if not isinstance(value, int | float) or value > self.now + _IAT_LEEWAY:
             raise InvalidClaimError("iat")
 
