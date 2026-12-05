@@ -100,9 +100,22 @@ def _reach_suggestions_marked(path: str) -> Callable[[Page, str, CorpusHandles],
     def reach(page: Page, base: str, _corpus: CorpusHandles) -> None:
         page.route(re.compile(r"/suggestions(/list)?\?"), long_suggestions)
         page.goto(base + path)
-        page.locator("#search-field").press_sequentially("lager")
+        # a slow run may also ask for "la": the list on show is the answer for the whole word
+        with page.expect_response(re.compile(r"/suggestions(/list)?\?(.*&)?q=lager(&|$)")):
+            page.locator("#search-field").press_sequentially("lager")
         expect(page.locator(".autocomplete-list")).to_be_visible()
-        page.keyboard.press("ArrowDown")
+        results = page.locator("#results")
+        if results.count():
+            # the list answers the typing too; htmx pushes the URL before its swap and drops the
+            # request class only after it
+            expect(page).to_have_url(re.compile(r"[?&]q=lager(&|$)"))
+            expect(results).not_to_have_class(re.compile(r"\bhtmx-request\b"))
+        # no keyup: the first one after a swap searches the list again (htmx re-arms `changed`
+        # on the new #results)
+        page.keyboard.down("ArrowDown")
+        expect(page.locator(".autocomplete-list [role='option']").first).to_have_attribute(
+            "aria-selected", "true"
+        )
 
     return reach
 
