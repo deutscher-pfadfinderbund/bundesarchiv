@@ -15,6 +15,11 @@
   :is(p, h1, h2, ul, ol, dl, dd, figure):not([popover]) {
     margin: 0;
   }
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
 
   /* form controls do not inherit by browser default; reset once, so parts never restate it */
   :where(input, select, textarea, button) {
@@ -348,8 +353,6 @@
   ul.register {
     display: flex;
     flex-direction: column;
-    padding: 0;
-    list-style: none;
   }
 
   /* ---- register-row — one entry of a list that leads somewhere: the label, its figure (a count)
@@ -473,8 +476,6 @@
   }
   .resume > ul {
     display: inline;
-    padding: 0;
-    list-style: none;
   }
   .resume li {
     display: inline;
@@ -1113,8 +1114,6 @@
   }
   .autocomplete-group > ul {
     flex: 1 1 20rem; /* below this the options wrap under their kind: a title keeps its width */
-    padding: 0;
-    list-style: none;
   }
 
   /* ---- popover — the surface a help button opens: a native [popover] holding a <dl> of
@@ -1173,10 +1172,6 @@
   .toolpanel:has(> ul) {
     inline-size: auto;
     min-inline-size: var(--measure-menu);
-  }
-  .toolpanel > ul {
-    padding: 0;
-    list-style: none;
   }
   /* an entry is the panel's hit height (its checkbox consumes the panel's --control-height) in a
      panel entry's type */
@@ -1500,8 +1495,6 @@
      title as the entry, then meta lines one tier quieter — the why line (its matched words in ink),
      the matching pages, the facts. Rows part by air, no rule. ---- */
   ol.reading {
-    padding: 0;
-    list-style: none;
     max-inline-size: 48rem; /* a hit's reading width: one structural size, no token fits */
   }
   .reading > li {

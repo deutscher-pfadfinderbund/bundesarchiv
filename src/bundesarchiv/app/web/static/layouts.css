@@ -266,8 +266,6 @@
   }
   /* media list — cover first (ADR 0015); no media shows one hollow placeholder */
   .pane ul {
-    list-style: none;
-    padding: 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
@@ -478,8 +476,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--_tiles-min), 1fr));
     column-gap: var(--space-8);
-    padding: 0;
-    list-style: none;
   }
 
   /* a list the template marks as rows (Zuletzt hinzugefügt): one full-width row per entry */
