@@ -20,69 +20,62 @@ colors:
 typography:
   wordmark:
     fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
-    fontSize: "1.5rem"
+    fontSize: "1.375rem"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: "1.75rem"
     letterSpacing: "0.06em"
     fontFeature: "small-caps"
-  title:
+  page-title:
     fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
     fontSize: "3rem"
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
-  heading:
-    fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.01em"
+    lineHeight: "3.25rem"
   subhead:
     fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
-    fontSize: "1.35rem"
+    fontSize: "1.375rem"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
-  entry:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.1rem"
-    fontWeight: 400
-    lineHeight: 1.35
+    lineHeight: "1.75rem"
   query:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "1.375rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "1.75rem"
+  entry:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: "1.5rem"
+  title:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: "1.5rem"
   body:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.95rem"
+    fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.5
-  control:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.95rem"
-    fontWeight: 600
-    lineHeight: 1
+    lineHeight: "1.5rem"
   meta:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.85rem"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.4
-  label:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.85rem"
-    fontWeight: 400
-    lineHeight: 1.3
-  note:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.8rem"
-    fontWeight: 400
-    lineHeight: 1.3
+    lineHeight: "1.25rem"
   data:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "0.85rem"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "1.25rem"
+    fontFeature: "tnum"
+  note:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: "1rem"
+  count:
+    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: "1rem"
     fontFeature: "tnum"
 rounded:
   none: "0"
@@ -99,7 +92,7 @@ components:
   button-primary:
     backgroundColor: "{colors.print-black}"
     textColor: "{colors.paper-white}"
-    typography: "{typography.control}"
+    typography: "{typography.meta}"
     rounded: "{rounded.none}"
     padding: "0.75rem 1.25rem"
   button-primary-hover:
@@ -108,7 +101,7 @@ components:
   button-secondary:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.print-black}"
-    typography: "{typography.control}"
+    typography: "{typography.meta}"
     rounded: "{rounded.none}"
     padding: "0.75rem 1.25rem"
   button-secondary-hover:
@@ -215,28 +208,26 @@ removed. Not for warnings, not for emphasis, not for decoration.
 ## Typography
 
 **Serif (rank):** the system serif (ui-serif, Iowan Old Style, New York, Charter, Georgia): wordmark, page title, subhead
-**Sans (work):** the system sans (system-ui, -apple-system, Segoe UI, Roboto): everything else, display and title roles included
+**Sans (work):** the system sans (system-ui, -apple-system, Segoe UI, Roboto): everything else
 **Data Font:** the system mono (ui-monospace, SF Mono, Menlo, Consolas), tabular figures
 
 **Character:** a bookish serif for rank and a neutral sans for work. The serif appears rarely,
 so each appearance means "a new section" or "this record".
 
 ### Hierarchy
-- **Wordmark** (small caps 600, 1.5rem, tracking 0.06em): the top bar's "Bundesarchiv" only.
-- **Page title** (`--type-page-title`, serif 700, 3rem / S 2rem, 1.08): the page h1: the article
+- **Wordmark** (serif small caps 600, 22/28, tracking 0.06em): the top bar's "Bundesarchiv" only.
+- **Page title** (`--type-page-title`, serif 700, 48/52, S 32/36): the page h1: the article
   title, the start heading. On the edit form the title is itself the input (see Components).
-- **Subhead** (serif 700, 1.35rem, 1.25): section heads (the form's sections, onward lists).
-- **Display** (sans 600, 1.35rem, 1.2): a sans heading.
-- **Title** (sans 600, 1.05rem, 1.35): the sans title of a section head or a card.
-- **Entry** (sans 400, 1.1rem, 1.35): the lead of a list row.
-- **Query** (sans 400, 1.25rem / S 1.1rem, 1.4): the search sentence and the large search field.
-- **Body** (sans 400, 0.95rem, 1.5): running text, inputs; prose at most 65ch.
-- **Control** (sans 600, 0.95rem, 1): buttons and pager steps.
-- **Meta** / **Label** (sans 400, 0.85rem): asides, column heads, crumbs, hints / field and fact
-  labels, mixed case.
-- **Note** (sans 400, 0.8rem, Quiet Ink): an annotation touching its label or heading.
-- **Data** (mono 400, 0.85rem, tabular; a count beside a label 0.78rem): dates, Signaturen, counts,
-  when they stand in a column.
+- **Subhead** (serif 700, 22/28): section heads (the form's sections, onward lists).
+- **Query** (sans 400, 22/28, S 18/24): the search sentence and the large search field.
+- **Entry** (sans 400, 18/24): the lead of a list row.
+- **Title** (sans 600, 16/24): the sans title of a section head or a card; pager steps.
+- **Body** (sans 400, 16/24): running text, inputs; prose at most 65ch.
+- **Meta** (sans 400, 14/20): asides, column heads, crumbs, hints, field and fact labels, buttons;
+  mixed case.
+- **Data** (mono 400, 14/20, tabular): dates, Signaturen, counts, when they stand in a column.
+- **Note** (sans 400, 13/16, Quiet Ink): an annotation touching its label or heading.
+- **Count** (mono 400, 13/16, tabular): a count beside a label.
 
 ### Named Rules
 **The Serif Rank Rule.** Serif marks rank: the wordmark, section headings, article titles.
@@ -298,7 +289,7 @@ a floating panel, a placeholder tile. There is no bevel, no pill, no circle; the
 ## Components
 
 ### Buttons
-- **Shape:** square (0), padding 0.75rem 1.25rem, Control type, 1px ink border.
+- **Shape:** square (0), padding 0.75rem 1.25rem, Meta type, 1px ink border.
 - **Primary:** solid Print Black, white text; hover inverts to outline. One per surface (Speichern,
   Anlegen, Suchen, the door's login).
 - **Secondary:** outline, ink text; hover fills.

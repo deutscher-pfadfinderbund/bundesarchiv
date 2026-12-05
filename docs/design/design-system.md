@@ -218,10 +218,11 @@ page. Values: `DESIGN.md` frontmatter (light) and `.impeccable/design.json` (the
 | `--band-*` | the top bar's inverse band | 4.5:1 within the band |
 | `--error` | errors, conflicts, removing controls about to act | 4.5:1 on ground |
 
-- **Type roles:** wordmark, title, heading, subhead, entry, query, body, control, meta, label,
-  note, data. Every text node maps to exactly one role; an ad-hoc size or weight is the
-  typographic raw hex. Families: system serif (wordmark, section headings, article titles),
-  system sans (everything else), system mono (data in columns).
+- **Type:** the sizes `--text-13` … `--text-48`, each with its line height (13/16, 14/20, 16/24,
+  18/24, 22/28, 32/36, 48/52 px), and the roles wordmark, page-title, subhead, query, entry,
+  title, body, meta, data, note, count. Every text node maps to exactly one role; an ad-hoc size
+  or weight is the typographic raw hex. Families: `--font-serif` (wordmark, section headings,
+  article titles), `--font-sans` (everything else), `--font-mono` (data in columns).
 - **Space:** the 4px scale `--space-1` … `--space-24`, with roles `--pad-control-block`,
   `--pad-control-inline`, `--pad-cell`, `--pad-panel`, `--pad-page`, `--gap-label`, `--gap-row`,
   `--gap-stack`, `--gap-group`, `--gap-block`, `--gutter`. A section gap beats every inner gap by far.
