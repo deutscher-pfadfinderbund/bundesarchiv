@@ -2,11 +2,6 @@
    flatness is load-bearing. */
 
 @layer compositions {
-  /* fields fill the column. The display is a knob on the column, not a declaration on the field, so
-     the Feld chooser can still hide its unchosen widgets here. */
-  .column {
-    --field-display: flex;
-  }
   .column .field {
     width: 100%;
   }
@@ -21,9 +16,6 @@
     /* without it a button falls back to its content height, under the AA target floor (ruling D) */
     --control-height: var(--touch-target-compact);
     --row-gap: var(--space-3);
-  }
-  .column .chooser {
-    --chooser-control-height: var(--touch-target-compact);
   }
   /* a button that names a whole consequence can outgrow S; it wraps rather than push the page wide */
   .column footer > button {

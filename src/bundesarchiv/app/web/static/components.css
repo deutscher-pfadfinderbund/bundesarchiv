@@ -48,11 +48,8 @@
   /* the tokens sit on the button, not on :root, so they resolve against its surface (the band) */
   :where(button, .button, .primary),
   ::file-selector-button {
-    --button-fill: light-dark(var(--ink), var(--ground));
-    --button-fill-ink: light-dark(var(--ground), var(--ink));
     --button-hover: light-dark(var(--ink), var(--page-lift));
     --button-hover-ink: light-dark(var(--ground), var(--ink));
-    --button-primary-hover: light-dark(var(--ground), var(--page-lift));
     display: inline-block;
     /* an inline-block a.button stretched past its line box does not centre as a <button> does */
     align-content: center;
@@ -78,11 +75,11 @@
     color: var(--button-hover-ink);
   }
   .primary {
-    background: var(--button-fill);
-    color: var(--button-fill-ink);
+    background: light-dark(var(--ink), var(--ground));
+    color: light-dark(var(--ground), var(--ink));
   }
   .primary:hover {
-    background: var(--button-primary-hover);
+    background: light-dark(var(--ground), var(--page-lift));
     color: var(--ink);
   }
   /* inline text, or in a toolbar an icon control (that family gives it the hit area) */
@@ -108,8 +105,7 @@
   textarea,
   select,
   input:not([type="checkbox"], [type="radio"], [type="file"]) {
-    --_field-font: var(--field-font, var(--type-meta));
-    font: var(--_field-font);
+    font: var(--field-font, var(--type-meta));
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
     padding: var(--space-1) var(--space-2);
@@ -182,8 +178,7 @@
   /* ---- control rows (law C8): a row sets --control-height once, every control in it consumes
      it. An inline <a> or <p> ignores min-height: layouts.css gives it the row's line box. ---- */
   :is(button, a.button, summary, input, select) {
-    --_control-height: var(--control-height, var(--hit-fallback, auto));
-    min-height: var(--_control-height);
+    min-height: var(--control-height, var(--hit-fallback, auto));
   }
 
   /* ---- visually hidden — a family (component rule 4) ---- */
@@ -216,11 +211,9 @@
   /* ---- field (workbench/_field.html) — a message inside a <label> would join the control's
      accessible name, so a field with one is a <div> with <label for>. ---- */
   .field {
-    --_field-display: var(--field-display, inline-flex);
-    --_field-rows: var(--field-rows, none);
-    display: var(--_field-display);
+    display: var(--field-display, inline-flex);
     flex-direction: column;
-    grid-template-rows: var(--_field-rows);
+    grid-template-rows: var(--field-rows, none);
     gap: var(--space-1);
   }
   @supports (anchor-name: --anchor-probe) and
@@ -260,8 +253,7 @@
      control row or sits inside one, and inside one the row owns the height (C8). */
   [role="toolbar"] {
     --hit-fallback: var(--touch-target-compact);
-    --_toolbar-justify: var(--toolbar-justify, normal);
-    justify-content: var(--_toolbar-justify);
+    justify-content: var(--toolbar-justify, normal);
   }
   /* a mutating action is its own <form>, inline in the row; :not([popover]), or a display rule
      would show a closed panel */
@@ -316,8 +308,7 @@
   .mark {
     font: var(--type-label);
     color: var(--ink-2);
-    --_mark-wrap: var(--mark-wrap, nowrap);
-    white-space: var(--_mark-wrap);
+    white-space: var(--mark-wrap, nowrap);
   }
 
   /* ---- add — "+ …" adds one more of its kind: text, no frame ---- */
@@ -671,8 +662,7 @@
     color: var(--ink);
   }
   .section-head > :is(h1, h2) {
-    --_head-type: var(--section-head-type, var(--type-title));
-    font: var(--_head-type);
+    font: var(--section-head-type, var(--type-title));
   }
 
   /* ---- conflict notice — it outranks everything around it (register rows 5, 15) ---- */
@@ -751,8 +741,7 @@
   :is(.menu li > button.link, .menu li > form > button.link),
   .autocomplete-list [role="option"],
   .toolpanel > ul:not(.menu) a {
-    --_entry-height: var(--control-height, auto);
-    min-height: var(--_entry-height);
+    min-height: var(--control-height, auto);
     font: var(--type-meta);
     text-decoration: none;
   }
@@ -799,7 +788,7 @@
       inset-block-start: anchor(end);
       margin: var(--space-1) 0 0;
     }
-    /* a toolpanel's inline placement is its own knobs' (its section) */
+    /* a toolpanel places itself inline in its own section */
     ul.menu[popover] {
       inset-inline: 0 anchor(end);
       justify-self: end;
@@ -901,9 +890,8 @@
      shifted one slot back and clipped there, so no line begins with a dot. The clip leaves room
      for a focus ring. ---- */
   .byline {
-    --_byline-font: var(--byline-font, var(--type-body));
     --byline-sep: 1.6em;
-    font: var(--_byline-font);
+    font: var(--byline-font, var(--type-body));
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -1020,12 +1008,6 @@
 
   /* ---- toolpanel — one action's own small panel (components/toolpanel_cancel) ---- */
   .toolpanel {
-    --_toolpanel-inset: var(
-      --toolpanel-inset-inline,
-      var(--gutter) max(var(--gutter), anchor(end))
-    );
-    /* safe: a panel wider than the room left of its trigger starts at the gutter, not the edge */
-    --_toolpanel-justify: var(--toolpanel-justify-self, safe end);
     --panel-padding: var(--space-5);
     inline-size: var(--measure-query);
     max-inline-size: min(100%, 100vw - 2 * var(--gutter)); /* the page gutter, also on S */
@@ -1035,8 +1017,9 @@
     (inset-block-start: anchor(end)) and
     (justify-self: anchor-center) {
     .toolpanel {
-      inset-inline: var(--_toolpanel-inset);
-      justify-self: var(--_toolpanel-justify);
+      inset-inline: var(--gutter) max(var(--gutter), anchor(end));
+      /* safe: a panel wider than the room left of its trigger starts at the gutter, not the edge */
+      justify-self: safe end;
     }
   }
   .toolpanel > * + * {
