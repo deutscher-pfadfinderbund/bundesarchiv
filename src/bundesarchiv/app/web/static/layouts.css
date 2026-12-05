@@ -157,7 +157,6 @@
   /* ---- Feld chooser — exactly one value widget shows, the select's :checked option's, with no
      JS. A new widget needs its selector here; a new field does not. ---- */
   .chooser {
-    gap: var(--space-3);
     align-items: flex-end;
   }
   .chooser .actions {
@@ -235,7 +234,7 @@
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   body > header {
     --control-height: var(--touch-target-compact);
-    gap: var(--space-3) var(--gap-group);
+    column-gap: var(--gap-group);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
     /* above any sticky element its panels drop over (the scale: --z-* in tokens.css) */
@@ -439,7 +438,6 @@
     margin-block-end: var(--space-4);
   }
   .column header {
-    gap: var(--space-2) var(--space-3);
     margin-bottom: var(--space-6);
   }
   .column header strong {

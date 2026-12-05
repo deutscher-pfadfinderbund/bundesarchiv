@@ -508,7 +508,6 @@
     grid-column: 2;
   }
   .file-row-name {
-    gap: var(--space-1) var(--space-3);
     align-items: baseline;
     min-inline-size: 0;
     overflow-wrap: anywhere;
@@ -671,7 +670,7 @@
   }
   .record-meta-actions {
     --control-height: var(--touch-target-compact);
-    gap: var(--space-3) var(--gap-group);
+    column-gap: var(--gap-group);
   }
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
@@ -946,7 +945,7 @@
   }
   /* a grouped list: each group's kind in a start column; too narrow, the options wrap under it */
   .autocomplete-group {
-    gap: 0 var(--space-3);
+    row-gap: 0;
     align-items: baseline; /* the kind sits on its first option's baseline */
   }
   .autocomplete-group + .autocomplete-group,
@@ -1003,12 +1002,7 @@
     min-inline-size: var(--measure-menu);
   }
   .toolpanel > ul label {
-    gap: var(--space-3);
     font: var(--type-meta);
-  }
-  /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
-  .checks a {
-    gap: var(--space-3);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a crumb */
   .checks a::before {
@@ -1260,7 +1254,6 @@
     margin-block-start: var(--space-6);
   }
   .reading-title {
-    gap: var(--space-1) var(--space-3);
     align-items: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */

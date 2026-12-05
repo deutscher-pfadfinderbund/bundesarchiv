@@ -15,7 +15,6 @@
   .column footer {
     /* without it a button falls back to its content height, under the AA target floor (ruling D) */
     --control-height: var(--touch-target-compact);
-    gap: var(--space-3);
   }
   /* a button that names a whole consequence can outgrow S; it wraps rather than push the page wide */
   .column footer > button {
