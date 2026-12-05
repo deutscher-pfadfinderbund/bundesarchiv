@@ -50,7 +50,7 @@ Unintentional + has bitten = rethink candidate. Intentional (ADR-backed) + repea
 
 ## Maintenance duties
 
-- **Debt trend.** Re-measure every open ledger entry's indicator; record the new number and date and mark it better / worse / stable. Close entries whose pattern is gone. A trend check is re-measurement, not recollection.
+- **Debt trend.** Re-measure every open ledger entry's indicator; record the new number and date and mark it better / worse / stable. Delete entries whose pattern is gone. A trend check is re-measurement, not recollection.
 
 ### Framework health
 

@@ -7,8 +7,9 @@ from django.shortcuts import render
 from bundesarchiv.app.web import browse, ledger
 from bundesarchiv.app.web.collection_chooser import CollectionChooser
 from bundesarchiv.app.web.panels import new_article_panel
+from bundesarchiv.domain.files import FileKind
 from bundesarchiv.domain.models import ULID
-from bundesarchiv.index.query import FileKind, SearchHit
+from bundesarchiv.index.query import SearchHit
 
 #: Enough rows to scroll: two drafts (with and without a Signatur), one Signatur at the owner's
 #: 8-character ceiling.
@@ -41,10 +42,10 @@ _HITS = tuple(
 )
 
 #: The demo ledger is sorted by Signatur, ascending, so one head shows its direction.
-_LEDGER_QUERY = {"sort": "ref_code"}
+_LEDGER_STATE = browse.SearchState(sort="ref_code")
 
 
-#: The search sentence's parts -- the demo mirror of browse_views._sentence: a set Collection, two
+#: The search sentence's parts -- the demo mirror of browse_views.sentence: a set Collection, two
 #: open slots, one set filter no slot shows, and "+ Filter" (the archivist's two checks).
 _SLOTS: tuple[dict[str, object], ...] = (
     {
@@ -107,8 +108,7 @@ def layout_demo(request: HttpRequest) -> HttpResponse:
             "ledger": ledger.build(
                 _HITS,
                 columns=ledger.DEFAULT_COLUMNS,
-                parsed=browse.parse_query(_LEDGER_QUERY),
-                params=_LEDGER_QUERY,
+                state=_LEDGER_STATE,
                 selection=(),
                 is_archivist=True,
                 selected_ulid=None,

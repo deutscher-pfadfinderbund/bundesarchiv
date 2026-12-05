@@ -14,6 +14,7 @@ from tests._pdfs import text_pdf
 
 from bundesarchiv.app import thumbnails
 from bundesarchiv.app.thumbnails import Size, cached, generate_thumbnail, thumbnail_path
+from bundesarchiv.domain.files import Derived, FileKind, derivations
 from bundesarchiv.domain.models import ULID, MediaRef
 from bundesarchiv.persistence.adapters.localfs import LocalFsObjectStore
 from bundesarchiv.persistence.repository import ArticleRepository
@@ -141,6 +142,39 @@ def test_an_empty_cache_file_is_derived_again(tmp_path: Path) -> None:
         assert display.format == "AVIF"
 
 
+def test_a_cached_tile_is_not_derived_again(tmp_path: Path) -> None:
+    """Every save of an Article queues a tile job per file; the tile of the same bytes stands."""
+    store = LocalFsObjectStore(tmp_path / "canonical")
+    ref = _stored(tmp_path, "scan.png", _png(), "image/png")
+    ArticleRepository(store).save(
+        make_article(_ULID, collection_id="ROOT", media=(ref,)), 0, changed_by="tester"
+    )
+    tile = thumbnail_path(tmp_path / "thumbs", ref.content_hash)
+    tile.parent.mkdir(parents=True)
+    tile.write_bytes(b"the tile an earlier job wrote")
+
+    assert not generate_thumbnail(store, _ULID, ref.content_hash, tmp_path / "thumbs")
+    assert tile.read_bytes() == b"the tile an earlier job wrote"
+
+
+def test_a_cached_tile_still_gets_its_missing_display_version(tmp_path: Path) -> None:
+    """A tile cached before the job also derived the display version still lacks one."""
+    store = LocalFsObjectStore(tmp_path / "canonical")
+    ref = _stored(tmp_path, "scan.png", _png((2400, 1800)), "image/png")
+    ArticleRepository(store).save(
+        make_article(_ULID, collection_id="ROOT", media=(ref,)), 0, changed_by="tester"
+    )
+    tile = thumbnail_path(tmp_path / "thumbs", ref.content_hash)
+    tile.parent.mkdir(parents=True)
+    tile.write_bytes(b"the tile an earlier job wrote")
+
+    generate_thumbnail(store, _ULID, ref.content_hash, tmp_path / "thumbs")
+
+    with Image.open(thumbnail_path(tmp_path / "thumbs", ref.content_hash, Size.DISPLAY)) as display:
+        assert (display.format, display.size) == ("AVIF", (1600, 1200))
+    assert tile.read_bytes() == b"the tile an earlier job wrote"
+
+
 def test_the_kind_is_asked_before_the_cache(tmp_path: Path) -> None:
     """The same bytes stored as an image elsewhere left a display version; as a PDF they have none."""
     ref = _stored(tmp_path, "brief.pdf", _png(), "application/pdf")
@@ -222,3 +256,21 @@ def test_an_unreadable_pdf_derives_no_thumbnail_and_does_not_raise(
     tmp_path: Path, data: bytes
 ) -> None:
     assert _derive(tmp_path, "akte.pdf", data, "application/pdf") is None
+
+
+def test_every_kind_given_a_version_has_a_renderer() -> None:
+    """The domain decides which kinds get a version; their renderers live here, beside Pillow."""
+    a_type_of = {
+        FileKind.IMAGE: "image/png",
+        FileKind.PDF: "application/pdf",
+        FileKind.VIDEO: "video/mp4",
+        FileKind.AUDIO: "audio/mpeg",
+        FileKind.OTHER: "text/plain",
+    }
+    versioned = {
+        kind
+        for kind in FileKind
+        if derivations(MediaRef("f", "h", media_type=a_type_of[kind]))
+        & {Derived.TILE, Derived.DISPLAY}
+    }
+    assert versioned <= thumbnails._RENDERERS.keys()

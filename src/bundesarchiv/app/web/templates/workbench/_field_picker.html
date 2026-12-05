@@ -1,23 +1,22 @@
-{% comment %}The Feld chooser (spec §2 C): the Feld select plus EVERY value widget, of which the CSS
-shows only the one matching the chosen Feld (layouts.css .chooser, via the select's own checked
-option — no JS, and the server reads only the matching widget either way). Rendered by the workbench
-bulk bar and by the confirm page's error mode from one context (bulk.field_picker_context); the
-data-bulk-value tokens and the Feld options derive from bulk.FIELDS. Param: cancel_panel — the tool panel it sits in, which its Abbrechen closes.{% endcomment %}
+{% comment %}The Feld chooser (spec §2 C): EVERY value widget is rendered; layouts.css .chooser shows
+the one whose data-bulk-value equals the checked Feld option's data-widget — no JS, and the server
+reads only that widget either way. Param: cancel_panel — the tool panel it sits in, which its
+Abbrechen closes.{% endcomment %}
 <div class="chooser">
   <label class="field">
     <span>Feld</span>
     <select name="field">
-      {% for value, caption in field_picker_field_options %}
-      <option value="{{ value }}"{% if value == field_picker_field %} selected{% endif %}>{{ caption }}</option>
+      {% for value, caption, widget in field_picker_field_options %}
+      <option value="{{ value }}"{% if widget %} data-widget="{{ widget }}"{% endif %}{% if value == field_picker_field %} selected{% endif %}>{{ caption }}</option>
       {% endfor %}
     </select>
   </label>
 
-  <label class="field" data-bulk-value="{{ field_picker_targets.value_text }}">
+  <label class="field" data-bulk-value="value_text">
     <span>Neuer Wert</span>
     <input type="text" name="value_text" value="{{ field_picker_value }}">
   </label>
-  <label class="field" data-bulk-value="{{ field_picker_targets.value_media_type }}">
+  <label class="field" data-bulk-value="value_media_type">
     <span>Neuer Wert</span>
     <select name="value_media_type"
             hx-get="{% url 'article-bulk-edit-document-types' %}"
@@ -27,7 +26,7 @@ data-bulk-value tokens and the Feld options derive from bulk.FIELDS. Param: canc
       {% endfor %}
     </select>
   </label>
-  <label class="field" data-bulk-value="{{ field_picker_targets.value_document_type }}">
+  <label class="field" data-bulk-value="value_document_type">
     <span>Neuer Wert</span>
     <select name="value_document_type" id="bulk-document-type-select">
       <option value="">— kein Dokumenttyp —</option>
@@ -40,7 +39,7 @@ data-bulk-value tokens and the Feld options derive from bulk.FIELDS. Param: canc
       {% endfor %}
     </select>
   </label>
-  <label class="field" data-bulk-value="{{ field_picker_targets.value_collection_id }}">
+  <label class="field" data-bulk-value="value_collection_id">
     <span>Neuer Wert</span>
     <select name="value_collection_id">
       {% for value, caption in field_picker_collection_options %}

@@ -58,7 +58,7 @@ Most review findings are a second caller restating a decision the first already 
 - **Tests never patch our own code**: a core is tested on its returned value, a shell over `Archive.of(InMemoryObjectStore(), InMemoryIndex)`, the queue through Procrastinate's in-memory connector (`tests/_queue.py`).
 - `monkeypatch` stays only at true externals a test cannot run (the clock, a remote service, a simulated crash); existing patches of our code go when their module is touched. Distrust a test that mostly asserts against its own mocks.
 
-Example, `app/media_text.py`: the core `readable(media)` (the files text is read from, one per hash) and `parse(data, content_hash)` (`Pages | Unreadable | HashMismatch`); the single-item shells `read` (one file) and `record` (one outcome: rows, or the alarm); `fill` composes them with a comprehension. Likewise `articles.derived_jobs` returns the jobs and `_enqueue_derived` enqueues them.
+Example, `app/media_text.py`: the core `readable(media)` (the files text is read from, one per hash) and `parse(data, content_hash)` (`Pages | Unreadable | HashMismatch`); the single-item shells `read` (one file) and `record` (one outcome: rows, or the alarm); `fill` composes them with a comprehension. Likewise `after_write.jobs` returns the jobs a write entails and `after_write.run` runs them.
 
 ### TDD
 
