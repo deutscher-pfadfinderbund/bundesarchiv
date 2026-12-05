@@ -94,7 +94,6 @@ spacing:
   space-6: "1.5rem"
   space-8: "2rem"
   space-12: "3rem"
-  space-16: "4rem"
   space-24: "6rem"
 components:
   button-primary:
