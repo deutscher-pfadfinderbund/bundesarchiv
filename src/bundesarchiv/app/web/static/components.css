@@ -340,7 +340,6 @@
     align-self: start; /* one more row of its kind, not a bar: it keeps its own width in a stack */
     padding: var(--space-1) 0;
     font: var(--type-meta);
-    color: var(--ink);
     cursor: pointer;
   }
   .add:hover {
@@ -1186,7 +1185,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    color: var(--ink);
   }
   .toolpanel > ul:not(.menu) a::before {
     content: "";
@@ -1270,7 +1268,6 @@
 
   .ledger td.title > a:first-child {
     font: var(--type-entry);
-    color: var(--ink);
     text-decoration: none;
   }
   .ledger td.title > a:first-child:hover {
@@ -1515,7 +1512,6 @@
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */
   .reading-title > a {
     font: var(--type-entry);
-    color: var(--ink);
     text-decoration: none;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never inside a panel or the ledger */

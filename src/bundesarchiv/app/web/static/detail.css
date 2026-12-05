@@ -126,7 +126,6 @@
     height: var(--touch-target);
     border: var(--line-width) solid var(--edge);
     background: var(--band-ground);
-    color: var(--ink);
     &:disabled {
       opacity: 0.3;
       cursor: default;
