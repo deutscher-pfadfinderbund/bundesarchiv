@@ -10,6 +10,7 @@ from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, replace
 from typing import BinaryIO
 
+from bundesarchiv.domain.history import VersionEntry, version_entry
 from bundesarchiv.domain.models import ULID, Article, Change, MediaRef, Version
 from bundesarchiv.persistence import _front_matter, readme
 from bundesarchiv.persistence._change import from_front_matter
@@ -61,9 +62,16 @@ class ArticleRepository:
 
     def save(self, article: Article, expected_version: Version, *, changed_by: str) -> Version:
         """Commit `article` as the version after `expected_version`, by `changed_by`, and return
-        it. Raises `Conflict` (writing nothing) on a stale version, `ArchiveError` on media not yet
+        it; when `article` equals the stored one, write nothing and return `expected_version`.
+        Raises `Conflict` (writing nothing) on a stale version, `ArchiveError` on media not yet
         stored."""
-        return self._commit(article, lambda _: article, expected_version, changed_by)
+        return self._commit(
+            article,
+            lambda _: article,
+            expected_version,
+            changed_by,
+            unchanged=lambda text: _equals_stored(article, text),
+        )
 
     def mark_deleted(
         self, article: Article, expected_version: Version, *, changed_by: str
@@ -80,6 +88,8 @@ class ArticleRepository:
         stamped: Callable[[Change], Article],
         expected_version: Version,
         changed_by: str,
+        *,
+        unchanged: Callable[[str], bool] = lambda _: False,
     ) -> Version:
         return commit(
             self._store,
@@ -89,6 +99,7 @@ class ArticleRepository:
             version_of=lambda text: readme.read_version(article.ulid, text),
             render=lambda version, change: readme.encode(stamped(change), version, change),
             precondition=lambda: self._refuse_unstored_media(article),
+            unchanged=unchanged,
         )
 
     def add_media(
@@ -131,10 +142,10 @@ class ArticleRepository:
         closes the stream."""
         return self._store.open_stream(media_key(ulid, ref))
 
-    def versions(self, current: Stored) -> tuple[tuple[Version, Change | None], ...]:
-        """Each version of `current`'s Article by number, with its change record: those kept under
-        `history/` (ADR 0019) below it, then `current`. Of a kept version only the change record is read;
-        one without a readable record gives None."""
+    def versions(self, current: Stored) -> tuple[VersionEntry, ...]:
+        """Each version of `current`'s Article by number: those kept under `history/` (ADR 0019)
+        below it, then `current`, each compared with the version below it. A kept version that does
+        not decode still gives who wrote it and when, if its change record reads."""
         ulid = current.article.ulid
         folder = ARTICLES.folder(ulid)
         kept = sorted(
@@ -142,24 +153,43 @@ class ArticleRepository:
             for key in self._store.list(f"{folder}/history/")
             if (version := history_version(folder, key)) is not None and version < current.version
         )
-        return (
-            *((version, self._kept_change(ulid, history_key(folder, version))) for version in kept),
-            (current.version, current.change),
+        known = {
+            **{version: self._kept(ulid, version) for version in kept},
+            current.version: (current.change, current.article),
+        }
+        articles = {version: article for version, (_, article) in known.items()}
+        return tuple(
+            version_entry(version, change, article, articles.get(version - 1))
+            for version, (change, article) in known.items()
         )
 
-    def _kept_change(self, ulid: ULID, key: str) -> Change | None:
+    def last_version(self, current: Stored) -> VersionEntry:
+        """`current`'s own entry in `versions`; reads only the kept version below it."""
+        version = current.version
+        before = self._kept(current.article.ulid, version - 1)[1] if version > 1 else None
+        return version_entry(version, current.change, current.article, before)
+
+    def _kept(self, ulid: ULID, version: Version) -> tuple[Change | None, Article | None]:
+        """The change record and the Article of a kept version, each None when the file is not
+        there or it does not decode. Any other store error raises."""
+        key = history_key(ARTICLES.folder(ulid), version)
         try:
             text = _front_matter.text_of(key, self._store.read(key))
-            return from_front_matter(_front_matter.parse(ulid, text)[0])
-        except ArchiveError, TypeError, ValueError:
-            return None
+        except NotFound, UnreadableReadme:
+            return None, None
+        try:
+            article, _, change = readme.decode(ulid, text)
+        except UnreadableReadme:
+            return _change_alone(ulid, text), None
+        return change, article
 
     def list_ulids(self) -> Iterable[ULID]:
         return ARTICLES.list_ulids(self._store)
 
-    def scan(self) -> Scan[Article]:
-        """Every saved Article, sorted by whether its README decodes (owner 2026-10-01)."""
-        return ARTICLES.scan(self._store, lambda ulid: self.load(ulid).article)
+    def scan(self) -> Scan[Stored]:
+        """Every saved Article as loaded, sorted by whether its README decodes (owner
+        2026-10-01)."""
+        return ARTICLES.scan(self._store, self.load)
 
     def keys_for(self, ulid: ULID) -> list[StoredKey]:
         """The keys of the Article's folder in the order a save writes them: media, history, the
@@ -236,6 +266,21 @@ class ArticleRepository:
 
     def _read_readme(self, ulid: ULID) -> str:
         return _front_matter.text_of(ulid, self._store.read(ARTICLES.readme_key(ulid)))
+
+
+def _equals_stored(article: Article, text: str) -> bool:
+    try:
+        stored = readme.decode(article.ulid, text)[0]
+    except UnreadableReadme:
+        return False
+    return stored == article
+
+
+def _change_alone(ulid: ULID, text: str) -> Change | None:
+    try:
+        return from_front_matter(_front_matter.parse(ulid, text)[0])
+    except UnreadableReadme, TypeError, ValueError:
+        return None
 
 
 def _name_of(key: str) -> str:

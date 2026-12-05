@@ -7,32 +7,41 @@ never a guessed visibility.
 import datetime
 import logging
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
+from functools import reduce
+from operator import or_
 from typing import TypedDict
 
 from django.db import connection, transaction
-from django.db.models import F, Func
+from django.db.models import F, Func, Q
 
 from bundesarchiv.domain.access import ARCHIVIST_ONLY_FIELDS
 from bundesarchiv.domain.audience import ARCHIVIST_ONLY, effective_audience
 from bundesarchiv.domain.collections import ResolvedChain, resolve_chain
 from bundesarchiv.domain.errors import DomainError
 from bundesarchiv.domain.files import file_kind
-from bundesarchiv.domain.models import ULID, Article, Collection, Lifecycle
-from bundesarchiv.index.models import ArticleIndex, MediaText
+from bundesarchiv.domain.models import (
+    ULID,
+    Article,
+    Collection,
+    Lifecycle,
+    Version,
+)
+from bundesarchiv.index.models import UNSTORABLE, ArticleIndex, ArticleVersion, MediaText
 from bundesarchiv.index.scope import ScopeColumns, _scope_columns
 from bundesarchiv.persistence.collections import CollectionRepository
 from bundesarchiv.persistence.errors import NotFound, UnreadableReadme
 from bundesarchiv.persistence.objectstore import ObjectStore
-from bundesarchiv.persistence.repository import ArticleRepository
+from bundesarchiv.persistence.repository import ArticleRepository, Stored
 
 logger = logging.getLogger(__name__)
 
-# Bump on any change to build_row's output or to the ADR 0011 FTS config, collation or tsvector
-# wrappers; rows of another version trigger a rebuild.
-CONFIG_VERSION = 9
+# Bump on any change to build_row's output, to what ArticleVersion holds, or to the ADR 0011 FTS
+# config, collation or tsvector wrappers; rows of another version trigger a rebuild.
+CONFIG_VERSION = 11
 
 # Never change it, never reuse it for another lock (ADR 0014).
 _INDEX_WRITER_LOCK_KEY = 0x42554E44
@@ -183,12 +192,11 @@ def _scope_dict(scope: ScopeColumns) -> _ScopeRow:
 def _date_columns(
     article: Article, *, cap_year: int
 ) -> tuple[datetime.date | None, datetime.date | None, tuple[int, ...]]:
-    """(date_earliest, date_latest, decades) from the Article's EDTF date, or nulls/empty when
-    it has none. ``date_latest`` is ``None`` for an open-ended interval (the EdtfDate bounds)."""
+    """(date_earliest, date_latest, decades); ``date_earliest`` is ``None`` only when dateless."""
     if article.date is None:
         return None, None, ()
     earliest, latest = article.date.bounds()
-    return earliest, latest, article.date.decades(cap_year=cap_year)
+    return earliest or datetime.date.min, latest, article.date.decades(cap_year=cap_year)
 
 
 def _fail_closed_row(article: Article, *, cap_year: int) -> IndexRow:
@@ -225,9 +233,11 @@ def _collection_lookup(store: ObjectStore) -> tuple[dict[ULID, Collection], tupl
 
 def rebuild(store: ObjectStore) -> RebuildReport:
     """Rebuild the index from the canonical files in one transaction. On return ``ArticleIndex``
-    holds one row per Article, ``MediaText`` holds only text some row names (ADR 0023), and every
-    page vector matches the current config. An Article that cannot be indexed (a ``DomainError``, a
-    README that does not decode) gets an archivist-only row, reported in the ``RebuildReport``.
+    holds one row per Article, ``ArticleVersion`` the versions of each (refilled from the files
+    when the config is stale, else read from a history only where rows are missing), ``MediaText``
+    holds only text some row names (ADR 0023), and every page vector matches the current config.
+    An Article that cannot be indexed (a ``DomainError``, a README that does not decode) gets an
+    archivist-only row, reported in the ``RebuildReport``.
 
     Holds the shared index-writer lock throughout (ADR 0014 v2); searches see the old rows until
     it commits.
@@ -239,7 +249,9 @@ def rebuild(store: ObjectStore) -> RebuildReport:
         _take_writer_lock()
         lookup, unreadable_collections = _collection_lookup(store)
         scan = articles.scan()
-        built = [(a.ulid, *_row_for(a, lookup, cap_year=cap_year)) for a in scan.readable]
+        built = [
+            (s.article.ulid, *_row_for(s.article, lookup, cap_year=cap_year)) for s in scan.readable
+        ]
         rows = [row for _, row, _ in built]
         rows += [_unreadable_row(ulid, cap_year=cap_year) for ulid in scan.unreadable]
         # No row at all leaves nothing to tell which config the kept page vectors were built under.
@@ -248,6 +260,23 @@ def rebuild(store: ObjectStore) -> RebuildReport:
         ArticleIndex.objects.bulk_create(ArticleIndex(**row) for row in rows)
         named = ArticleIndex.objects.annotate(_hash=Func(F("media_hashes"), function="unnest"))
         MediaText.objects.exclude(content_hash__in=named.values("_hash")).delete()
+        gone = ArticleVersion.objects.exclude(ulid__in=ArticleIndex.objects.values("ulid"))
+        (ArticleVersion.objects.all() if stale else gone).delete()
+        logged: defaultdict[str, set[Version]] = defaultdict(set)
+        for ulid, version in ArticleVersion.objects.values_list("ulid", "version"):
+            logged[ulid].add(version)
+        if tails := [
+            Q(ulid=s.article.ulid, version__gt=s.version)
+            for s in scan.readable
+            if any(version > s.version for version in logged[s.article.ulid])
+        ]:
+            ArticleVersion.objects.filter(reduce(or_, tails)).delete()
+        ArticleVersion.objects.bulk_create(
+            row
+            for s in scan.readable
+            if s.version not in logged[s.article.ulid]
+            for row in _version_rows(articles, s, logged[s.article.ulid])
+        )
         if stale:
             # Postgres recomputes a stored generated column
             MediaText.objects.update(text=F("text"))
@@ -271,16 +300,39 @@ def index_article(store: ObjectStore, ulid: ULID, *, lock_timeout_ms: int | None
     with transaction.atomic():
         _take_writer_lock(lock_timeout_ms)
         try:
-            article = articles.load(ulid).article
+            stored = articles.load(ulid)
         except NotFound:
             ArticleIndex.objects.filter(ulid=ulid).delete()
+            ArticleVersion.objects.filter(ulid=ulid).delete()
             return
         except UnreadableReadme:
             row = _unreadable_row(ulid, cap_year=cap_year)
         else:
             lookup, _ = _collection_lookup(store)
-            row, _failed = _row_for(article, lookup, cap_year=cap_year)
+            row, _failed = _row_for(stored.article, lookup, cap_year=cap_year)
+            logged = frozenset(
+                ArticleVersion.objects.filter(ulid=ulid).values_list("version", flat=True)
+            )
+            ArticleVersion.objects.filter(ulid=ulid, version__gte=stored.version).delete()
+            ArticleVersion.objects.bulk_create(_version_rows(articles, stored, logged))
         ArticleIndex.objects.update_or_create(ulid=ulid, defaults=row)
+
+
+def _version_rows(
+    articles: ArticleRepository, stored: Stored, logged: AbstractSet[Version]
+) -> list[ArticleVersion]:
+    """The row of ``stored``'s current version, and the rows of the kept versions below it that
+    ``logged`` lacks. A version is logged only once every kept version below it is, so the whole
+    history is read only when neither the current version nor the one before it is logged; else
+    only the version before it."""
+    current = stored.version
+    complete = current == 1 or current in logged or current - 1 in logged
+    entries = (
+        (articles.last_version(stored),)
+        if complete
+        else [entry for entry in articles.versions(stored) if entry.version not in logged]
+    )
+    return [ArticleVersion.of(stored.article.ulid, entry) for entry in entries]
 
 
 def index_subtree(
@@ -293,7 +345,8 @@ def index_subtree(
     with transaction.atomic():
         _take_writer_lock(lock_timeout_ms)
         lookup, _ = _collection_lookup(store)
-        for article in articles.scan().readable:
+        for stored in articles.scan().readable:
+            article = stored.article
             if _in_subtree(article, collection_ulid, lookup):
                 row, _failed = _row_for(article, lookup, cap_year=cap_year)
                 ArticleIndex.objects.update_or_create(ulid=article.ulid, defaults=row)
@@ -311,9 +364,6 @@ def _in_subtree(article: Article, collection_ulid: ULID, lookup: dict[ULID, Coll
 #: (the densest legacy page holds 13,753 characters).
 _MAX_PAGE_CHARS = 100_000
 
-#: What Postgres refuses in a text column: NUL, and a lone surrogate (it has no UTF-8 form).
-_UNSTORABLE = re.compile("[\x00\ud800-\udfff]")
-
 
 def store_media_text(content_hash: str, pages: Sequence[str]) -> None:
     """Store the page texts of the file with ``content_hash``, page 1 first; no pages stores the
@@ -324,7 +374,7 @@ def store_media_text(content_hash: str, pages: Sequence[str]) -> None:
             MediaText(
                 content_hash=content_hash,
                 page=number,
-                text=_UNSTORABLE.sub("", text)[:_MAX_PAGE_CHARS],
+                text=UNSTORABLE.sub("", text)[:_MAX_PAGE_CHARS],
             )
             for number, text in enumerate(pages or ("",), 1 if pages else 0)
         ),

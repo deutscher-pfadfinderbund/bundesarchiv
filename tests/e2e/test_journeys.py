@@ -1094,7 +1094,7 @@ def test_dirty_register_covers_fields_outside_the_form_subtree(
     page.goto(edit_url)
     expect(page.get_by_text("Nicht gespeicherte Änderungen")).to_be_hidden()
     page.click('button:has-text("+ Angabe hinzufügen")')
-    page.fill('input[name="custom_key"]', "Quelle")
+    page.fill('input[name="custom_key"]:visible', "Quelle")
     expect(page.get_by_text("Nicht gespeicherte Änderungen")).to_be_visible()
     # and the plain path still works: a field inside the form reveals it too
     page.goto(edit_url)
@@ -1777,7 +1777,7 @@ def test_bulk_fresh_ticks_survive_paging(
     page2_box.check()
     expect(page.get_by_text("2 ausgewählt")).to_be_visible()  # off-page 1 + this page's fresh tick
     page.click('a[rel="prev"]')
-    page.wait_for_url("**page=1**")
+    page.wait_for_url(lambda url: "page=" not in url)  # page 1 is the default, not printed
     # page 1 re-renders the selection from the URL alone: tick survived, untick survived
     expect(
         page.locator(f'input[name="selection"][value="{e2e_corpus.second_ulid}"]')
