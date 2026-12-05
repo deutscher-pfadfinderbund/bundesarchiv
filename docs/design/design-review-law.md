@@ -233,27 +233,6 @@ trapezoid register tab lapsed with the square-corner ruling.
    component that happens to sit inside. This is C4 made enforceable:
    components own the inside.
 
-**C15 to C18 are proposals, not binding.** Recorded 2026-11-21 beside the owner's decisions of
-that day; whether they bind is open until a first consolidation (`docs/tech-debt.md` #77) has
-shown what they are worth.
-
-15. **Write only the difference** (the "Inherit first" principle of `design-system.md` as a
-   cascade rule). Before a declaration, ask what the element gets without it: from its parent,
-   the elements layer, its family. A voice (a type role and an ink tier) is set once, on the
-   root of the region that speaks it; a part declares only where it differs.
-16. **An undo is a defect in a default.** A declaration that only cancels one of our own
-   rules (`background: none`, `border: 0`, `margin: 0`, `font: inherit`) may stand once. When
-   a second rule needs the same undo, the default changes (C1) and both undos go.
-17. **One declaration per property per component.** The base rule maps properties to values;
-   a variant, state or context rule sets custom properties and nothing else
-   (`.primary { --button-ground: var(--ink); }`), so a change to the base never touches a
-   variant. Source: Andy Bell, "How I build a button component" (2024).
-18. **A declaration must bite, and consolidation is its own wave.** Every new declaration
-   changes a computed value in at least one gallery state; otherwise it goes, or the state
-   that needs it joins the gallery. Merging restated CSS is a wave of its own that only
-   deletes and merges; its writer runs `mise run test:gallery-diff -- <ref>
-   --fail-on-style-diff` and reports zero differing PNGs and zero differing style fingerprints.
-
 ## Themability law (owner, 2026-08-06)
 
 The design must stay changeable. The lever is the role-token layer, and
