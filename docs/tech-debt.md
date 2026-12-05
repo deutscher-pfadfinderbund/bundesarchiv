@@ -7,7 +7,7 @@ like. The argument for a fix belongs in the issue that graduates from here, not 
 **Entry format** (≤ 6 lines, no exceptions — a longer entry is two entries or a GitHub issue):
 
 ```
-### <n>. <title> — <Strong | Worth exploring | Speculative | in progress (Wn) | done>
+### <n>. <title> — <Strong | Worth exploring | Speculative | in progress (Wn)>
 - **Indicator:** <a count, a line number, a red-test count> (<date measured>)
 - **Evidence:** <file:symbol pointers; "accreted" or the ADR that made it intentional>
 - **Deletion test:** <what happens to complexity if the module/pattern goes away>
@@ -15,8 +15,9 @@ like. The argument for a fix belongs in the issue that graduates from here, not 
 ```
 
 The indicator is what makes a trend check re-measurement rather than vibes. Every audit re-measures
-every open entry, writes the new number with its date, and closes entries whose pattern is gone
-(`audit-architecture` skill, Maintenance duties).
+every open entry, writes the new number with its date, and deletes entries whose pattern is gone
+(`audit-architecture` skill, Maintenance duties): "I want the ledger entry to be deleted instead of
+"done". Git keeps the history, no need to keep noise." (owner, 2026-12-05)
 
 Source: the 2026-09-01 architecture review (two explorers: web layer, domain/persistence spine),
 migrated here from `ARCHITECTURE-CANDIDATES.local.md`. Numbering is that review's; new entries
@@ -46,6 +47,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `catalog.py:149-160`, `bulk_views.py`, `bulk.py`, `catalog_views.py:995-1009`; `vocab.py` in `app/web` is imported by a command and injected into `legacy.py`. Every pair is valid today, so the refusal branches never run.
 - **Deletion test:** free text deletes all 8 pair rules and both routes; `vocab` lists become suggestions. `media_type` still names Medienart and MIME type: rename one.
 - **2026-10-21:** Art becomes several independent questions (#72 folds in). The design waits on the archivists.
+- **2026-11-07:** `vocab.is_valid_pair` called at 3 sites in 2 modules (`catalog.py`, `bulk.py`), down from 6
 
 ## Packages
 
@@ -65,6 +67,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Indicator:** 6 labels in both `card.FIELDS` and `bulk.FIELDS`, a third time in `bulk.apply_field` (2026-10-01, W6)
 - **Evidence:** `card.py:138-293`, `bulk.py:61-71,153-168`, `ledger.py:39`, `browse_views.py:264,650`. Bite: `5c902a2`.
 - **Indicator 2026-10-21, partly better:** `card.LABELS` is one lookup (`reading.py`, `suggestions.py`); `bulk.FIELDS` and `ledger.COLUMNS` still restate labels.
+- **2026-11-07:** `bulk.FIELDS` reads `card.LABELS`; only `ledger.COLUMNS` still restates them.
 - **Sketch:** one label source both registries read; one rule for "Typ".
 
 ### 36. Group strings have no owner — Strong
@@ -74,8 +77,9 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 
 ### 37. "What a non-Archivist may see" is declared in 7 places — Strong
 - **Indicator:** 7 declarations, 3 drift guards, 2 unguarded; 2 contradict on `audience` (2026-10-01, A2; not re-measured 2026-10-31)
-- **Evidence:** `domain/access.py:ARCHIVIST_ONLY_FIELDS`, `index/indexer.py:_BUILDER_FIELDS`, `index/query.py:HEADLINE_FIELDS`/`_SUGGESTED_COLUMNS`, `index/models.py:archivist_text`. Bite: `91900b3` (group names leaked), `ed4c054`.
+- **Evidence:** `domain/access.py:ARCHIVIST_ONLY_FIELDS`, `index/indexer.py:_BUILDER_FIELDS`, `index/query.py:HEADLINE_FIELDS`/`Suggested`, `index/models.py:archivist_text`. Bite: `91900b3` (group names leaked), `ed4c054`.
 - **Indicator 2026-10-21, worse:** `query.HEADLINE_FIELDS` and `query._SUGGESTED_COLUMNS` declare member-visible subsets, each guarded by its own leak suite (`test_leaks_headlines.py`, `test_leaks_suggestions.py`), neither derived from `ARCHIVIST_ONLY_FIELDS`.
+- **Indicator 2026-11-07:** `_SUGGESTED_COLUMNS` is gone: the suggested subset is the `query.Suggested` Literal, held by the type checker only. Still 7 declarations.
 - **Sketch:** one owner of the visible attributes; the Python/SQL scope pair stays two encodings.
 
 ### 39. Mirror push overwrites a remote README without checking its token — Worth exploring
@@ -88,12 +92,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `repository.py:222`, `collections.py:103`.
 - **Indicator 2026-10-21, stable:** 6 call sites in `app/web`, 0 in persistence and domain.
 - **Sketch:** validate once where a key is built.
-
-### 72. File kind is a domain concept living in the Postgres adapter — Strong
-- **Indicator:** 9 modules outside `index` import `FileKind`/`file_kind`/`mime_type` (2026-11-07)
-- **Evidence:** `index/query.py:FileKind`, `index/indexer.py:mime_type,file_kind` (pure); importers `app/thumbnails.py`, `app/media_text.py`, `app/stats.py`, `app/legacy.py`, `app/web/{browse,browse_views,vocab,components_demo,layouts_demo}.py`. `thumbnails` needs only Pillow yet loads the ORM to ask a pure question. Accreted.
-- **Deletion test:** concentrates — one table of kinds and derivations, one cross-layer import per caller gone
-- **Sketch:** `domain/files.py`: `FileKind`, `mime_type(ref)`, `file_kind(ref)`, `derivations(ref) -> frozenset[Derived]`; thumbnails and media_text keep only their renderers
 
 ### 73. Django project settings live in the index package — Worth exploring
 - **Indicator:** 37 settings in `index/settings.py`, 2 about the index (2026-11-07)
@@ -180,47 +178,10 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Deletion test:** concentrates
 - **Sketch:** `app/media.py`: `attach(archive, ulid, incoming, *, changed_by) -> UpdateOutcome`, `finish_staged(archive, staging, key) -> UpdateOutcome | Repeated | None`, pure `admit(...) -> Refusal | None`; the routes keep protocol and gate only. Owner-grilled 2026-11-07.
 
-### 65. What runs after a canonical write has no single owner — done
-- **Indicator:** 6 `after_write.run` call sites in 2 files; `_enqueue_derived` at 2 more; `import_legacy` writes canonical twice with 0 `after_write` calls (2026-11-07). Now: every canonical write goes through `after_write` once: `run` at 6 sites in 2 files, `queue` at 2 in `import_legacy`, which skips the reindex and tile jobs it does itself in batch; `after_write.jobs` is the one list of what a write entails; `_enqueue_derived` 0; `domain.collections.moves_visibility` picks the Collection reindex from the copy the save replaces (2026-11-07)
-- **Evidence:** `app/after_write.py:55-73` owns index sync + mirror enqueue, not the derived jobs (`SavedArticle(ulid)` drops the media); `app/articles.py:36,105,139,157,192-203`, `app/collections.py:28-61` (picks the `Written` variant by reading the stored copy itself); `import_legacy.py:88,115` has a third policy (sync thumbnails, full rebuild, no mirror push, no page text)
-- **Deletion test:** concentrates — the ADR 0013/0014 order lives in one module
-- **Sketch:** `after_write.run(archive, written) -> bool` with `SavedArticle` carrying the Article; pure `after_write.jobs(written) -> tuple[Job, ...]`; pure `domain.collections.moves_visibility(before, after)` picks the variant. Pairs with #66.
-
-### 66. A job is spread over three modules and string-typed references — done
-- **Indicator:** 10 `@app.task` + 7 `enqueue_*` wrappers in `tasks.py`, bodies for 4 in `jobs.py`; tests pin 25 task-name string literals through 24 `queued(` calls (2026-11-07). Now: `jobs.Job`, a closed union of 6 values; `jobs.run(job, deps)` the one dispatch; `tasks.enqueue(job)` and one table (task, queueing lock) the one Procrastinate mapping; 0 `enqueue_*` wrappers, 0 mirror pass-throughs, 0 `isinstance` on the WebDAV adapter; `MirrorPush` carries the record kind; task-name literals in tests: 7, all in the one adapter test (`test_tasks.py`), 0 in `test_services.py` (2026-11-07)
-- **Evidence:** `app/tasks.py:58-180`, `app/jobs.py:22-72` (mirror pass-throughs; `isinstance(remote, WebDavObjectStore)` at :67 leaks the adapter through the `ObjectStore` port), `app/articles.py:162-189` (typed `Thumbnail`/`PageText` flattened to str kwargs + lock strings)
-- **Deletion test:** moves for the mirror pass-throughs, concentrates for the enqueue wrappers
-- **Sketch:** `type Job = Reindex | ReindexSubtree | Thumbnail | PageText | MirrorPush | MirrorDelete`; `enqueue(job)` the one Procrastinate adapter call; `run(job, deps)` the one dispatch; tests assert `Job` values (ADR 0014's reference-job rule kept)
-
-### 67. Search state is passed in two forms; only one decodes — Worth exploring
-- **Indicator:** 26 signatures take `params: Mapping[str, str]` (browse 11, browse_views 9, ledger 5, reading 1); all 4 results builders take both the raw params and `ParsedQuery` (2026-11-07). Drift: `start.py:74` counts drafts sorted by `added`, its link at `:83` sets only `drafts=1`, so the list opens in ulid order.
-- **Evidence:** `browse.py:52-103` (`ParsedQuery`, one-way), `:154-248` (11 link helpers over raw params), `browse_views.py:285-289`, `ledger.py:152-157,195-202,225-226`, `reading.py:65-75`, `legacy_params.py:50-56` (copies `_parse_sort`). #8 is the output model; this is the input model.
-- **Deletion test:** concentrates — the `params` argument leaves 4 builders, presets become states
-- **Sketch:** `SearchState.parse(params)`, `.query()`, `.with_(p, v)`, `.without(p)`, `.search(viewer, facets) -> SearchPage`; law `parse(s.query()) == s`. `test_workbench.py:489` (14 Postgres round trips) becomes a pure round-trip property.
-
-### 68. A search dimension is spelled in 5 tables; its SQL is visible only through Postgres — Worth exploring
-- **Indicator:** `place` at `index/query.py:53,88,271,430,666`; 153 `django_db` marks in `tests/index`, 0 tests import `_apply_filters`/`_without`/`_ordered`; commit `26fc9141` (creator/place) edited 26 lines across the tables (2026-11-07)
-- **Evidence:** `index/query.py:267-273,419-444,662-725` (`_NESTED` :717, `_without` :721): facet exclusion, Medienart→Dokumenttyp nesting and the date-overlap rule exist only as QuerySet→QuerySet steps. Overlaps #10's "a faceted field = 20 files" from the index side.
-- **Deletion test:** concentrates
-- **Sketch:** `DIMENSIONS: tuple[Dimension(name, filter_field, column, shape, nested)]`; pure `where(filters) -> Q` and `facet_plan(filters, wanted) -> Mapping[str, Q]`; `search()` stays the only executor, the leak suites stay on Postgres (ADR 0024 kept)
-
-### 69. The tus protocol adapter is private code inside `catalog_views` — Worth exploring
-- **Indicator:** 143 lines (`catalog_views.py:842-984`); ~35 header-shape cases in `test_chunked_upload.py:236-330`, each through `client_as` + corpus + HTTP; 0 direct tests of `_count`/`_tus_metadata` (2026-11-07)
-- **Evidence:** `:905` a header refusal is revealed only after a `staging.status` lookup; `:897,993` each piece runs `_load_gated` twice (nginx `upload_gate` + the view). Protocol decisions and staging effects interleave in each view.
-- **Deletion test:** moves (own module) and concentrates (one pure decision)
-- **Sketch:** `web/tus.py`: `read(method, headers) -> Create | Append | Head | Delete | Refusal(status)`, `answer(response)` stamps `Tus-Resumable`; header tables run with no client or corpus. Second step after #64.
-
-### 70. `BulkField` registers labels; the behaviour is a string switch — Worth exploring
-- **Indicator:** 10 per-field `field == "…"`/`case "…"` branches in 2 modules; "Medienart ist erforderlich." twice (`catalog.py:132`, `bulk_views.py:74`); `chooser.accepts`/`error()` at 3 sites; `apply_field`'s `case _:` does nothing (2026-11-07)
-- **Evidence:** `bulk.py:27-37` (`FIELDS`: labels and widgets only), `bulk.py:109-121,168,214,249`, `bulk_views.py:73-77,139,192-195`; the edit form's copy at `catalog.py:128-136`, `catalog_views.py:138-141`. 25 HTTP tests are the only way to reach `_validate`.
-- **Deletion test:** concentrates
-- **Sketch:** `BulkField.validate(value, articles) -> str | None`, `.apply(article, value) -> Article`, `.display(raw) -> str`, sharing the per-field rules with the catalog parse; views iterate `FIELDS`. Touches #33/#34 without owning them.
-
 ### 71. The EDTF format is parsed twice — Worth exploring
-- **Indicator:** 5 regexes in `domain/edtf.py:26-48`, 2 more plus hand-written token logic in `app/web/vocab.py:259-327`; the season codes 21–24 declared twice (`vocab.py:293`, `edtf.py:48`); nothing checks the two agree (2026-11-07)
-- **Evidence:** `EdtfDate` offers only `.value`, `.bounds()`, `.decades()`, so vocab re-parses the string to spell it in German and falls back to the raw text at `vocab.py:308`
-- **Deletion test:** concentrates — vocab's parsing goes away
-- **Sketch:** `EdtfDate.parts() -> tuple[EdtfPart, ...]` (kind, year, month, day, season, approximate/uncertain); vocab maps parts to words; one domain table owns the format
+- **Indicator:** 1 module outside `domain/edtf.py` still reads the format itself: `app/legacy.py` `_conflicts_with_columns` slices month and day by position (`value[5:7]`, `value[8:10]`), so a season `1962-22` reads as month 22 (2026-11-07; before: `app/web/vocab.py` too, 2 date regexes, its own season table and hand-written token logic, now 0)
+- **Evidence:** `EdtfDate.parts()` decodes to `Point` (Day, Month, YearSeason, Year, Decade, Century; uncertain/approximate), `OpenEnd` (`..`) or `UnknownEnd` (an empty end) from one Lark grammar; `vocab._spelled` matches the spans, mypy holds the match exhaustive, so no raw-text fallback; `bounds()` derives from the parts
+- **Deletion test:** concentrates — `_conflicts_with_columns` reads the Day/Month span from `parts()`, and the last positional reader goes
 
 ## Implementation patterns
 
@@ -231,7 +192,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `thumbnails.root() -> Path`; callers pass nothing
 
 ### 14. `catalog_views.py` is the wave's dumping ground — Strong (pointer entry)
-- **Indicator:** 1129 lines, 15 routes (2026-11-07, worse; the tus code alone is 143 lines, #69); 1009 lines, 12 routes (2026-10-01; 1380 on 2026-09-02, ~970 before the
+- **Indicator:** 1013 lines, 15 routes (2026-11-07, after #69 moved the tus grammar out); 1129 lines (2026-11-07, before #69); 1009 lines, 12 routes (2026-10-01; 1380 on 2026-09-02, ~970 before the
   registry landed)
 - **Evidence:** routes, the field registry, the structural-save retry, the media drawer and the
   Bestand chooser all live here. Accreted.
@@ -292,10 +253,10 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
   part that should answer a context binds itself to `var(--ink)` (the menu entries had to).
 
 ### 74. Record kind (Article | Collection) has no single seam — Speculative
-- **Indicator:** 10 same-named methods across `ArticleRepository` and `CollectionRepository`; `persistence/fixity.py:78-98` dispatches on the key prefix; `app.mirror.RecordKind` names the kind once more, which `mirror.push` maps back to a repository (`mirror.py:110`) while `mirror.reconcile` iterates both (`mirror.py:138`) (2026-11-07, after #66)
+- **Indicator:** 10 same-named methods across `ArticleRepository` and `CollectionRepository`; `persistence/fixity.py:78-98` dispatches on the key prefix; `app.mirror.RecordKind` names the kind once more, which `mirror.push` maps back to a repository (`mirror.py:110`) while `mirror.reconcile` iterates both (`mirror.py:138`) (2026-11-07)
 - **Evidence:** `persistence/_layout.py:66-67` (`Records` covers the layout part only), `repository.py`, `collections.py`, `fixity.py`, `app/mirror.py`
 - **Deletion test:** concentrates
-- **Sketch:** `RecordKind(layout, codec, media_of, version_of)` with ARTICLE and COLLECTION; repositories, fixity and the mirror iterate the kinds; conformance tests parametrized by kind. `MirrorPush` carries a `RecordKind` since #66; that literal becomes the seam's kind.
+- **Sketch:** `RecordKind(layout, codec, media_of, version_of)` with ARTICLE and COLLECTION; repositories, fixity and the mirror iterate the kinds; conformance tests parametrized by kind. `MirrorPush` carries a `RecordKind`; that literal becomes the seam's kind.
 
 ### 75. The edit overlay union stops being a union at `render()` — Speculative
 - **Indicator:** 5 `isinstance(overlay` in `catalog_views.py`, 0 `match`/`assert_never` on `Overlay` (2026-11-07)
@@ -310,12 +271,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
 ## Tests
-
-### 29. The gallery has no lead without a picture — Worth exploring
-- **Indicator:** 0 gallery states render `.platte:has(.blank)` (2026-10-01, stable)
-- **Evidence:** every e2e corpus file now has a thumbnail (PDFTHUMBS); `static/detail.css`
-- **Deletion test:** a non-renderable corpus file (audio/video) brings the state back
-- **Sketch:** one audio file on a corpus article + a `detail-audio` gallery state
 
 ### 55. Tests monkeypatch our own code — Strong
 - **Indicator:** `monkeypatch.setattr` on a `bundesarchiv` name: `tests/app` 56, `tests/app/web` 48, `tests/persistence` 2, `tests/e2e` 0 (2026-10-11, AST count); `tests/app` 48 once the page-text shells moved, then `tests/app` 47 and `tests/app/web` 47 once the page-text tests dropped theirs (2026-10-11); `tests/app` 25, `tests/app/web` 53, `tests/persistence` 2 once the jobs received their dependencies, 0 `_DEBT` patches on `app.tasks` left (2026-10-18); `tests/app` 11, `tests/app/web` 48, `tests/persistence` 2 once the tests read the in-memory queue, 0 patches of an `enqueue_*` name left (2026-10-18); `tests/app` 5, `tests/app/web` 43, `tests/persistence` 2 once the index sits behind a port, 0 patches on `after_write` left (2026-10-18); `tests/app/web` 30 once the login realm sits behind a port, 0 patches on `keycloak`, `auth_views` or the `viewers` realm calls left (2026-10-18); `tests/app/web` 29 once dev and the tests log in through the dev realm, 0 patches on `viewers` left (2026-10-18); `tests/app` 4, `tests/app/web` 22, `tests/persistence` 0 once the pager, media, pixel-cap, retry and fsync tests dropped theirs: `_DEBT` sites 16 → 6, all sites 36 → 26 (2026-10-21)
@@ -332,12 +287,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Indicator:** 0 relevance judgements on real queries; config `german` fixed by ADR 0011 (2026-10-06)
 - **Evidence:** `index/query.py` ranking; parked on GH #19 until real data exists. Trigger: the archivists' first real searches
 - **Sketch:** collect misranked queries, then weights, a synonym or unaccent dictionary, or a trigram fallback
-
-### 54. A save conflict re-shows the loser's per-file fields over the winner's media — Strong
-- **Indicator:** 2 per-file fields (caption, alt) restored from a conflict without a base comparison (2026-10-07)
-- **Evidence:** `EditSurface.of(...).submitted(...)` -> `apply_media_fields`: the re-shown form overlays the losing editor's caption and alt onto the winner's media, so a second save can silently undo the winner's per-file edits
-- **Sketch:** carry the base version into the conflict re-render and overlay only the fields the loser changed against it
-- **Tracked:** issue #91
 
 ### 60. `test:affected` runs no Postgres-backed web test for a template-only diff — Worth exploring
 - **Indicator:** `scripts/affected.py` RULES: `app/web/**/*.html|css|js` selects `test:gallery` and `test:e2e` only (2026-10-21)

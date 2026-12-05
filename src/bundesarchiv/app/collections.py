@@ -41,5 +41,7 @@ def save_collection(
     """Save ``collection`` over ``stored``, the copy it was edited from: the CAS at its version
     raises ``Conflict`` once another write landed, so ``stored`` is what the save replaces."""
     new_version = archive.collections.save(collection, stored.version, changed_by=changed_by)
+    if new_version == stored.version:
+        return SaveResult(version=new_version, index_updated=True)
     written = after_write.SavedCollection(stored.collection, collection)
     return SaveResult(version=new_version, index_updated=after_write.run(archive, written))

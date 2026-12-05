@@ -14,6 +14,7 @@ from tests._pdfs import text_pdf
 
 from bundesarchiv.app import thumbnails
 from bundesarchiv.app.thumbnails import Size, cached, generate_thumbnail, thumbnail_path
+from bundesarchiv.domain.files import Derived, FileKind, derivations
 from bundesarchiv.domain.models import ULID, MediaRef
 from bundesarchiv.persistence.adapters.localfs import LocalFsObjectStore
 from bundesarchiv.persistence.repository import ArticleRepository
@@ -116,6 +117,21 @@ def test_an_image_derives_its_display_version_on_the_first_miss(tmp_path: Path) 
         assert (display.format, display.size) == ("AVIF", (1600, 1200))
     assert path.stat().st_mode & 0o777 == 0o644
     assert list(path.parent.iterdir()) == [path], "a temp file was left behind"
+
+
+def test_the_job_derives_an_images_display_version_beside_its_tile(tmp_path: Path) -> None:
+    """Pages offer the display version as soon as the job ran, before a lightbox asks for it."""
+    tile = _derive(tmp_path, "scan.png", _png((2400, 1800)), "image/png")
+    assert tile is not None
+    display = tile.with_name(tile.stem + "-1600.avif")
+    with Image.open(display) as version:
+        assert (version.format, version.size) == ("AVIF", (1600, 1200))
+
+
+def test_the_job_derives_no_display_version_for_a_pdf(tmp_path: Path) -> None:
+    tile = _derive(tmp_path, "brief.pdf", _pdf(), "application/pdf")
+    assert tile is not None
+    assert list(tile.parent.iterdir()) == [tile]
 
 
 def test_an_empty_cache_file_is_derived_again(tmp_path: Path) -> None:
@@ -222,3 +238,21 @@ def test_an_unreadable_pdf_derives_no_thumbnail_and_does_not_raise(
     tmp_path: Path, data: bytes
 ) -> None:
     assert _derive(tmp_path, "akte.pdf", data, "application/pdf") is None
+
+
+def test_every_kind_given_a_version_has_a_renderer() -> None:
+    """The domain decides which kinds get a version; their renderers live here, beside Pillow."""
+    a_type_of = {
+        FileKind.IMAGE: "image/png",
+        FileKind.PDF: "application/pdf",
+        FileKind.VIDEO: "video/mp4",
+        FileKind.AUDIO: "audio/mpeg",
+        FileKind.OTHER: "text/plain",
+    }
+    versioned = {
+        kind
+        for kind in FileKind
+        if derivations(MediaRef("f", "h", media_type=a_type_of[kind]))
+        & {Derived.TILE, Derived.DISPLAY}
+    }
+    assert versioned <= thumbnails._RENDERERS.keys()

@@ -11,7 +11,7 @@ from typing import Any, NamedTuple
 import pytest
 from tests.app.web._design_system import COMPONENT, LAYOUT, contract, link, project
 
-from bundesarchiv.app.web import components_demo
+from bundesarchiv.app.web import bulk, components_demo
 
 STATIC = Path(__file__).resolve().parents[3] / "src" / "bundesarchiv" / "app" / "web" / "static"
 
@@ -998,3 +998,20 @@ def test_a_status_rule_breach_is_reported(
     problems = _problems(tmp_path, **kwargs)
     assert len(problems) == 1
     assert reason in problems[0]
+
+
+def test_every_bulk_widget_has_its_chooser_selector() -> None:
+    # without its selector a widget stays hidden whenever a field that uses it is chosen
+    shown = {
+        selector
+        for rule in _parse((STATIC / "layouts.css").read_text())[2]
+        if "--field-display" in rule.properties
+        for selector in _split_top(rule.selectors, ",")
+    }
+    missing = {
+        widget
+        for widget in {f.value_input for f in bulk.FIELDS}
+        if f'.chooser:has([name="field"] option:checked[data-widget="{widget}"]) '
+        f'[data-bulk-value="{widget}"]' not in shown
+    }
+    assert not missing, f"layouts.css shows no chooser widget for {sorted(missing)}"

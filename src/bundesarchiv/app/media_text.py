@@ -17,9 +17,9 @@ from typing import assert_never
 
 from bundesarchiv.app import pdf
 from bundesarchiv.app.archive import Archive
+from bundesarchiv.domain.files import Derived, derivations
 from bundesarchiv.domain.models import ULID, MediaRef
 from bundesarchiv.index import indexer
-from bundesarchiv.index.query import FileKind
 from bundesarchiv.persistence.errors import NotFound
 from bundesarchiv.persistence.repository import content_digest
 
@@ -52,7 +52,7 @@ type Parsed = Pages | Unreadable | HashMismatch
 
 def reads(ref: MediaRef) -> bool:
     """Whether text is derived from ``ref``'s file."""
-    return indexer.file_kind(ref) is FileKind.PDF
+    return Derived.PAGE_TEXT in derivations(ref)
 
 
 def readable(media: Iterable[MediaRef]) -> tuple[MediaRef, ...]:
@@ -123,7 +123,7 @@ def _fill_one(archive: Archive, ulid: ULID, ref: MediaRef) -> Parsed | None:
 
 def missing(archive: Archive) -> tuple[ULID, ...]:
     """The Articles whose README decodes with a ``readable`` file that has no text yet."""
-    files = {a.ulid: readable(a.media) for a in archive.articles.scan().readable}
+    files = {s.article.ulid: readable(s.article.media) for s in archive.articles.scan().readable}
     done = indexer.hashes_with_text(r.content_hash for refs in files.values() for r in refs)
     return tuple(
         ulid for ulid, refs in files.items() if any(r.content_hash not in done for r in refs)

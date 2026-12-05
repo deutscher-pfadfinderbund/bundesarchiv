@@ -13,9 +13,8 @@ from typing import BinaryIO
 from PIL import Image, ImageOps  # noqa: TID251
 
 from bundesarchiv.app import pdf
+from bundesarchiv.domain.files import Derived, FileKind, derivations, file_kind
 from bundesarchiv.domain.models import ULID, MediaRef
-from bundesarchiv.index.indexer import file_kind
-from bundesarchiv.index.query import FileKind
 from bundesarchiv.persistence.errors import NotFound
 from bundesarchiv.persistence.objectstore import ObjectStore
 from bundesarchiv.persistence.repository import ArticleRepository
@@ -59,22 +58,18 @@ def _picture(source: BinaryIO, longest_side: int) -> Image.Image | None:
         return ImageOps.exif_transpose(picture)
 
 
-#: The one place a file kind picks its renderer; a kind without one gets no thumbnail.
+#: The one place a file kind picks its renderer: every kind ``derivations`` gives a version.
 _RENDERERS: dict[FileKind, Renderer] = {
     FileKind.IMAGE: _picture,
     FileKind.PDF: pdf.first_page,
 }
 
-#: A PDF opens in a new tab, so only an image has a display version.
-_KINDS: dict[Size, frozenset[FileKind]] = {
-    Size.TILE: frozenset(_RENDERERS),
-    Size.DISPLAY: frozenset({FileKind.IMAGE}),
-}
+_VERSION_OF_SIZE: dict[Size, Derived] = {Size.TILE: Derived.TILE, Size.DISPLAY: Derived.DISPLAY}
 
 
 def renders(ref: MediaRef, size: Size = Size.TILE) -> bool:
     """Whether ``ref``'s kind has a version of ``size``, so a job or request for it can make one."""
-    return file_kind(ref) in _KINDS[size]
+    return _VERSION_OF_SIZE[size] in derivations(ref)
 
 
 def thumbnail_path(thumbnail_root: Path, content_hash: str, size: Size = Size.TILE) -> Path:
@@ -91,12 +86,14 @@ def is_cached(thumbnail_root: Path, content_hash: str, size: Size = Size.TILE) -
         return False
 
 
-def tile_size(thumbnail_root: Path, content_hash: str) -> tuple[int, int] | None:
-    """The width and height of the cached tile, read from its header (no decode) — the ratio of the
-    file as a browser shows it; None while the cache holds no tile."""
+def version_size(
+    thumbnail_root: Path, content_hash: str, size: Size = Size.TILE
+) -> tuple[int, int] | None:
+    """The width and height of the cached version of ``size``, read from its header (no decode) —
+    the ratio of the file as a browser shows it; None while the cache holds no such version."""
     try:
-        with Image.open(thumbnail_path(thumbnail_root, content_hash)) as tile:
-            return tile.size
+        with Image.open(thumbnail_path(thumbnail_root, content_hash, size)) as version:
+            return version.size
     except OSError:
         return None
 
@@ -105,7 +102,8 @@ def generate_thumbnail(
     store: ObjectStore, ulid: ULID, content_hash: str, thumbnail_root: Path
 ) -> bool:
     """True iff a tile was written; never raises for the file's content. A tile already cached
-    stands: its key is the file's content hash."""
+    stands: its key is the file's content hash. An image's display version is derived beside it,
+    so a page can offer it before a lightbox asks."""
     if is_cached(thumbnail_root, content_hash):
         return False
     articles = ArticleRepository(store)
@@ -116,7 +114,10 @@ def generate_thumbnail(
     ref = next((entry for entry in media if entry.content_hash == content_hash), None)
     if ref is None:
         return False  # the file left the Article before the job ran
-    return _derive(articles, ulid, ref, thumbnail_root, Size.TILE)
+    tile = _derive(articles, ulid, ref, thumbnail_root, Size.TILE)
+    if tile:  # bytes that yield no tile yield no display version either
+        cached(articles, ulid, ref, thumbnail_root, Size.DISPLAY)
+    return tile
 
 
 def cached(

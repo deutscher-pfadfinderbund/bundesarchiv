@@ -190,9 +190,9 @@
     color: var(--ink-2);
   }
 
-  /* ---- Feld chooser — the Feld → value chooser. Exactly ONE value widget shows: the one whose data-bulk-value tokens
-     contain the chosen Feld, derived from the select's own :checked option — no JS, so the no-JS
-     baseline behaves identically. A new bulk field needs its token here (ledger #6).
+  /* ---- Feld chooser — the Feld → value chooser. Exactly ONE value widget shows: the one whose
+     data-bulk-value names the widget of the select's own :checked option — no JS, so the no-JS
+     baseline behaves identically. A new widget needs its selector here; a new field does not.
      Knobs: --chooser-control-height (its action row's height). ---- */
   .chooser {
     --_chooser-height: var(--chooser-control-height, auto);
@@ -212,19 +212,14 @@
   .chooser [data-bulk-value] {
     --field-display: none;
   }
-  .chooser:has([name="field"] option:checked[value="physical_location"])
-    [data-bulk-value~="physical_location"],
-  .chooser:has([name="field"] option:checked[value="creator"]) [data-bulk-value~="creator"],
-  .chooser:has([name="field"] option:checked[value="subject_place"])
-    [data-bulk-value~="subject_place"],
-  .chooser:has([name="field"] option:checked[value="Quelle"]) [data-bulk-value~="Quelle"],
-  .chooser:has([name="field"] option:checked[value="Querverweis"]) [data-bulk-value~="Querverweis"],
-  .chooser:has([name="field"] option:checked[value="Besitzer"]) [data-bulk-value~="Besitzer"],
-  .chooser:has([name="field"] option:checked[value="media_type"]) [data-bulk-value~="media_type"],
-  .chooser:has([name="field"] option:checked[value="document_type"])
-    [data-bulk-value~="document_type"],
-  .chooser:has([name="field"] option:checked[value="collection_id"])
-    [data-bulk-value~="collection_id"] {
+  .chooser:has([name="field"] option:checked[data-widget="value_text"])
+    [data-bulk-value="value_text"],
+  .chooser:has([name="field"] option:checked[data-widget="value_media_type"])
+    [data-bulk-value="value_media_type"],
+  .chooser:has([name="field"] option:checked[data-widget="value_document_type"])
+    [data-bulk-value="value_document_type"],
+  .chooser:has([name="field"] option:checked[data-widget="value_collection_id"])
+    [data-bulk-value="value_collection_id"] {
     --field-display: inherit; /* whatever display the context gives every other field */
   }
 
@@ -286,15 +281,14 @@
   .pane li {
     min-width: 0;
   }
-  .pane :is(img, .hollow) {
+  .pane li > .media-tile {
+    inline-size: 100%;
+  }
+  .pane .hollow {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
     border: var(--line-width) solid var(--edge);
-  }
-  .pane .blank {
-    --blank-ratio: 4 / 3;
   }
   .pane li p {
     display: flex;
