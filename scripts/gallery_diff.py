@@ -4,9 +4,8 @@ Usage: mise run test:gallery-diff [-- REF] [--fail-on-style-diff]      (REF defa
 
 The ref is checked out into a throwaway worktree under var/ (removed afterwards), both trees render
 with `pytest -m gallery`, and every PNG that is changed, new (only in the tree) or missing (only in
-the ref) is reported, then every computed-style fingerprint that differs (an element's class names
-are a label, not compared). Exits 1 on any PNG difference; with --fail-on-style-diff, on any
-fingerprint difference too.
+the ref) is reported, then every computed-style fingerprint that differs. Exits 1 on any PNG
+difference; with --fail-on-style-diff, on any fingerprint difference too.
 
 The ref's render is cached under var/gallery-diff/ref-cache/<commit>-pw<playwright>: a commit renders
 the same with the same browser build, so every diff against one main renders it once. Only the

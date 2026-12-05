@@ -42,10 +42,9 @@
     color: var(--ink-2);
   }
 
-  /* A bare button is text (law C1); .button frames it, on a <button> or an <a>, and so does
-     .primary, the primary button. The tokens sit on the button, not on :root, so they resolve
-     against its surface (the band). Declared in :where() (law C13) so every component outranks it
-     without a contest. */
+  /* A bare button is text (law C1); .button and .primary frame it, on a <button> or an <a>. The
+     tokens sit on the button, not on :root, so they resolve against its surface (the band).
+     Declared in :where() (law C13) so every component outranks it without a contest. */
   :where(button, .button, .primary),
   ::file-selector-button {
     --button-fill: light-dark(var(--ink), var(--ground));
