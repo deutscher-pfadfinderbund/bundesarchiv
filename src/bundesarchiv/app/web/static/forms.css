@@ -30,14 +30,12 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    margin: 0;
   }
   .column dt {
     font: var(--type-label);
     color: var(--ink-2);
   }
   .column dd {
-    margin: 0;
     font: var(--type-body);
     padding: var(--space-1) 0;
     border-bottom: var(--line-width) solid var(--rule);
