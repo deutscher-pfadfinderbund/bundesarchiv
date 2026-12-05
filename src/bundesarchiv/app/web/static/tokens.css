@@ -79,7 +79,7 @@
     --gap-label: var(--space-1); /* a label or a title to the line it heads */
     --gap-row: var(--space-2); /* items side by side: the .row and .wrap-row default */
     --gap-stack: var(--space-3); /* items one above the other: the .stack default */
-    --gap-group: var(--space-4); /* groups side by side within a row */
+    --gap-group: var(--space-4); /* between groups: within a row, or a panel's parts */
     --gap-block: var(--space-8); /* blocks on a page */
 
     /* Named non-spacing dimensions (C5). Square corners everywhere: no radius token. */

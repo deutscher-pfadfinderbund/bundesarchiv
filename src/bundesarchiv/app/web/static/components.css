@@ -115,13 +115,13 @@
     border-collapse: collapse;
   }
   th {
-    padding: 0 var(--space-5) var(--pad-cell) 0;
+    padding: 0 var(--gap-group) var(--pad-cell) 0;
     font: var(--type-label);
     color: var(--ink-2);
     text-align: start;
   }
   td {
-    padding: var(--pad-cell) var(--space-5) var(--pad-cell) 0;
+    padding: var(--pad-cell) var(--gap-group) var(--pad-cell) 0;
     vertical-align: baseline;
   }
   tbody tr + tr {
@@ -497,7 +497,7 @@
     grid-template-columns: var(--file-row-thumb) minmax(0, var(--measure-query)) auto;
     grid-template-rows: auto auto 1fr;
     align-items: start;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-2) var(--gap-group);
     padding-block: var(--pad-cell);
   }
   .file-row > .media-tile {
@@ -632,7 +632,7 @@
 
   /* ---- section-head — a heading over its section; at most one aside touches it ---- */
   .section-head {
-    gap: var(--gap-row) var(--space-5);
+    column-gap: var(--gap-group);
     align-items: baseline;
   }
   .section-head-aside {
@@ -671,7 +671,7 @@
   }
   .record-meta-actions {
     --control-height: var(--touch-target-compact);
-    gap: var(--space-3) var(--space-5);
+    gap: var(--space-3) var(--gap-group);
   }
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
@@ -974,7 +974,7 @@
   .popover dl {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: var(--gap-label) var(--space-5);
+    gap: var(--gap-label) var(--gap-group);
   }
   .popover dt {
     font: var(--type-mono);
@@ -997,7 +997,7 @@
     }
   }
   .toolpanel > * + * {
-    margin-block-start: var(--space-5);
+    margin-block-start: var(--gap-group);
   }
   .toolpanel > .field {
     --field-display: flex;
@@ -1175,7 +1175,7 @@
 
   /* ---- pager: a step that cannot move yet stays, in Faint and the same type ---- */
   .pager {
-    gap: var(--gap-row) var(--space-5);
+    column-gap: var(--gap-group);
     align-items: baseline;
     container-type: inline-size;
     justify-content: flex-end;
@@ -1187,7 +1187,7 @@
   }
   /* the steps and the range: one group, so the row wraps between its two parts only */
   .pager-steps {
-    gap: var(--space-5);
+    gap: var(--gap-group);
     align-items: baseline;
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell's link */
@@ -1288,14 +1288,14 @@
 
   /* ---- view-switch — the hit count and the two views of one search ---- */
   .view-switch {
-    gap: var(--gap-row) var(--space-5);
+    column-gap: var(--gap-group);
     font: var(--type-meta);
     color: var(--ink-2);
   }
   /* in the tool row it holds the start; the next tool sits as far off as the switch's own parts */
   [role="toolbar"] > .view-switch {
     margin-inline-end: auto;
-    padding-inline-end: calc(var(--space-5) - var(--gap-row));
+    padding-inline-end: calc(var(--gap-group) - var(--gap-row));
   }
   .view-switch > nav {
     gap: var(--space-4);
