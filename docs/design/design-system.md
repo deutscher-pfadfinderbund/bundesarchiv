@@ -256,8 +256,8 @@ rail; they are split out only as swap units (law C7).
 | Crumbs | `.crumbs` | inline (edit form, article page) | `components.css` crumbs | approved (2026-10-11) |
 | Section head | `.section-head` | inline (edit form) | `components.css` section-head | approved (2026-10-11) |
 | Record margin | `.record-meta` | inline (edit form, create step) | `components.css` record-meta | approved (2026-10-11) |
-| Remove | `.remove` | inline (edit form: media rows, Weitere Angaben) | `components.css` remove | approved (2026-10-11) |
-| Theme toggle | `.theme-toggle` | inline (`workbench/base`: the page footer), script `theme.js` | `components.css` theme toggle | proposed |
+| Remove | `.remove` | inline (edit form: media rows, Weitere Angaben) | `components.css` icon control | approved (2026-10-11) |
+| Theme toggle | `.theme-toggle` | inline (`workbench/base`: the page footer), script `theme.js` | `components.css` icon control | proposed |
 | Screen-reader text | `.visually-hidden` | inline (`components/ref_code_tab`, `_hit_count`, `_field_title`), `combobox.js` (the suggestions' live status) | `components.css` visually hidden | proposed |
 | Skip link | `.skip` | inline (`workbench/base`) | `components.css` skip link | proposed |
 | Add | `.add` | inline (edit form: Weitere Angaben, upload) | `components.css` add | approved (2026-10-11) |
@@ -306,13 +306,14 @@ and CSS section columns, as for the component inventory.
 | Floating panel | `.menu`, `.popover`, `.toolpanel`, `.autocomplete-list` | `components.css` floating panel | proposed |
 | Panel entry | `.menu`, `.autocomplete-list`, `.toolpanel` | `components.css` panel entry | proposed |
 | Icon control | `[role="toolbar"]`, `.actions`, `.remove`, `.theme-toggle`, `.bulk`, `.pane` | `components.css` icon control | proposed |
+| Figure words | `.cover`, `.media-rows` | `detail.css` figure words | proposed |
 | Visually hidden | `.visually-hidden`, `.skip`, `.upload` | `components.css` visually hidden | proposed |
 
 ### Layout primitives
 
 The compositions a page is built from (component rules). Each is a class that starts a rule in the
-compositions layer; the design lint fails on such a class without a row here or in the component
-inventory.
+compositions layer, or for stack, row and wrap-row in the components layer; the design lint fails on
+such a class without a row here or in the component inventory.
 
 | Primitive | Class | Where | CSS section | Status |
 |---|---|---|---|---|
@@ -330,7 +331,9 @@ inventory.
 | Wordmark | `.wordmark` | `workbench/base`, `workbench/door` | `layouts.css` wordmark | proposed |
 | Door | `.door` | `workbench/door` | `layouts.css` door | proposed |
 | Dev stub | `.stub` | `dev.py` (the dev realm's login page, ADR 0025) | `layouts.css` dev stub | proposed |
-| Back link | `.back` | none: no template emits it | `layouts.css` back link | proposed |
+| Stack | `.stack` | composed in a template beside a component (`class="stack record-meta"`) | `components.css` layouts | proposed |
+| Row | `.row` | composed in a template beside a component (`class="row pager-sizes"`) | `components.css` layouts | proposed |
+| Wrap-row | `.wrap-row` | composed in a template beside a component (`class="wrap-row view-switch"`) | `components.css` layouts | proposed |
 
 
 ### Roles

@@ -1,78 +1,32 @@
-/* The editing views: the work column, the confirm line and the CAS panel. Load
-   order: tokens, components, layouts, then this file. The form is flat neutral chrome — no
-   per-group fills, no card shadows; that flatness is load-bearing. */
+/* The editing views. The form is flat neutral chrome, no per-group fills or card shadows: that
+   flatness is load-bearing. */
 
 @layer compositions {
-  /* the standalone forms (Collection, delete confirm) are near-empty: their fields are the focal point */
-  .column.narrow form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  /* fields fill the column. The display is a knob on the column, not a declaration on the field, so
-     the Feld chooser can still hide its unchosen widgets here. */
-  .column {
-    --field-display: flex;
-  }
   .column .field {
     width: 100%;
   }
 
-  /* in-flight cue for HTMX swaps: a static opacity dim, no spinner */
   #media-drawer.htmx-request,
   #form-region form.htmx-request {
     opacity: var(--in-flight-opacity);
   }
 
-  /* ---- read-only facts: a <dl>; a solid hairline under each fact (dashed is for what reacts, row 6) ---- */
-  .column dl {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .column dt {
-    font: var(--type-label);
-    color: var(--ink-2);
-  }
-  .column dd {
-    font: var(--type-body);
-    padding: var(--space-1) 0;
-    border-bottom: var(--line-width) solid var(--rule);
-  }
-
   /* ---- footer action bar (spec §3): the create/confirm pages' one action row ---- */
   .column footer {
-    /* the row is the ONE height source for its controls (law C8); without it a button falls back to
-       its content height, ~29px, under the AA target floor (ruling D) */
+    /* without it a button falls back to its content height, under the AA target floor (ruling D) */
     --control-height: var(--touch-target-compact);
-  }
-  .column .chooser {
-    --chooser-control-height: var(--touch-target-compact);
-  }
-  .column footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: var(--space-3);
   }
   /* a button that names a whole consequence can outgrow S; it wraps rather than push the page wide */
   .column footer > button {
     white-space: normal;
   }
-
-  /* the composition owns the space between the conflict notice and the form */
-  .column > .conflict-notice {
-    margin-bottom: var(--space-6);
-  }
 }
 
 @layer components {
   /* the no-JS two-step remove: a sentence in the file-row's tools slot */
   .confirm {
-    display: inline-flex;
     align-items: baseline;
-    gap: var(--space-2);
     font: var(--type-meta);
     color: var(--ink-2);
   }

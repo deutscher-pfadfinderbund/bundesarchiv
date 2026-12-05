@@ -10,7 +10,7 @@ that removes it.
 <div class="filterset" id="filterset"{% if oob %} hx-swap-oob="innerHTML"{% endif %}>
   <div class="search-sentence-slots">
     {% for slot in slots %}
-    <div class="{% if slot.clears %}is-set{% else %}is-minor{% endif %}">
+    <div class="row {% if slot.clears %}is-set{% else %}is-minor{% endif %}">
       {% if forloop.first %}
       <span class="search-sentence-in">in</span>
       {% endif %}
@@ -30,7 +30,7 @@ that removes it.
     </div>
     {% endfor %}
     {% for set_filter in set_filters %}
-    <div class="is-set">
+    <div class="row is-set">
       <a href="?{{ set_filter.query }}" aria-label="{{ set_filter.label }} entfernen">{{ set_filter.label }}</a>
     </div>
     {% endfor %}
@@ -49,7 +49,7 @@ that removes it.
       {% endif %}
       {% endfor %}
       <p class="toolpanel-head" id="fold-checks">weitere Filter</p>
-      <ul aria-labelledby="fold-checks">
+      <ul class="checks" aria-labelledby="fold-checks">
         {% for check in filter_checks %}
         {% include "workbench/_facet_item.html" with item=check only %}
         {% endfor %}
@@ -60,7 +60,7 @@ that removes it.
   <div class="search-sentence-add">
     <button class="menu-button" type="button" popovertarget="plus-filter">+ Filter</button>
     <div class="toolpanel" id="plus-filter" popover>
-      <ul>
+      <ul class="checks">
         {% for check in filter_checks %}
         {% include "workbench/_facet_item.html" with item=check only %}
         {% endfor %}

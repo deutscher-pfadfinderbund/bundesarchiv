@@ -6,11 +6,11 @@ goes through the gated /media routes. Below the pane switch (layouts.css) the pa
 The layout demo includes this file too.
 {% endcomment %}
 <aside class="pane" aria-label="Vorschau">
-  <div>
-    <header>
+  <div class="stack">
+    <header class="row">
       {% include "components/ref_code_tab.html" with ref_code=pane.ref_code only %}
       <h2>{{ pane.title }}</h2>
-      <a href="{{ pane.close_href }}" aria-label="Vorschau schließen" title="Vorschau schließen">{% include "components/icon.html" with name="x" only %}</a>
+      <a class="pane-close" href="{{ pane.close_href }}" aria-label="Vorschau schließen" title="Vorschau schließen">{% include "components/icon.html" with name="x" only %}</a>
     </header>
     <div role="toolbar" aria-label="Eintragsaktionen">
       <a class="button primary" href="{{ pane.open_href }}">Öffnen</a>
@@ -23,11 +23,11 @@ The layout demo includes this file too.
     </p>
     {% endif %}
     {% if pane.media %}
-    <ul>
+    <ul class="stack">
       {% for m in pane.media %}
       <li>
         {% include "components/media_tile.html" with file=m only %}
-        <p>{% if m.caption %}<span>{{ m.caption }}</span>{% endif %}<a href="{{ m.file_url }}" download>Herunterladen</a></p>
+        <p class="wrap-row">{% if m.caption %}<span>{{ m.caption }}</span>{% endif %}<a href="{{ m.file_url }}" download>Herunterladen</a></p>
       </li>
       {% endfor %}
     </ul>

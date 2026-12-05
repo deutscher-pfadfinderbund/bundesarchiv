@@ -115,8 +115,8 @@ trapezoid register tab lapsed with the square-corner ruling.
    layer holds resets and what every instance of an element shares; a look most instances do
    not want is opt-in by class: a bare `button` is text, `.button` adds the frame.
    **A layout primitive is a class in markup** (owner, 2026-11-21; the mock's `.stack` and
-   `.page`): stack, wrap-row and page grid are inventoried once, any element may carry one, a
-   component's root too, and the component sets only the primitive's knob.
+   `.page`): stack, row, wrap-row and page grid are inventoried once, any element may carry one, a
+   component's root too.
 2. **Context over variants.** A component adapts to where it sits (ancestor
    scope, `@container`), never via variant modifier classes. A context may sit on
    the element itself: `.danger` re-points `--ink` to `--error` and sets no property,

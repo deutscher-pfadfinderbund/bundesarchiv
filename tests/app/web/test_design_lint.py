@@ -1059,7 +1059,7 @@ def test_every_bulk_widget_has_its_chooser_selector() -> None:
     missing = {
         widget
         for widget in {f.value_input for f in bulk.FIELDS}
-        if f'.chooser:has([name="field"] option:checked[data-widget="{widget}"]) '
+        if f'.chooser:has(option:checked[data-widget="{widget}"]) '
         f'[data-bulk-value="{widget}"]' not in shown
     }
     assert not missing, f"layouts.css shows no chooser widget for {sorted(missing)}"

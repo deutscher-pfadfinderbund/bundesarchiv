@@ -1,7 +1,5 @@
-/* The page frame (header · search sentence · results · preview pane), the start page's grid and
-   the chrome every screen shares: the compositions, plus the components only the frame places. Load order: tokens,
-   components, then this file. Compositions own the BETWEEN (law C4) and style only what they placed
-   (C14). */
+/* The page frame, the start page's grid and the chrome every screen shares. Compositions own the
+   BETWEEN (law C4) and style only what they placed (C14). */
 
 @layer elements {
   /* at least the viewport tall, a column: the page footer sits at the bottom even on a short page */
@@ -17,40 +15,26 @@
 }
 
 @layer components {
-  /* ---- search sentence: the list's heading, "Suche [field] in … · … · …  + Filter" (a2,
-     DESIGN.md "Search sentence"). It lives OUTSIDE #results, so its links are plain GET navigations;
-     a q-swap refreshes its slots out-of-band. Set slots in ink, open ones quieter, centre dots
-     between. The form is its size container: at S the unset slots after the first fold away. ---- */
+  /* ---- search sentence (DESIGN.md "Search sentence"): outside #results, so its links are plain
+     GET navigations; a q-swap refreshes its slots out-of-band. ---- */
   .search-form {
-    /* on the page grid, like the header: "Suche" starts where the wordmark starts. Knob: --search-sentence-pad
-       (0 where a composition already sets the page grid). */
-    --_search-sentence-pad: var(
-      --search-sentence-pad,
-      var(--space-4) var(--page-inset) var(--space-2)
-    );
     container-type: inline-size;
-    padding: var(--_search-sentence-pad);
+    /* on the page grid, like the header; 0 where a composition already sets the grid */
+    padding: var(--search-sentence-pad, var(--space-4) var(--page-inset) var(--space-2));
   }
   .search-sentence {
+    align-items: baseline;
     /* the containing block for its menus' panels (law C12) */
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2);
     font: var(--type-query);
     color: var(--ink-2);
   }
-  /* Knobs: --search-field-max (the field's widest), --search-field-pad (inside the frame),
-     --search-field-basis (its width on S, where the list's field takes its own line). The start
-     page sets them for its large search. */
+  /* the start page sets these knobs for its large search */
   .search-sentence-field {
-    --_field-max: var(--search-field-max, var(--measure-query));
-    --_field-pad: var(--search-field-pad, var(--space-1) var(--space-2));
     /* starts at its widest, so setting a filter wraps the sentence instead of narrowing the field */
     flex: 1 1 var(--measure-query);
-    max-inline-size: var(--_field-max);
-    padding: var(--_field-pad);
+    max-inline-size: var(--search-field-max, var(--measure-query));
+    padding: var(--search-field-pad, var(--space-1) var(--space-2));
     font: inherit;
     /* what was typed is content, in ink; the sentence around it and the placeholder stay quieter */
     color: var(--ink);
@@ -59,8 +43,7 @@
   .search-sentence-field::-webkit-search-cancel-button {
     appearance: none;
   }
-  /* "Suchen", beside the field where the field is the whole sentence (the start page): as tall as
-     the field, wide in its label */
+  /* "Suchen", where the field is the whole sentence (the start page) */
   .search-sentence-submit {
     align-self: stretch;
     padding-inline: var(--space-8);
@@ -79,11 +62,9 @@
   /* a slot is one unit, "in" and the dot inside it: "in" never ends a line alone and no line
      starts with a dot (it trails the slot before it) */
   .search-sentence-slots > div {
-    display: inline-flex;
     align-items: baseline;
-    gap: var(--space-2);
   }
-  .search-sentence-slots > div:has(~ div)::after {
+  .search-sentence-slots > div:not(:last-child)::after {
     content: "·";
     margin-inline: calc(var(--space-3) - var(--space-2)) var(--space-2);
   }
@@ -91,7 +72,6 @@
   .search-sentence-slots > .is-minor {
     --ink: var(--ink-2);
   }
-  /* a set slot's link reads like the slot menus' buttons */
   .search-sentence .is-set > a {
     color: var(--ink);
     text-decoration: none;
@@ -99,7 +79,6 @@
   .search-sentence .is-set > a:hover {
     text-decoration: underline;
   }
-  /* each slot's panel hangs from its own trigger (overlay placement) */
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
     (justify-self: anchor-center) {
@@ -107,7 +86,6 @@
       anchor-scope: --menu-button;
     }
   }
-  /* "+ Filter" (and on S "Filter") read in an open slot's quieter ink */
   :is(.search-sentence-add, .search-sentence-more) {
     --ink: var(--ink-2);
     padding-inline-start: var(--space-3);
@@ -115,7 +93,6 @@
   .search-sentence-more {
     display: none;
   }
-  /* clear all: quiet words at the sentence's end */
   .search-sentence-clear {
     padding-inline-start: var(--space-3);
     font: var(--type-meta);
@@ -138,10 +115,8 @@
     .search-sentence-slots > div:not(:has(~ .is-set))::after {
       content: none;
     }
-    /* "Filter" holds the folded slots' lists: it hangs under its trigger between the gutters and
-       scrolls in the room that is left, so none of the list shows beside it */
+    /* "Filter" holds the folded slots' lists: between the gutters, scrolling in the room left */
     .search-sentence-more > .toolpanel {
-      inline-size: auto;
       inset-inline: var(--gutter);
       inset-block-end: var(--gutter);
       align-self: start;
@@ -149,8 +124,7 @@
       max-block-size: stretch;
     }
     .search-sentence-field {
-      --_field-basis: var(--search-field-basis, 100%);
-      flex-basis: var(--_field-basis);
+      flex-basis: var(--search-field-basis, 100%);
       max-inline-size: none;
     }
     .search-sentence-submit {
@@ -158,104 +132,76 @@
     }
   }
 
-  /* ---- the tool row's selection tools: "Auswählen", or in selection mode "Abbrechen", the
-     count and "Feld ändern …" (owner 2026-09-30). They fill the row's start, which keeps
-     "Spalten …" at the end edge. ---- */
+  /* ---- the tool row's selection tools (owner 2026-09-30): they fill the row's start ---- */
   .bulk {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap;
-    align-items: center;
     gap: var(--space-2) var(--space-4);
+    flex: 1;
     font: var(--type-meta);
   }
-  /* its panel hangs from its own tool (overlay placement) */
   @supports (anchor-name: --anchor-probe) and
     (inset-block-start: anchor(end)) and
     (justify-self: anchor-center) {
     .bulk {
       anchor-scope: --menu-button;
     }
+    /* its panel opens start-aligned under its tool (a2 round 2) */
+    .bulk > .toolpanel {
+      inset-inline: anchor(start) var(--gutter);
+      justify-self: start;
+    }
   }
-  /* its panel opens start-aligned under its tool (a2 round 2) */
-  .bulk > .toolpanel {
-    --toolpanel-inset-inline: anchor(start) var(--gutter);
-    --toolpanel-justify-self: start;
-  }
-  /* the count is a state, quieter than the tools beside it */
   .bulk > [role="status"] {
     color: var(--ink-2);
   }
 
-  /* ---- Feld chooser — the Feld → value chooser. Exactly ONE value widget shows: the one whose
-     data-bulk-value names the widget of the select's own :checked option — no JS, so the no-JS
-     baseline behaves identically. A new widget needs its selector here; a new field does not.
-     Knobs: --chooser-control-height (its action row's height). ---- */
+  /* ---- Feld chooser — exactly one value widget shows, the select's :checked option's, with no
+     JS. A new widget needs its selector here; a new field does not. ---- */
   .chooser {
-    --_chooser-height: var(--chooser-control-height, auto);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
     gap: var(--space-3);
+    align-items: flex-end;
   }
   .chooser .actions {
-    --control-height: var(--_chooser-height);
+    --control-height: var(--touch-target-compact);
     margin-left: auto;
-  }
-  /* in "Feld ändern …" the panel's knob is the one height source (law C8) */
-  .toolpanel .chooser {
-    --chooser-control-height: var(--control-height);
   }
   .chooser [data-bulk-value] {
     --field-display: none;
   }
-  .chooser:has([name="field"] option:checked[data-widget="value_text"])
-    [data-bulk-value="value_text"],
-  .chooser:has([name="field"] option:checked[data-widget="value_media_type"])
-    [data-bulk-value="value_media_type"],
-  .chooser:has([name="field"] option:checked[data-widget="value_document_type"])
+  .chooser:has(option:checked[data-widget="value_text"]) [data-bulk-value="value_text"],
+  .chooser:has(option:checked[data-widget="value_media_type"]) [data-bulk-value="value_media_type"],
+  .chooser:has(option:checked[data-widget="value_document_type"])
     [data-bulk-value="value_document_type"],
-  .chooser:has([name="field"] option:checked[data-widget="value_collection_id"])
+  .chooser:has(option:checked[data-widget="value_collection_id"])
     [data-bulk-value="value_collection_id"] {
     --field-display: inherit; /* whatever display the context gives every other field */
   }
 
-  /* ---- preview pane: the sheet beside the list — flat, framed by an edge. Knob: --pane-display
-     (block; the frame hides it until its column exists). ---- */
+  /* ---- preview pane: the sheet beside the list. Knob: --pane-display ---- */
   .pane {
-    --_pane-display: var(--pane-display, block);
-    display: var(--_pane-display);
+    display: var(--pane-display, block);
   }
   .pane > div {
     position: sticky;
     top: var(--space-4); /* nothing sticky stands above it: the frame's own gap */
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
     padding: var(--space-4);
   }
-  /* header row: Signatur tab + Titel side by side, ✕ at the end. The sheet's own column gap is the
-     ONE unit through header → toolbar → meta. */
+  /* the sheet's own column gap is the one unit through header, toolbar and meta */
   .pane header {
-    display: flex;
+    gap: var(--space-3);
     align-items: baseline;
-    gap: var(--space-2) var(--space-3);
   }
   .pane header h2 {
     flex: 1 1 auto;
     min-width: 0;
     font: var(--type-title);
   }
-  /* the ✕ close, an icon control: an icon-only flex item has no text baseline to share with the
-     header, so it aligns to the start */
-  /* biome-ignore lint/style/noDescendingSpecificity: never a sentence's or a toolbar's link */
-  .pane header > a {
+  /* an icon-only flex item has no text baseline to share, so it aligns to the start */
+  .pane-close {
     align-self: flex-start;
   }
-  /* the meta line — a NAMED hook (law C1): positional selectors made every pane reshuffle a silent
-     retarget risk */
+  /* a named hook (law C1): positional selectors made every pane reshuffle a silent retarget */
   .pane .meta {
     font: var(--type-mono);
     font-variant-numeric: tabular-nums;
@@ -265,11 +211,6 @@
     color: var(--ink-2);
   }
   /* media list — cover first (ADR 0015); no media shows one hollow placeholder */
-  .pane ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
   .pane li {
     min-width: 0;
   }
@@ -283,8 +224,6 @@
     border: var(--line-width) solid var(--edge);
   }
   .pane li p {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0 var(--space-3);
     margin-top: var(--space-1);
     font: var(--type-meta);
@@ -293,22 +232,16 @@
 }
 
 @layer compositions {
-  /* ---- header bar: wordmark + screen chrome (search / back link) ---- */
+  /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   body > header {
-    /* a CONTROL ROW (law C8) — the compact height */
     --control-height: var(--touch-target-compact);
+    gap: var(--space-3) var(--space-4);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
-    /* ...and it must out-stack whatever sticky element its panels drop over. The
-       scale, in order: --z-* in tokens.css. */
+    /* above any sticky element its panels drop over (the scale: --z-* in tokens.css) */
     z-index: var(--z-header);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-4);
     /* the band spans the viewport; its content sits on the page grid (the measure, then the gutter) */
     padding: var(--space-3) var(--page-inset);
-    /* the band: re-points the roles for its subtree (tokens.css) */
     --ground: var(--band-ground);
     --ink: var(--band-ink);
     --ink-2: var(--band-ink-2);
@@ -316,9 +249,8 @@
     color: var(--ink);
     border-bottom: var(--line-width) solid var(--band-edge);
   }
-  /* ---- page-footer — the page's last line: the light/dark toggle at the end edge, on the page
-     grid, on every size (owner 2026-10-06). A control row (law C8). :not([hidden]), so the display
-     never overrides [hidden]. ---- */
+  /* ---- page-footer — the light/dark toggle (owner 2026-10-06). :not([hidden]): its display
+     must never override [hidden]. ---- */
   .page-footer:not([hidden]) {
     --control-height: var(--touch-target-compact);
     display: flex;
@@ -334,9 +266,6 @@
     white-space: nowrap;
   }
   header [role="search"] {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
     flex: 1 1 20rem; /* the search field is the header's one growing track */
     min-width: 0;
   }
@@ -344,8 +273,7 @@
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* S: the tools share the wordmark's line and the search takes the next one whole — two rows,
-     not three (the band spends no third row of a phone on two words) */
+  /* S: the tools share the wordmark's line and the search takes the next: two rows, not three */
   @media (width < 40rem) /* space budget S (design-system.md) */ {
     header [role="search"] {
       order: 1;
@@ -355,17 +283,11 @@
       margin-left: auto;
     }
   }
-  /* the return-to-work link; on screens whose header holds nothing else it docks right */
-  .back {
-    font: var(--type-meta);
-  }
-  /* whichever of the two trailing items ENDS the row docks it right: the back link on the screens
-     that carry one, otherwise Abmelden (archivist chrome, ADR 0018) */
-  header > :is(.back, .logout):last-child {
+  /* Abmelden docks right where it ends the row (ADR 0018) */
+  header > .logout:last-child {
     margin-left: auto;
   }
-  /* no search (the article forms): nothing grows, so the create menu docks the tools right as one
-     group, as in the a1 top bar — a wrapped line of them too */
+  /* no search (the article forms): the create menu docks the tools right as one group (a1) */
   body > header:has(> .wordmark + button.link) {
     justify-content: flex-end;
   }
@@ -376,18 +298,13 @@
     margin-left: 0;
   }
 
-  /* ---- a control row's TEXT occupants consume the row knob too (law C8: EVERY interactive child).
-     A bare <a> or <p> is an inline box, and min-height does nothing to one — so the components-layer
-     consumption rule, which names only button/a.button/summary/input/select, could not reach them and
-     they stood at their own line box: a.back 19px and a breadcrumb crumb 18px beside 32px buttons,
-     both under the WCAG 2.2 AA 24px target floor (law D). DIRECT-CHILD paths through the structures the
-     compositions placed (law C14), so it can never reach into a dropped overlay panel, whose
-     entries are sized by the panel's own re-declared knob. ---- */
+  /* ---- a control row's TEXT occupants (law C8): an inline <a> or <p> ignores min-height, so the
+     components-layer rule cannot reach them. Direct children only (C14): never into a dropped
+     panel, whose entries the panel's own knob sizes. ---- */
   :is(body > header, body > header > nav) > :is(a, p) {
-    --_row-height: var(--control-height, auto);
     display: inline-flex;
     align-items: center;
-    min-height: var(--_row-height);
+    min-height: var(--control-height, auto);
   }
 
   /* ---- page frame: main · (pane), the pane column present only at/above the 80rem switch ---- */
@@ -401,15 +318,6 @@
     padding: var(--space-4) var(--page-inset);
   }
 
-  /* the work column: a vertical stack, whatever the screen puts in it. The workbench's bulk form
-     repeats the stack of the column it sits in, so ONE rule serves both. DIRECT child only (law
-     C14). */
-  .frame main,
-  .frame main > form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
   .frame main {
     grid-column: main;
     min-width: 0;
@@ -418,25 +326,22 @@
   :is(.frame main, .frame main > form) > [role="toolbar"] {
     --toolbar-justify: flex-end;
   }
-  /* HTMX in-flight: a static opacity dim, no motion */
   #results.htmx-request {
     opacity: var(--in-flight-opacity);
   }
 
-  /* ---- start — the start page's grid (start.py): areas in auto-fit columns on the page grid. It
-     reads only what an area's root declares: data-span="all" takes the row, data-absent="s" leaves
-     the area out of a small grid. ---- */
+  /* ---- start — the start page's grid (start.py): it reads only data-span="all" and
+     data-absent="s" from an area's root. ---- */
   .start {
     --section-head-type: var(--type-subhead);
     --search-sentence-pad: 0;
-    --start-column-min: 15rem; /* the narrowest column: three still fit at M (~900px) */
     container-type: inline-size;
     display: grid;
     /* at most three columns: a track never narrower than a third, so a wide page adds no empty
-       fourth track beside a row-spanning area */
+       fourth track beside a row-spanning area; 15rem, the narrowest, still fits three at M (~900px) */
     grid-template-columns: repeat(
         auto-fit,
-        minmax(min(max(var(--start-column-min), (100% - 2 * var(--space-8)) / 3), 100%), 1fr)
+        minmax(min(max(15rem, (100% - 2 * var(--space-8)) / 3), 100%), 1fr)
       );
     align-items: start;
     gap: var(--space-8);
@@ -445,18 +350,12 @@
   .start > [data-span="all"] {
     grid-column: 1 / -1;
   }
-  /* the large search: a wide field in an ink frame, with its button in the same row on every size */
   .start > [data-search] {
     --section-head-type: var(--type-page-title);
     --search-field-max: none;
     --search-field-pad: var(--space-4) var(--space-5);
     --search-field-basis: 0;
     --edge: var(--ink);
-  }
-  .start > section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
   }
   @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
     .start > [data-absent~="s"] {
@@ -466,17 +365,15 @@
 
   /* ---- tiles — a list of links in as many columns as fit, one per tile; no width query. ---- */
   .tiles {
-    /* a ~24-character Collection name in the entry face beside its count; no token measures a tile */
-    --_tiles-min: var(--tiles-min, min(32ch, 100%));
     container: tiles / inline-size;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--_tiles-min), 1fr));
+    /* a ~24-character Collection name in the entry face beside its count; no token measures a tile */
+    grid-template-columns: repeat(auto-fit, minmax(min(32ch, 100%), 1fr));
     column-gap: var(--space-8);
   }
 
-  /* a list the template marks as rows (Zuletzt hinzugefügt): one full-width row per entry */
   .tiles[data-rows] {
-    --tiles-min: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* a list of bar rows (the Zeitleiste) starts its first baseline on its neighbours': its rows are
@@ -496,18 +393,14 @@
 
   /* ---- the preview pane's place: the frame's second column ---- */
   .pane {
-    /* HIDDEN BY DEFAULT: the pane switch at the bottom of this file switches the column on, and
-       nothing switches it off. A negated second query is a complement kept true by hand. */
+    /* hidden by default: the pane switch at the end of this file turns it on, nothing off */
     --pane-display: none;
     grid-column: pane;
-    /* stretch across the frame's ROW, against the frame's align-items: start. Without it a grid item
-       is only as tall as its content, so the sheet's `position: sticky` below had no slack and never
-       stuck at all — dead styling that reads exactly like live styling. */
+    /* stretch across the frame's row (it aligns start): without it the sticky sheet has no slack */
     align-self: stretch;
   }
 
-  /* ---- the work/reading column: ONE centered composition for every non-workbench screen. Width is
-     the column's own knob (law C3): 52rem default, .narrow, .wide. ---- */
+  /* ---- the work/reading column: one centred composition for every non-workbench screen ---- */
   .column {
     --column-width: 52rem;
     /* full width up to its own: a flex item centred by auto margins would shrink to its content */
@@ -518,9 +411,6 @@
   }
   .column.narrow {
     --column-width: 34rem;
-  }
-  .column.wide {
-    --column-width: 72rem;
   }
   /* The door: the wordmark large and the button below it, centred on the screen (owner 2026-10-01). */
   .door {
@@ -548,24 +438,10 @@
   .column > .crumbs {
     margin-block-end: var(--space-4);
   }
-  /* the screen header: h1 / context + the reserved marks, once */
   .column header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: var(--space-2) var(--space-3);
     margin-bottom: var(--space-6);
   }
-  .column header h1 {
-    margin-block-end: 0;
-  }
-  .column header > span {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  /* a confirm page names WHICH record: the quoted title next to its Signatur mark */
   .column header strong {
     font: var(--type-title);
   }
@@ -573,13 +449,11 @@
   .column > p {
     margin-block-end: var(--space-4);
   }
-  /* ...the LOOK only for the plain running paragraph. `.count` and `.hint` carry their own
-     component roles, and this layer sits above theirs, so an unnarrowed rule would silently
-     outrank them (law C13's second mechanism). */
+  /* the look for the plain paragraph only: this layer sits above the components', so an
+     unnarrowed rule would outrank a classed paragraph's own role (C13) */
   .column > p:not([class]) {
     color: var(--ink-2);
   }
-  /* a value the paragraph states reads as the value, in ink */
   .column > p:not([class]) > strong {
     color: var(--ink);
   }
@@ -590,7 +464,6 @@
     margin: var(--space-6) auto;
     padding: 0 var(--space-4);
   }
-  /* biome-ignore lint/style/noDescendingSpecificity: the dev stub holds no .column */
   .stub h1 {
     font: var(--type-display);
     margin-block-end: var(--space-3);
@@ -600,18 +473,10 @@
     color: var(--ink-2);
   }
 
-  /* ============================================================
-     THE PANE SWITCH: at/above it an open pane adds a second frame column (the ledger re-densifies
-     by itself — it is a size container). Both consequences are declared inside this one query —
-     the frame grows its pane track and the pane shows. The complement is the DEFAULTS above, so the
-     condition is read once instead of negated by hand.
-     ============================================================ */
-  /* REM, not px: the ledger's S form is a 40rem CONTAINER query (components.css) whose "never
-     folds while the pane is open" guarantee (decision 1) is an inequality against this switch —
-     pane ≤26rem + the 1rem gap + 6rem frame padding (two gutters) out of 80rem leaves main
-     ≥ ~47rem > 40rem.
-     Both sides must share the rem unit or a non-default root font size silently breaks the
-     margin. */
+  /* ==== THE PANE SWITCH: an open pane adds the frame's second column; the defaults above are
+     its complement, so the condition is read once ==== */
+  /* rem, not px: the ledger's 40rem S container query must not fold while the pane is open (pane
+     ≤26rem + 1rem gap + 6rem padding of 80rem leaves main ≥ ~47rem); both sides share the unit */
   @media (min-width: 80rem) /* the pane switch — DERIVED per C9 from the arithmetic above; no token names a composition breakpoint */ {
     body.preview .frame {
       grid-template-columns: [main] minmax(0, 1fr) [pane] var(--pane-col);
@@ -621,13 +486,8 @@
     }
   }
 
-  /* ============================================================
-     form-sheet — an article form: lead (header: crumbs + the Titel), margin (aside: record-meta)
-     and body (the sections). S/M: one column, the margin under the lead. L: body | margin, the
-     margin sticky so Speichern stays in reach. The page's own arrangement, so it asks the viewport,
-     not a container (space budget L, design-system.md). Knob for the fields inside: the control
-     type (--field-font).
-     ============================================================ */
+  /* ==== form-sheet — an article form: lead, margin, body. L: body | margin, the margin sticky so
+     Speichern stays in reach; it asks the viewport, not a container (space budget L) ==== */
   .form-sheet {
     --field-font: var(--type-body);
     --section-head-type: var(--type-subhead);
@@ -642,20 +502,15 @@
   }
   .form-sheet > header {
     grid-area: lead;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
   }
   .form-sheet > aside {
     grid-area: meta;
   }
   .form-sheet > div {
+    gap: var(--space-8);
     grid-area: body;
     min-width: 0;
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
   }
   /* the form takes part in submission, not in layout: its sections are the body's stack items */
   .form-sheet > div > form {
@@ -663,8 +518,6 @@
     display: contents;
   }
   .form-sheet > div section {
-    display: flex;
-    flex-direction: column;
     gap: var(--space-4);
   }
   @media (width >= 80rem) /* space budget L (design-system.md): the margin takes a side column */ {
@@ -679,8 +532,7 @@
     }
   }
 
-  /* field-grid — fields in aligned cells, at most two per row; [data-span="all"] takes the row.
-     S gets one per row: a cell is never narrower than --column-min. */
+  /* field-grid — at most two cells per row; a cell is never narrower than --column-min */
   .field-grid {
     display: grid;
     grid-template-columns: repeat(
@@ -694,9 +546,8 @@
     grid-column: 1 / -1;
   }
 
-  /* pairs — one Weitere Angaben row: Feld | Wert | remove. The fields' label and control rows are
-     the row's own (subgrid), so the remove centres on the controls whatever their height. S: the
-     remove moves beside Feld, Wert takes the next row. */
+  /* pairs — one Weitere Angaben row; its fields' rows are the row's own (subgrid), so the remove
+     centres on the controls whatever their height */
   .pairs {
     --field-display: grid;
     display: grid;

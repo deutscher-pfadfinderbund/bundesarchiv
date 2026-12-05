@@ -7,18 +7,18 @@ entry does (components.css, "panel entry"). The kind describes each option, so i
 Without JS the field just submits.
 {% endcomment %}
 {% for group in groups %}
-<div class="autocomplete-group" role="group" aria-labelledby="suggest-kind-{{ forloop.counter }}">
+<div class="wrap-row autocomplete-group" role="group" aria-labelledby="suggest-kind-{{ forloop.counter }}">
   <span class="autocomplete-kind" id="suggest-kind-{{ forloop.counter }}">{{ group.kind }}</span>
   <ul role="presentation">
     {% for entry in group.entries %}
     <li role="presentation">
-      <a role="option" tabindex="-1" aria-selected="false" aria-describedby="suggest-kind-{{ forloop.parentloop.counter }}" href="{{ entry.href }}">
+      <a class="row" role="option" tabindex="-1" aria-selected="false" aria-describedby="suggest-kind-{{ forloop.parentloop.counter }}" href="{{ entry.href }}">
         <span>{{ entry.before }}{% if entry.match %}<mark>{{ entry.match }}</mark>{% endif %}{{ entry.after }}</span>
         {% if entry.date %}
         <span class="quiet">{{ entry.date }}</span>
         {% endif %}
         {% if entry.count %}
-        <span class="autocomplete-count">{{ entry.count }}</span>
+        <span class="entry-count">{{ entry.count }}</span>
         {% endif %}
       </a>
     </li>
@@ -27,7 +27,7 @@ Without JS the field just submits.
 </div>
 {% endfor %}
 {% if total and all_option %}
-<a class="autocomplete-all" role="option" tabindex="-1" aria-selected="false" href="{{ all_href }}">
+<a class="row autocomplete-all" role="option" tabindex="-1" aria-selected="false" href="{{ all_href }}">
   <span>{% if total == 1 %}1 Treffer{% else %}Alle {{ total_label }} Treffer{% endif %} für „{{ text }}“</span>
 </a>
 {% endif %}

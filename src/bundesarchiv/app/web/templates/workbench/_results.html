@@ -19,7 +19,7 @@ new count into its surviving aria-live node (the pager shows it; the node announ
 {% endcomment %}
 {% if oob %}{% include "workbench/_filterset.html" with slots=slots set_filters=set_filters filter_checks=filter_checks clear_all_query=clear_all_query oob=True only %}
 {% include "workbench/_hit_count.html" with total=total oob=True only %}{% endif %}
-<main id="results">
+<main id="results" class="stack">
   {% include "components/index_lag.html" %}
   {% if page.hits %}
   {% if reading %}
@@ -31,7 +31,7 @@ new count into its surviving aria-live node (the pager shows it; the node announ
     <input type="hidden" name="back" value="{{ columns_back }}">
   </form>
   {% if is_archivist %}
-  <form method="post" action="{% url 'article-bulk-edit' %}">
+  <form class="stack" method="post" action="{% url 'article-bulk-edit' %}">
     {% csrf_token %}
     {% include "workbench/_tools.html" with choices=ledger.choices bulk=True %}
     {% include "components/ledger.html" with ledger=ledger bulk=selecting only %}

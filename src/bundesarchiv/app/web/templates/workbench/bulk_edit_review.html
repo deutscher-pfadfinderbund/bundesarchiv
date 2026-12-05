@@ -45,7 +45,7 @@ it loses. Hidden inputs carry selection, field and value into the commit (no ser
     <input type="hidden" name="{{ value_field }}" value="{{ value }}">
     <input type="hidden" name="confirmed" value="1">
     {% if cleared %}<input type="hidden" name="clear_document_type" value="1">{% endif %}
-    <footer>
+    <footer class="wrap-row">
       <button class="primary" type="submit">{{ affected }} überschreiben{% if cleared %}, {{ cleared }} leeren{% endif %}</button>
       <a class="button" href="{% url 'workbench' %}?{{ cancel_query }}">Abbrechen</a>
     </footer>
