@@ -44,6 +44,13 @@ is a context: something that only re-points role tokens or knobs and would work 
 properties, it is a variant and law C2 forbids it. A context reaches only parts that read the role
 (`color: var(--ink)`), not parts that inherit a resolved colour.
 
+## CSS economy
+
+The rules are law C1, C3 and C5 in `docs/design/design-review-law.md` (owner, 2026-11-21); C15
+to C18 there are proposals, not binding. The layout primitives C1 asks for (stack, wrap-row, page
+grid) are not built yet (`docs/tech-debt.md` #77): until they are, a new `display: flex` and `gap`
+bundle goes under "Found, not fixed".
+
 ## CSS that reaches into a container
 
 A rule that reaches `form`, `p` or `ul` inside a container also hits a popover panel nested there:

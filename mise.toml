@@ -132,7 +132,7 @@ depends = ["e2e:browsers"]
 run = "uv run pytest -m gallery -p playwright -s -n auto"
 
 [tasks."test:gallery-diff"]
-description = "Pixel-diff the gallery against a git ref (default main): [REF]"
+description = "Diff the gallery PNGs and style fingerprints against a git ref (default main): [REF] [--fail-on-style-diff] (then a style difference fails too)"
 raw_args = true
 daemons = "postgres"
 depends = ["e2e:browsers"]

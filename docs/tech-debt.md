@@ -23,6 +23,7 @@ Source: the 2026-09-01 architecture review (two explorers: web layer, domain/per
 migrated here from `ARCHITECTURE-CANDIDATES.local.md`. Numbering is that review's; new entries
 continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are in the evidence lines);
 #64–76 from the 2026-11-07 deepening review (web layer and spine scouts, weighted to the work since 2026-10-01).
+#77–79 from the 2026-11-21 stylesheet analysis and the owner's decisions of that day (design-review-law C1, C3, C5).
 
 ## Domain language
 
@@ -270,6 +271,18 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Deletion test:** vanishes
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
+### 77. Stylesheets restate and undo instead of inheriting — Strong
+- **Indicator:** 31 `margin: 0`; 26 rules restating the quiet voice (meta or label type with `--ink-2`); 6 rules stripping the button frame for 23 of 48 `<button>`s; 56 hand-written stacks and wrap-rows; 12 hover-underline rules (2026-11-21)
+- **Evidence:** `components.css` elements layer (`:where(button, a.button)`, no margin reset), `button.link`, `.remove`, `.theme-toggle`, `.add`, `.help`, `.menu-button`; the mock's `system.css` elements layer and `.stack`; accreted, one component section per task
+- **Deletion test:** a component declares only its difference; the six undo blocks, most margin resets and the per-component flex bundles go
+- **Sketch:** law C1: a bare `button` is text and `.button` frames; stack, wrap-row and page grid as classes. Proposed, not binding (C15, C16): one margin reset, a voice set once per region. One consolidation wave each
+
+### 78. Literals and control sizes the amended C5 refuses — Worth exploring
+- **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); every control padded in `rem` (2026-11-21, after nine values became tokens the same day)
+- **Evidence:** `detail.css` `--_row-height`; the elements layer's button and field padding (`components.css`); `design-system.md` "Tokens" lists `--gap-*` and `--pad-row`, which `tokens.css` lacks
+- **Deletion test:** the comments defending a literal go; a control in a larger type role needs no padding knob (`--search-field-pad`)
+- **Sketch:** port the mock's tokens the app uses twice; control padding, gap and icon size in `em`
+
 ## Tests
 
 ### 55. Tests monkeypatch our own code — Strong
@@ -294,12 +307,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Deletion test:** a template edit that breaks a rendered page asserted in `tests/app/web` goes red in `test:affected`
 - **Sketch:** the `UI` rule also names `test:db`
 
-### 61. No stock computed-style probe for pixel-neutral waves — Speculative
-- **Indicator:** each writer writes ~50 throwaway lines over `tests/e2e/_gallery.py` states (2026-10-21, one wave)
-- **Evidence:** `dispatch-wave` skill asks for the probe; no tool exists
-- **Deletion test:** a wave runs one command and gets a before/after computed-style diff
-- **Sketch:** a `tests/e2e` helper dumping computed styles per gallery state
-
 ### 62. Private test helpers other suites want — Worth exploring
 - **Indicator:** 3 (2026-10-21): `_BLANK_FORM` (`tests/app/web/_fixtures.py`), `_article_whose_collection_chain_is_broken` (`test_catalog_actions.py`), the "orphan" fixture (`test_media.py`)
 - **Evidence:** `_BLANK_FORM` is a valid edit-form POST; a missing required field fails silently when only the stored record is asserted
@@ -311,6 +318,12 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `workbench/column.html`, `workbench/_header.html`, `workbench/_search_field.html`
 - **Deletion test:** one include per fact; the demo shows the real entries
 - **Sketch:** a crumbs include and a filter-params include
+
+### 79. The design lint lags the 2026-11-21 decisions — Strong
+- **Indicator:** 1 check missing for law C5 (the knob checks follow C3 since 2026-11-21: `test_every_public_knob_has_a_setter`, and the inline form for a knob read once); 11 of 17 knobs set once, all still in the two-line form (2026-11-21)
+- **Evidence:** `test_design_lint.py` `test_bare_dimension_literals_are_named_or_commented` (any comment or `--name:` exempts a literal)
+- **Deletion test:** a repeated literal or a speculative knob fails the lint instead of passing with a comment
+- **Sketch:** a literal in two rules fails whatever its comment; the S and L thresholds (40rem, 80rem) are named once in the lint, since a query cannot read a token
 
 ## Process law
 
