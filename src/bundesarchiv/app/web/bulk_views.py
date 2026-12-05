@@ -39,7 +39,7 @@ def article_bulk_edit(request: HttpRequest) -> HttpResponseBase:
     if not selection or field is None:
         return reject("Keine Einträge ausgewählt." if not selection else "Bitte ein Feld wählen.")
     confirmed = request.POST.get("confirmed") == "1"
-    selected = _load_all(archive, selection) if field.reads_selection or not confirmed else []
+    selected = _load_all(archive, selection)
     error = field.validate(value, selected, chooser)
     if error is not None:
         return reject(error)

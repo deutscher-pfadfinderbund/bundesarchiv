@@ -32,9 +32,7 @@ class BulkField:
     under. ``current`` reads the field off an Article. ``validate`` refuses a value against the
     selected Articles (the German refusal) or accepts it (``None``). ``apply`` sets an accepted
     value on one Article. ``display`` spells a raw value as a person reads it.
-    ``clears_document_type``: applying the value empties the Article's Dokumenttyp (spec §3).
-    ``reads_selection``: ``validate`` or ``clears_document_type`` reads the selected Articles, so a
-    commit loads them first."""
+    ``clears_document_type``: applying the value empties the Article's Dokumenttyp (spec §3)."""
 
     target: str
     plural: str
@@ -44,7 +42,6 @@ class BulkField:
     validate: Callable[[str, Sequence[Article], CollectionChooser], str | None] = _accept
     display: Callable[[str, CollectionChooser], str] = _verbatim
     clears_document_type: Callable[[Article, str], bool] = _keeps_document_type
-    reads_selection: bool = False
 
     @property
     def label(self) -> str:
@@ -156,7 +153,6 @@ FIELDS: tuple[BulkField, ...] = (
         lambda a, v, _: _with_media_type(a, v),
         validate=_validate_media_type,
         clears_document_type=_media_type_clears,
-        reads_selection=True,
     ),
     BulkField(
         "document_type",
@@ -165,7 +161,6 @@ FIELDS: tuple[BulkField, ...] = (
         lambda a: a.document_type,
         lambda a, v, _: replace(a, document_type=trim_or_none(v)),
         validate=_validate_document_type,
-        reads_selection=True,
     ),
     _custom("Quelle", "Quellen"),
     BulkField(
