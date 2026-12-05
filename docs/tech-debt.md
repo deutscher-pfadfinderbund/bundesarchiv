@@ -23,7 +23,7 @@ Source: the 2026-09-01 architecture review (two explorers: web layer, domain/per
 migrated here from `ARCHITECTURE-CANDIDATES.local.md`. Numbering is that review's; new entries
 continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are in the evidence lines);
 #64–76 from the 2026-11-07 deepening review (web layer and spine scouts, weighted to the work since 2026-10-01).
-#77–80 from the 2026-11-21 stylesheet analysis and the owner's decisions of that day (design-review-law C1, C3, C5, C15 to C18).
+#77–79 from the 2026-11-21 stylesheet analysis and the owner's decisions of that day (design-review-law C1, C3, C5, C15 to C18).
 
 ## Domain language
 
@@ -324,12 +324,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `test_design_lint.py` `test_bare_dimension_literals_are_named_or_commented` (any comment or `--name:` exempts a literal)
 - **Deletion test:** a repeated literal or a speculative knob fails the lint instead of passing with a comment
 - **Sketch:** a literal in two rules fails whatever its comment; the S and L thresholds (40rem, 80rem) are named once in the lint, since a query cannot read a token
-
-### 80. The declaration probe reports but has no baseline (law C18) — Worth exploring
-- **Indicator:** about 50 of 1,150 declarations change no computed value in any gallery state (11 of them deleted the same day), about 35 sit in rules no state activates (2026-11-21, a throwaway probe over 171 page-states, Chromium)
-- **Evidence:** `tests/e2e/_probe.py`, `mise run test:css-probe`, `scripts/css_probe_report.py`: report only (owner, 2026-11-21, `tests/CLAUDE.md`)
-- **Deletion test:** a declaration that does nothing fails one command instead of passing review
-- **Sketch:** a checked-in list of today's inert and unmatched declarations that only shrinks; the report fails on one that is not in it
 
 ## Process law
 
