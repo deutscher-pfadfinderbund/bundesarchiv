@@ -10,9 +10,10 @@ from dataclasses import dataclass, field, replace
 from typing import Self, cast
 from urllib.parse import urlencode
 
+from bundesarchiv.domain.files import FileKind
 from bundesarchiv.domain.viewer import Viewer
 from bundesarchiv.index import query as index
-from bundesarchiv.index.query import FileKind, SearchFilters, SortOrder
+from bundesarchiv.index.query import SearchFilters, SortOrder
 
 # Query-string keys. The template, the parser and the chip builder
 # all read this ONE vocabulary so a rename can't drift between them.

@@ -29,10 +29,11 @@ from bundesarchiv.app.web.browse_views import sentence
 from bundesarchiv.app.web.collection_chooser import CollectionChooser
 from bundesarchiv.app.web.media_urls import media_url
 from bundesarchiv.domain.edtf import EdtfDate
+from bundesarchiv.domain.files import FileKind
 from bundesarchiv.domain.models import ULID, Audience, AudienceTier, Lifecycle
 from bundesarchiv.domain.viewer import Archivist, Member, Public, Viewer
 from bundesarchiv.index import indexer
-from bundesarchiv.index.query import FileKind, SearchFilters, SearchPage
+from bundesarchiv.index.query import SearchFilters, SearchPage
 
 # Valid ULIDs for the preview-pane articles (the pane resolves via is_valid_ulid, which the corpus's
 # mnemonic ids like "PUBFOTO" fail). PANE_PUB is public; PANE_MEM is members-only + floored fields.

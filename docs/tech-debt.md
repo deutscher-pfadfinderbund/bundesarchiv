@@ -92,12 +92,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Indicator 2026-10-21, stable:** 6 call sites in `app/web`, 0 in persistence and domain.
 - **Sketch:** validate once where a key is built.
 
-### 72. File kind is a domain concept living in the Postgres adapter — Strong
-- **Indicator:** 9 modules outside `index` import `FileKind`/`file_kind`/`mime_type` (2026-11-07)
-- **Evidence:** `index/query.py:FileKind`, `index/indexer.py:mime_type,file_kind` (pure); importers `app/thumbnails.py`, `app/media_text.py`, `app/stats.py`, `app/legacy.py`, `app/web/{browse,browse_views,vocab,components_demo,layouts_demo}.py`. `thumbnails` needs only Pillow yet loads the ORM to ask a pure question. Accreted.
-- **Deletion test:** concentrates — one table of kinds and derivations, one cross-layer import per caller gone
-- **Sketch:** `domain/files.py`: `FileKind`, `mime_type(ref)`, `file_kind(ref)`, `derivations(ref) -> frozenset[Derived]`; thumbnails and media_text keep only their renderers
-
 ### 73. Django project settings live in the index package — Worth exploring
 - **Indicator:** 37 settings in `index/settings.py`, 2 about the index (2026-11-07)
 - **Evidence:** `index/settings.py:13,17` build paths into `app/web`; `index/wsgi.py:19` guards a web port; referenced from `pyproject.toml`, `mise.toml`, `manage.py`, `deploy/gunicorn.conf.py`, 3 test sites. Placement, not depth: `index` was the first installed app.

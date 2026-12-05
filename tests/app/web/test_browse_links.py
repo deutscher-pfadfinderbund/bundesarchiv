@@ -10,7 +10,8 @@ import pytest
 from django.http import QueryDict
 
 from bundesarchiv.app.web.browse import PAGE_SIZES, SearchState, has_next_page
-from bundesarchiv.index.query import FileKind, SearchFilters, SortOrder
+from bundesarchiv.domain.files import FileKind
+from bundesarchiv.index.query import SearchFilters, SortOrder
 
 #: Text a param carries: its own delimiters, percent, plus, unicode, inner whitespace. Leading and
 #: trailing whitespace and the empty string are no state's text: ``parse`` strips them.
