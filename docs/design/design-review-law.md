@@ -234,7 +234,8 @@ trapezoid register tab lapsed with the square-corner ruling.
    components own the inside.
 
 **C15 to C18 are proposals, not binding.** Recorded 2026-11-21 beside the owner's decisions of
-that day; the owner holds them until a consolidation has happened (2026-12-05).
+that day; whether they bind is open until a first consolidation (`docs/tech-debt.md` #77) has
+shown what they are worth.
 
 15. **Write only the difference** (the "Inherit first" principle of `design-system.md` as a
    cascade rule). Before a declaration, ask what the element gets without it: from its parent,
