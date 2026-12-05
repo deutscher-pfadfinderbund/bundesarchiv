@@ -1195,7 +1195,7 @@
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell's link */
   .pager-steps > a {
-    font: var(--type-control);
+    font: var(--type-title);
     color: var(--ink);
     text-decoration: none;
   }
