@@ -524,7 +524,7 @@
   }
   @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
     .file-row {
-      --file-row-thumb: var(--space-10);
+      --file-row-thumb: var(--space-24); /* a thumb width on the scale: no measure names it */
       grid-template-columns: var(--file-row-thumb) minmax(0, 1fr);
       grid-template-rows: auto;
     }

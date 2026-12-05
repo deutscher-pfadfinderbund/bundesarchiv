@@ -432,7 +432,7 @@
     margin-block-end: var(--space-6);
   }
   .column > .section-head {
-    margin-block: var(--space-7) var(--gap-stack);
+    margin-block: var(--gap-block) var(--gap-stack);
   }
   /* the record's place over the question (a3 loeschen.html) */
   .column > .crumbs {
