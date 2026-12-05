@@ -1,7 +1,6 @@
 """What runs after every canonical write (ADR 0013/0014): the reindex, in the request and queued
 only when that fails; then the push or delete on the system of record (ADR 0020); then the jobs
-that derive files from an Article's media. ``jobs`` lists them, ``run`` runs them, ``queue``
-queues them for a batch.
+that derive files from an Article's media.
 
 The write services name what they wrote; this module decides what that entails. Nothing here
 raises: the canonical write already stood. ``run`` answers whether the index caught up in-request —
@@ -89,8 +88,7 @@ def jobs(written: Written) -> tuple[Job, ...]:
 
 
 def derived_jobs(article: Article) -> tuple[Thumbnail | PageText, ...]:
-    """The jobs that derive files from ``article``'s media: a ``Thumbnail`` per file whose kind has
-    a renderer, and one ``PageText`` when any file ``media_text.reads``."""
+    """The jobs that derive files from ``article``'s media."""
     tiles = tuple(
         Thumbnail(article.ulid, ref.content_hash)
         for ref in article.media
@@ -108,8 +106,8 @@ def run(archive: Archive, written: Written) -> bool:
 
 
 def queue(written: Written, *, skip: tuple[type[Job], ...]) -> None:
-    """Queue every job of ``written`` but those of a kind in ``skip``, each on its own: for a batch
-    that does those itself."""
+    """Queue the jobs of ``written``, each on its own, for a batch that does the ``skip`` kinds
+    itself."""
     for job in jobs(written):
         if not isinstance(job, skip):
             _enqueue(job)

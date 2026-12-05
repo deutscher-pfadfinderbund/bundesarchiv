@@ -89,7 +89,6 @@ reindex_article = _task("reindex_article")
 reindex_subtree = _task("reindex_subtree")
 generate_thumbnail = _task("generate_thumbnail")
 extract_media_text = _task("extract_media_text")
-# A failed attempt raises, which triggers the bounded retry.
 mirror_push = _task("mirror_push", retry=_MIRROR_RETRY)
 mirror_delete_article = _task("mirror_delete_article", retry=_MIRROR_RETRY)
 
@@ -123,6 +122,7 @@ def decoded(task_name: str, args: Mapping[str, Any]) -> Job:
     return _JOBS[task_name](**args)
 
 
+# Goes one deploy after the job carried its kind: by then no push without one is queued.
 def _received(task_name: str, args: Mapping[str, Any]) -> tuple[Job, ...]:
     """``decoded``, but a ``mirror_push`` queued before the job carried its kind pushes its ulid as
     either kind, as it did then: its queueing lock holds back every later push of that record."""

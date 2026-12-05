@@ -346,14 +346,14 @@ def test_a_mirror_task_closes_the_remote_it_built_whether_the_job_succeeds_or_fa
     assert client.is_closed
 
 
-def test_enqueue_mirror_push_is_noop_when_mirror_unset() -> None:
+def test_a_mirror_job_is_not_queued_without_a_mirror() -> None:
     """No queue churn for a feature that is off."""
     import bundesarchiv.app.tasks as tasks_mod
 
     assert queued(lambda: tasks_mod.enqueue(MirrorPush(ID_01A, "article"))) == []
 
 
-def test_enqueue_mirror_push_never_builds_a_client(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_queueing_a_mirror_job_never_builds_a_client(monkeypatch: pytest.MonkeyPatch) -> None:
     import bundesarchiv.app.tasks as tasks_mod
 
     def _boom(*_args: object, **_kw: object) -> None:
@@ -511,7 +511,6 @@ def test_a_failed_page_text_enqueue_never_fails_the_rebuild(tmp_path: Path) -> N
     assert ArticleIndex.objects.filter(ulid="01HEFT").exists()
 
 
-#: One job of each kind.
 _EVERY_JOB: tuple[Job, ...] = (
     ReindexArticle(ID_01A),
     ReindexSubtree(ID_FOTOS),
