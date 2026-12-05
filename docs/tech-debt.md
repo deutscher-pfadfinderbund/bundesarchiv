@@ -74,8 +74,9 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 
 ### 37. "What a non-Archivist may see" is declared in 7 places — Strong
 - **Indicator:** 7 declarations, 3 drift guards, 2 unguarded; 2 contradict on `audience` (2026-10-01, A2; not re-measured 2026-10-31)
-- **Evidence:** `domain/access.py:ARCHIVIST_ONLY_FIELDS`, `index/indexer.py:_BUILDER_FIELDS`, `index/query.py:HEADLINE_FIELDS`/`_SUGGESTED_COLUMNS`, `index/models.py:archivist_text`. Bite: `91900b3` (group names leaked), `ed4c054`.
+- **Evidence:** `domain/access.py:ARCHIVIST_ONLY_FIELDS`, `index/indexer.py:_BUILDER_FIELDS`, `index/query.py:HEADLINE_FIELDS`/`Suggested`, `index/models.py:archivist_text`. Bite: `91900b3` (group names leaked), `ed4c054`.
 - **Indicator 2026-10-21, worse:** `query.HEADLINE_FIELDS` and `query._SUGGESTED_COLUMNS` declare member-visible subsets, each guarded by its own leak suite (`test_leaks_headlines.py`, `test_leaks_suggestions.py`), neither derived from `ARCHIVIST_ONLY_FIELDS`.
+- **Indicator 2026-11-07:** `_SUGGESTED_COLUMNS` is gone: the suggested subset is the `query.Suggested` Literal, held by the type checker only. Still 7 declarations.
 - **Sketch:** one owner of the visible attributes; the Python/SQL scope pair stays two encodings.
 
 ### 39. Mirror push overwrites a remote README without checking its token — Worth exploring
@@ -191,12 +192,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `app/tasks.py:58-180`, `app/jobs.py:22-72` (mirror pass-throughs; `isinstance(remote, WebDavObjectStore)` at :67 leaks the adapter through the `ObjectStore` port), `app/articles.py:162-189` (typed `Thumbnail`/`PageText` flattened to str kwargs + lock strings)
 - **Deletion test:** moves for the mirror pass-throughs, concentrates for the enqueue wrappers
 - **Sketch:** `type Job = Reindex | ReindexSubtree | Thumbnail | PageText | MirrorPush | MirrorDelete`; `enqueue(job)` the one Procrastinate adapter call; `run(job, deps)` the one dispatch; tests assert `Job` values (ADR 0014's reference-job rule kept)
-
-### 68. A search dimension is spelled in 5 tables; its SQL is visible only through Postgres — Worth exploring
-- **Indicator:** `place` at `index/query.py:53,88,271,430,666`; 153 `django_db` marks in `tests/index`, 0 tests import `_apply_filters`/`_without`/`_ordered`; commit `26fc9141` (creator/place) edited 26 lines across the tables (2026-11-07)
-- **Evidence:** `index/query.py:267-273,419-444,662-725` (`_NESTED` :717, `_without` :721): facet exclusion, Medienart→Dokumenttyp nesting and the date-overlap rule exist only as QuerySet→QuerySet steps. Overlaps #10's "a faceted field = 20 files" from the index side.
-- **Deletion test:** concentrates
-- **Sketch:** `DIMENSIONS: tuple[Dimension(name, filter_field, column, shape, nested)]`; pure `where(filters) -> Q` and `facet_plan(filters, wanted) -> Mapping[str, Q]`; `search()` stays the only executor, the leak suites stay on Postgres (ADR 0024 kept)
 
 ### 69. The tus protocol adapter is private code inside `catalog_views` — done
 - **Indicator:** 2026-11-07, done: `web/tus.py` owns the grammar and the answers (171 lines); the tus routes in `catalog_views.py:815-860` are 46 lines of gate, read, staging, answer; 92 pure cases in `test_tus.py`, no client or corpus; the HTTP suite keeps one status per refusal a client sees and the deny-before-refusal rule. The double `_load_gated` was nginx's subrequest and the view: two requests, one call each. Before: 143 lines (`catalog_views.py:842-984`); ~35 header-shape cases in `test_chunked_upload.py:236-330`, each through `client_as` + corpus + HTTP; 0 direct tests of `_count`/`_tus_metadata` (2026-11-07)
