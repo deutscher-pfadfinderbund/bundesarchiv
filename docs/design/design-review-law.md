@@ -310,8 +310,8 @@ The machine-checkable slice of B and C, enforced by
   public knob that two or more declarations of a section read with a fallback is read only on
   a `--_` line; one declaration may read it in place (handing it on to another knob is setting
   it);
-- a knob is set somewhere (C3): a public knob read with a fallback has a rule or a script
-  that sets it.
+- a knob is set somewhere (C3): a public knob read with a fallback has a rule, a script or a
+  template's `style` attribute that sets it.
 
 Not in the lint yet (`docs/tech-debt.md` #79): a literal used in two rules, whatever its
 comment says (C5).

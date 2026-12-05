@@ -779,19 +779,33 @@ def test_a_public_knob_is_read_only_where_it_is_resolved() -> None:
 
 _PUBLIC_DECL = re.compile(r"^\s*(--(?!_)[\w-]+)\s*:")
 _SCRIPT_SET = re.compile(r"""setProperty\(\s*["'](--[\w-]+)["']""")
+_STYLE_ATTR = re.compile(r'\bstyle="([^"]*)"')
+_INLINE_SET = re.compile(r"(?:^|;)\s*(--[\w-]+)\s*:")
+TEMPLATES = STATIC.parent / "templates"
 
 
 def test_every_public_knob_has_a_setter() -> None:
-    # Law C3: a knob is earned by a second value in use. One that no rule and no script sets is
-    # its fallback under another name.
+    # Law C3: a knob is earned by a second value in use. One that no rule, no script and no
+    # template's style attribute sets is its fallback under another name.
     lines = [
         (name, lineno, line)
         for name in STYLESHEETS
         for _s, lineno, line in _sectioned_statements((STATIC / name).read_text())
     ]
-    set_somewhere = {m.group(1) for _f, _n, line in lines if (m := _PUBLIC_DECL.match(line))} | {
-        knob for script in STATIC.glob("*.js") for knob in _SCRIPT_SET.findall(script.read_text())
-    }
+    set_somewhere = (
+        {m.group(1) for _f, _n, line in lines if (m := _PUBLIC_DECL.match(line))}
+        | {
+            knob
+            for script in STATIC.glob("*.js")
+            for knob in _SCRIPT_SET.findall(script.read_text())
+        }
+        | {
+            knob
+            for template in TEMPLATES.rglob("*.html")
+            for style in _STYLE_ATTR.findall(template.read_text())
+            for knob in _INLINE_SET.findall(style)
+        }
+    )
     offenders = [
         f"{name}:{lineno}: {knob}"
         for name, lineno, line in lines
@@ -804,7 +818,7 @@ def test_every_public_knob_has_a_setter() -> None:
     )
 
 
-COMPONENT_TEMPLATES = STATIC.parent / "templates" / "components"
+COMPONENT_TEMPLATES = TEMPLATES / "components"
 
 
 def test_every_component_template_has_an_inventory_row() -> None:
