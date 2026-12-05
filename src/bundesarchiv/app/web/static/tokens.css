@@ -72,7 +72,7 @@
     --pad-control-block: var(--space-1); /* inside a button, a field, a panel entry */
     --pad-control-inline: var(--space-3);
     --pad-cell: var(--space-3); /* a table cell, a list row */
-    --pad-panel: var(--space-4); /* a menu, a popover, a tool panel, the pane's sheet */
+    --pad-panel: var(--space-2); /* a menu, a popover, a tool panel, the pane's sheet */
     --pad-page: var(--space-6); /* above a page's content; inline, the --gutter */
     --gap-label: var(--space-1); /* a label or a title to the line it heads */
     --gap-row: var(--space-2); /* items side by side: the .row and .wrap-row default */
