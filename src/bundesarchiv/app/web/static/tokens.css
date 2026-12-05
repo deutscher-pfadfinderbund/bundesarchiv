@@ -51,9 +51,8 @@
     --type-display: 600 1.35rem / 1.2 var(--font-sans);
     --type-title: 600 1.05rem / 1.35 var(--font-sans);
     --type-body: 400 0.95rem / 1.5 var(--font-sans);
-    --type-meta: 400 0.85rem / 1.4 var(--font-sans);
-    --type-label: 400 0.85rem / 1.3 var(--font-sans);
-    --type-data: 400 0.85rem / 1.4 var(--font-mono);
+    --type-meta: 400 var(--text-14) var(--font-sans);
+    --type-data: 400 var(--text-14) var(--font-mono);
     --type-count: 400 0.78rem / 1.4 var(--font-mono);
     --type-note: 400 0.8rem / 1.3 var(--font-sans);
     --type-page-title: 700 3rem / 1.08 var(--font-serif);

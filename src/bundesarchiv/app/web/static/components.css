@@ -116,7 +116,7 @@
   }
   th {
     padding: 0 var(--gap-group) var(--pad-cell) 0;
-    font: var(--type-label);
+    font: var(--type-meta);
     color: var(--ink-2);
     text-align: start;
   }
@@ -214,7 +214,7 @@
     }
   }
   .field > :is(label, span):first-child {
-    font: var(--type-label);
+    font: var(--type-meta);
     color: var(--ink-2);
   }
   /* the edge doubled (register row 5): a 1px red line alone does not stand out from the gray edge */
@@ -299,7 +299,7 @@
 
   /* ---- mark — a state in words, never a box (Entwurf, Titelbild, the dirty register) ---- */
   .mark {
-    font: var(--type-label);
+    font: var(--type-meta);
     color: var(--ink-2);
     white-space: var(--mark-wrap, nowrap);
   }
@@ -968,7 +968,7 @@
   .autocomplete-kind {
     flex: 0 0 6rem; /* the kind column: "Schlagworte" in the label type, one structural size */
     padding-inline-start: var(--pad-control-inline); /* on the options' text edge */
-    font: var(--type-label);
+    font: var(--type-meta);
     color: var(--ink-2);
   }
   .autocomplete-group > ul {
@@ -1030,7 +1030,7 @@
   /* the head over one list of the phone's "Filter" fold: which slot its entries set */
   .toolpanel > .toolpanel-head {
     margin-block-start: var(--gap-stack);
-    font: var(--type-label);
+    font: var(--type-meta);
     color: var(--ink-2);
   }
   .toolpanel > .toolpanel-head:first-child {
