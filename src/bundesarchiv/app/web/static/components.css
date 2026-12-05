@@ -713,6 +713,11 @@
     color: var(--ink);
     border: var(--line-width) solid var(--ink);
   }
+  /* the entry lists: each entry brings its own padding */
+  ul.menu[popover],
+  .autocomplete-list {
+    padding: var(--space-2);
+  }
 
   /* ---- panel entry — a family (component rule 4): one entry of a floating panel ---- */
   /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
