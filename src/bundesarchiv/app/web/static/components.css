@@ -265,16 +265,13 @@
     min-width: var(--_icon-hit);
     min-height: var(--_icon-hit);
   }
-  /* beside the pane's title the close shares its baseline, vertical-align: middle puts the ×'s
-     centre on the x-height's, and the hit area overhangs the title's line, taking no block space */
+  /* the hit area overhangs the header by its slack around the 24px icon, so the × sits on the
+     title's line and at the sheet's edge */
   .pane .pane-close {
-    display: block;
-    line-height: var(--_icon-hit);
-    margin-block: calc(-0.5 * var(--_icon-hit));
-    text-align: center;
-    & > svg {
-      vertical-align: middle;
-    }
+    --_overhang: calc((1.5rem - var(--_icon-hit)) / 2);
+    align-self: center;
+    margin-block: var(--_overhang);
+    margin-inline-end: var(--_overhang);
   }
   /* quiet until the pointer is on it; disabled, it is no false affordance (Q6) */
   :where(
