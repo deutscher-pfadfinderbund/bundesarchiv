@@ -705,12 +705,10 @@
     /* re-declared: the row's knob must not reach into a panel. Never `initial`: for a custom
        property that is guaranteed-invalid, so each consumer would fall back to its own default. */
     --control-height: var(--touch-target-compact);
-    /* re-declared too, so a nested panel starts from this default, not its host's */
-    --panel-padding: var(--space-2);
     --ground: var(--page-ground);
     --ink: var(--page-ink);
     --ink-2: var(--page-ink-2);
-    padding: var(--panel-padding);
+    padding: var(--pad-panel);
     list-style: none;
     background: var(--ground);
     color: var(--ink);
@@ -967,7 +965,6 @@
 
   /* ---- popover — the surface a help button opens: a <dl> of example · meaning ---- */
   .popover {
-    --panel-padding: var(--pad-panel) var(--space-5);
     max-inline-size: 28rem; /* the panel's reading width — one structural size, no token fits */
     font: var(--type-meta);
   }
@@ -982,7 +979,6 @@
 
   /* ---- toolpanel — one action's own small panel (components/toolpanel_cancel) ---- */
   .toolpanel {
-    --panel-padding: var(--space-5);
     inline-size: var(--measure-query);
     max-inline-size: min(100%, 100vw - 2 * var(--gutter)); /* the page gutter, also on S */
   }
