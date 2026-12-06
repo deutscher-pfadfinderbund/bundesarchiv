@@ -91,8 +91,8 @@ simplicity checkable instead of a matter of taste.
      declarations. A member is an inventory root, so a utility class a family
      serves (`.visually-hidden`) has a row like a component.
 - **Provenance.** Every visible element traces to a named archivist wish
-  (`docs/requirements/`), an owner ruling, or a spec section
-  (`docs/design/part-4-web.md`). No element exists "for completeness."
+  (`docs/requirements/`), an owner ruling, or a spec section. No element
+  exists "for completeness."
 - **Consistency beats novelty.** The same action looks and behaves the same
   everywhere; one pattern per problem. A second variant of an existing
   pattern needs an owner ruling, not an agent's judgment call.
