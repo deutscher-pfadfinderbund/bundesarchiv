@@ -366,19 +366,6 @@ def test_the_invalid_edge_is_the_only_shadow_licensed() -> None:
     assert _shadow_offenders(_declarations(planted)) == [6, 9]
 
 
-def test_square_corners() -> None:
-    offenders = [
-        f"{name}:{lineno}: {sel} -> {raw.strip()}"
-        for name, decls in _all_declarations().items()
-        for sel, prop, raw, lineno, _comment in decls
-        if prop == "corner-shape"
-        or (prop == "border-radius" and raw.strip() != "border-radius: 0;")
-    ]
-    assert not offenders, "a corner that is not square (register row 1 retired):\n" + "\n".join(
-        offenders
-    )
-
-
 def _licensed(selector: str, allowlist: tuple[str, ...]) -> bool:
     """An entry matches as a whole: never as the prefix of a longer class (`.conflict-notice-head`)."""
     return any(re.search(rf"{re.escape(lic)}(?![-\w])", selector) for lic in allowlist)

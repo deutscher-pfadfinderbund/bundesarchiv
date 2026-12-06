@@ -273,7 +273,6 @@ The machine-checkable slice of B and C, enforced by
 `tests/app/web/test_design_lint.py`:
 
 - no raw hex in component CSS (existing law, restated);
-- square corners: no `corner-shape`, no `border-radius` other than `0`;
 - no `box-shadow` (row 8 retired, row 12 amended) — except the doubled error edge of row 5
   (`inset 0 0 0 var(--line-width) var(--error)` on `[aria-invalid="true"]`), which the field
   component wave adds to the check's allowlist;
