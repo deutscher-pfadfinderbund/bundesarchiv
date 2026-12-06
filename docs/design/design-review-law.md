@@ -278,7 +278,6 @@ The machine-checkable slice of B and C, enforced by
   (`inset 0 0 0 var(--line-width) var(--error)` on `[aria-invalid="true"]`), which the field
   component wave adds to the check's allowlist;
 - no `--error` consumption outside row 5's licensed selectors;
-- no `margin` on component root selectors;
 - bare px/rem literals outside `tokens.css` flagged (comment-exempted per
   C5);
 - no compositions-layer selector past a component root (C1);

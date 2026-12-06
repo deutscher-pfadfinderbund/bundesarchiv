@@ -3,7 +3,7 @@
 
 /* tokens.css loads first on every page, so this fixes the layer order for the whole app
    (design-review-law.md appendix F). */
-@layer tokens, elements, components, compositions, modes;
+@layer tokens, elements, layouts, components, modes;
 
 @layer tokens {
   :root {

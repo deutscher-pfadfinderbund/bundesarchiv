@@ -5,7 +5,7 @@
     <h2 id="start-recent">Zuletzt hinzugefügt</h2>
     <a class="secondary" href="{{ area.all_href }}">Alle ansehen</a>
   </div>
-  <ul class="tiles" data-rows>
+  <ul class="tiles">
     {% for date, title, href, collection in area.rows %}<li><a class="row register-row" href="{{ href }}"><span class="register-lead">{{ date }}</span><span class="register-label">{{ title }}</span><span class="register-aside secondary">{{ collection }}</span></a></li>
     {% endfor %}
   </ul>

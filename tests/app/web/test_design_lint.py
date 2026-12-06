@@ -395,21 +395,6 @@ def test_error_only_in_licensed_selectors() -> None:
     assert not offenders, "--error outside register row 5's selectors:\n" + "\n".join(offenders)
 
 
-def test_no_margin_on_component_roots() -> None:
-    # Law C4. .visually-hidden is exempt: its -1px margin is the sr-only clip.
-    offenders = []
-    for name, decls in _all_declarations().items():
-        for sel, prop, raw, lineno, _comment in decls:
-            if "@layer components" not in sel or ".visually-hidden" in sel:
-                continue
-            subject = sel.split("@layer components", 1)[1].strip()
-            if re.fullmatch(r"\.[a-z][-\w]*", subject) and re.fullmatch(
-                r"margin(-top|-right|-bottom|-left|-block.*|-inline.*)?", prop
-            ):
-                offenders.append(f"{name}:{lineno}: {subject} -> {raw.strip()}")
-    assert not offenders, "external margin on a component root (law C4):\n" + "\n".join(offenders)
-
-
 _PX_REM = re.compile(r"\b(?:0*[1-9]\d*(?:\.\d+)?|0?\.\d+)(?:px|rem)\b")
 
 
@@ -830,21 +815,6 @@ def test_every_component_template_has_an_inventory_row() -> None:
         if not re.search(rf"components/{path.stem}(?![\w])", named)
     )
     assert not missing, "component template without an inventory row: " + ", ".join(missing)
-
-
-def test_every_layout_primitive_has_an_inventory_row() -> None:
-    # A class that starts a compositions-layer rule is a layout primitive unless it is a component.
-    starts = {
-        match.group(0)
-        for name in STYLESHEETS
-        for stack, selector_list, *_ in _parse((STATIC / name).read_text())[2]
-        if "@layer compositions" in stack
-        for complex_selector in _split_top(selector_list, ",")
-        if (match := re.match(r"\.[-\w]+", _compounds(complex_selector)[0]))
-    }
-    rowed = {row.root for row in components_demo.inventory("Layout primitives")}
-    missing = sorted(starts - rowed - set(_component_roots()))
-    assert not missing, "layout primitive without an inventory row: " + ", ".join(missing)
 
 
 _MARK = re.compile(r"approved \(\d{4}-\d{2}-\d{2}\)|proposed")

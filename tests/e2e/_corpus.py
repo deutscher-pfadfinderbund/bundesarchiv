@@ -298,7 +298,14 @@ def write_corpus(root: Path, thumbnail_root: Path | None = None) -> None:
             lifecycle=Lifecycle.PUBLISHED,
             ref_code="A7",
             date=EdtfDate("1960"),
-            media=(film, recording),
+            media=(
+                replace(
+                    film,
+                    caption="Mitschnitt des Liederabends im großen Saal der Jugendburg,"
+                    " mit der Ansage der Fahrtengruppe und drei Zugaben",
+                ),
+                recording,
+            ),
         ),
         0,
         changed_by="tester",
