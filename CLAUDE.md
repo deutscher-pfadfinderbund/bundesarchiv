@@ -27,10 +27,11 @@ Open architecture and process debt: `docs/tech-debt.md`.
 | One suite | `mise run test:nodb tests/<suite>` (`domain`, `persistence`), `mise run test tests/<suite>` (`index`, `app`) |
 | Suites a diff needs | `mise run test:affected [BASE] [--dry-run]` — runs the suites `BASE...HEAD` plus uncommitted changes need, stops at the first red; not `check`. |
 | Change touches index, search or schema (`src/bundesarchiv/index/`, migrations, search-relevant persistence) | `mise run test tests/index` and `mise run test:db` — the full gate runs once, at the push |
-| Before a push | `mise run gate`. The pre-push hook runs it and starts Postgres itself. |
+| Before a push | `mise run gate`. The pre-push hook runs it and starts Postgres itself. A push to `main` deploys. |
 | Postgres-backed tests only | `mise run test:db` |
 | New test in `tests/app/` or `tests/index/` that uses `django_db` | also `mise run test:db` — `check` deselects it (auto-marked `requires_pg`), so `check` alone never runs it |
 | UI change | `mise run test:gallery` and `mise run test:e2e`, per the `design-gate` agent |
+| Live pages | `dev:legacy` (real data) or `dev`, from `.claude/launch.json` |
 | A change meant to touch only comments or docstrings (Python, JS) | `mise run quality:comments-only BASE` — exit 0 proves no code changed |
 
 Within one checkout, run Postgres-backed suites one at a time.
@@ -98,7 +99,7 @@ approval. A component without one is governed by the inventory and the review ru
 
 ### Design gate / QA
 
-Before accepting any UI change: render the state gallery (`mise run test:gallery`) and run the journeys (`mise run test:e2e`), then judge on live `:8000` pages. The `design-gate` agent (`.claude/agents/design-gate.md`) runs it; `reviewer` does code review.
+Before accepting any UI change: render the state gallery (`mise run test:gallery`) and run the journeys (`mise run test:e2e`), then judge on live pages. The `design-gate` agent (`.claude/agents/design-gate.md`) runs it; `reviewer` does code review.
 
 ### Writer discipline
 

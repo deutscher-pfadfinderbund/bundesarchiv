@@ -3,8 +3,7 @@
 ## The testing razor (2026-08)
 
 Extensive coverage ONLY where a defect is (a) domain-relevant, (b) data loss, or
-(c) data leak. Everything else gets light coverage or none. The audit that applied it is
-in git history (`docs/plans/test-audit-2026-08.md`, removed after execution).
+(c) data leak. Everything else gets light coverage or none.
 
 Leak, deny, access and floor tests stay even when another test overshadows them (2026-09-29),
 the index leak suites included. Do not cut them as redundant; "Do not write" below
@@ -19,13 +18,11 @@ governs new tests only.
   (design-review-law section E): `app/web/test_design_lint.py` enforces the
   law's lintable subset over the prod stylesheets. A second exception: a structure gate
   is allowed when its failure names a finding class with bite evidence in
-  `docs/tech-debt.md` or the review ledger; `tests/test_structure.py` and the
-  module-map gate are the instances.
+  `docs/tech-debt.md`; `tests/test_structure.py` is the instance.
 - **Performance micro-pins** (load-count spies) — they pin implementation, not
   behavior. Not one: a wire pin that states an ADR's contract (the push order ADR 0020
   prescribes, `[PUT history, PUT README]`) is behaviour, even though it also fixes the count.
-- **Byte-identical response comparisons** — the byte-identical-404 rule was
-  relaxed (2026-08); see the deny contract below.
+- **Byte-identical response comparisons** — see the deny contract below.
 - **UI copy and markup** (German strings, CSS classes, glyphs, htmx attributes,
   element structure) — 2026-09-30. Tests assert behaviour: which
   records a viewer gets, where a link or form goes and with which state, what is
@@ -42,8 +39,7 @@ governs new tests only.
   are patched; how cores and shells are tested instead: the `writer-discipline` skill, "Functional
   core, imperative shell". Gated: `TEST_PATCHES` in `tests/test_structure.py` (a new patch fails `check`).
 - **A second proof of a fact already pinned elsewhere.** One proof per fact, at
-  the layer closest to the user (the `de_numeric` collation was once pinned in
-  four files).
+  the layer closest to the user.
 
 ## Strict templates
 
