@@ -27,7 +27,7 @@ The layout demo includes this file too.
       {% for m in pane.media %}
       <li>
         {% include "components/media_tile.html" with file=m only %}
-        <p class="wrap-row">{% if m.caption %}<span>{{ m.caption }}</span>{% endif %}<a href="{{ m.file_url }}" download>Herunterladen</a></p>
+        <p class="wrap-row secondary">{% if m.caption %}<span>{{ m.caption }}</span>{% endif %}<a href="{{ m.file_url }}" download>Herunterladen</a></p>
       </li>
       {% endfor %}
     </ul>

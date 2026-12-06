@@ -1,4 +1,5 @@
-"""``scripts/css_selectors.py``: what a selector scores, and the rules a stylesheet parses into."""
+"""``scripts/css_selectors.py``: what a selector scores, the rules a stylesheet parses into, and the
+class names a selector and the markup name."""
 
 import pytest
 from scripts import css_selectors
@@ -44,3 +45,15 @@ def test_a_nested_rule_resolves_and_a_wrapped_value_is_one_declaration() -> None
     assert rules[0].declarations == (("--x", "var( --y, 1rem )"),)
     assert rules[1].declarations == (("flex", "1"), ("opacity", "0"))
     assert rules[2].declarations == (("content", '"{;}"'),)
+
+
+def test_a_class_is_named_by_a_selector_and_used_by_markup() -> None:
+    assert css_selectors.classes('.ledger td.fact:not([href$=".pdf"]) > .c-sig') == {
+        "ledger",
+        "fact",
+        "c-sig",
+    }
+    markup = """<p class="pager {% if x %}is-set{% endif %}">
+      el.className = 'menu'; el.classList.toggle("is-set");"""
+    uses = css_selectors.class_uses(markup)
+    assert (uses["pager"], uses["is-set"], uses["menu"], uses["ledger"]) == (1, 2, 1, 0)

@@ -514,10 +514,10 @@ def test_the_files_after_the_cover_leave_the_cover_out(
         assert generate_thumbnail(
             Archive.canonical().store, ULID(corpus.pub), corpus.cover_hash, thumbs
         )
-        body = _body(Public(), corpus.pub)
-    strip = body.split('class="media-rows"', 1)[1].split("</section>", 1)[0]
-    assert media_url(corpus.pub, corpus.second_hash) in strip
-    assert media_url(corpus.pub, corpus.cover_hash) not in strip
+        context = client_as(Public()).get(f"/articles/{corpus.pub}").context
+    assert context["cover"].file_url == media_url(corpus.pub, corpus.cover_hash)
+    after = (*context["more_pictures"], *context["more_files"])
+    assert [t.file_url for t in after] == [media_url(corpus.pub, corpus.second_hash)]
 
 
 # --- action row / archivist chrome ------------------------------------------------

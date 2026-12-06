@@ -11,6 +11,7 @@
     background: var(--ground);
     color: var(--ink);
     font: var(--type-body);
+    overflow-wrap: break-word;
   }
 }
 
@@ -189,7 +190,6 @@
   /* the sheet's own column gap is the one unit through header, toolbar and meta */
   .pane header {
     gap: var(--space-3);
-    align-items: baseline;
   }
   .pane header h2 {
     flex: 1 1 auto;
@@ -221,8 +221,6 @@
   .pane li p {
     gap: 0 var(--space-3);
     margin-top: var(--gap-label);
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
 }
 
@@ -316,7 +314,6 @@
   /* ---- start — the start page's grid (start.py): it reads only data-span="all" and
      data-absent="s" from an area's root. ---- */
   .start {
-    --section-head-type: var(--type-subhead);
     --search-sentence-pad: 0;
     container-type: inline-size;
     display: grid;
@@ -334,7 +331,6 @@
     grid-column: 1 / -1;
   }
   .start > [data-search] {
-    --section-head-type: var(--type-page-title);
     --search-field-max: none;
     --search-field-pad: var(--space-4);
     --search-field-basis: 0;
@@ -415,8 +411,9 @@
   .column > .affected {
     margin-block-end: var(--space-6);
   }
-  .column > .section-head {
+  .column > h2 {
     margin-block: var(--gap-block) var(--gap-stack);
+    font: var(--type-title);
   }
   /* the record's place over the question (a3 loeschen.html) */
   .column > .crumbs {
@@ -473,7 +470,6 @@
      Speichern stays in reach; it asks the viewport, not a container (space budget L) ==== */
   .form-sheet {
     --field-font: var(--type-body);
-    --section-head-type: var(--type-subhead);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "lead" "meta" "body";
