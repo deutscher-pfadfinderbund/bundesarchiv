@@ -256,7 +256,6 @@
     grid-template-columns: var(--touch-target) minmax(0, 1fr);
     align-items: start;
     column-gap: var(--space-3);
-    overflow-wrap: break-word;
     font: var(--type-meta);
     & > .media-tile {
       grid-row: span 2;
@@ -268,7 +267,6 @@
   }
   .media-rows figcaption {
     contain: inline-size;
-    overflow-wrap: break-word;
   }
   .media-rows .kind {
     color: var(--ink-quietest);

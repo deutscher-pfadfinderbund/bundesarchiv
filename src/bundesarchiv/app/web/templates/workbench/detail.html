@@ -92,9 +92,6 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
       {% endif %}
     </header>
 
-    {% comment %}The cover Platte, omitted unless the first file has a picture to show, then the files after it: those
-    with a picture in rows of equal height, then those without as a list. A file shown as no picture of its own (a PDF's
-    first page, a glyph) is named beside its tile with its kind ("· PDF").{% endcomment %}
     {% if cover %}
     <figure class="cover">
       {% include "components/media_tile.html" with file=cover only %}

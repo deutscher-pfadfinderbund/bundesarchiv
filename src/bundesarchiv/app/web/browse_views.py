@@ -177,8 +177,7 @@ class MediaTile:
 
     @property
     def title(self) -> str:
-        """What the article page calls a file it names beside its stand-in: its caption, else
-        its breakable name."""
+        """The file's name on the article page."""
         return self.caption or self.breakable_name
 
     @property
