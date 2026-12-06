@@ -152,7 +152,7 @@ def tracked_python(*roots: str) -> list[str]:
 def cognitive(source: str) -> dict[str, int]:
     """Cognitive complexity per top-level function and method, by dotted qualname.
 
-    complexipy scores nested functions inside their parent and skips methods of nested classes.
+    complexipy scores nested functions and class bodies inside their parent function.
     """
     return {
         f.name.replace("::", "."): f.complexity
