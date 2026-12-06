@@ -38,11 +38,6 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Evidence:** `catalog_views` edit POST (submitted Bestand), publish route (stored one), status options (`inherited is None`). Bite: `236e525` (published anyway), `b8244dd` (2nd copy).
 - **Sketch:** one pure `can_publish(chain)` in the domain; the three callers ask it.
 
-### 32. "Public" and "Archivist" have several definitions — Speculative
-- **Indicator:** 3 definitions of Public; 118 tests build `Public()`; the form still offers "Öffentlich" (2026-10-01, A5)
-- **Evidence:** `viewer.py:14,30`, `oidc.py:20`, `anonymous_gate.py:56-61`, `vocab.py:141,177`. Archivist is a group in `CONTEXT.md`, a realm role in code.
-- **Sketch:** Public stays for future link access. Docs only: `CONTEXT.md` states both terms as built.
-
 ### 33. Medienart / Dokumenttyp: fixed lists in code, free text by ruling — Worth exploring
 - **Indicator:** pair rules restated in 8 sites over 3 modules; 2 Dokumenttyp-option routes, 5 param aliases (2026-10-01, P5/W5)
 - **Evidence:** `catalog.py:149-160`, `bulk_views.py`, `bulk.py`, `catalog_views.py:995-1009`; `vocab.py` in `app/web` is imported by a command and injected into `legacy.py`. Every pair is valid today, so the refusal branches never run.
