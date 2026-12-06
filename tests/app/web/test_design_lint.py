@@ -510,7 +510,7 @@ _SECTION_HEAD = re.compile(r"/\* (?:----|====)")
 
 def _reach(complex_selector: str, own: tuple[str, ...], foreign: tuple[str, ...]) -> str | None:
     """ "past" when the selector continues past a foreign root, "root" when it selects one. What
-    precedes the section's own root is the context its component sits in."""
+    precedes the section's own root is the context its component sits in (law C2)."""
     compounds, combinators = _compounds(complex_selector), _combinators(complex_selector)
     mine = [i for i, compound in enumerate(compounds) if _names_root(compound, own)]
     start = mine[-1] if mine else 0

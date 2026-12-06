@@ -74,7 +74,8 @@ adding a row first, and rows are owner decisions.
 **Monochrome amendment (owner, 2026-09-27).** The register below is the "Druckschwarz" state
 (`design-system.md`, `DESIGN.md`). Rows keep their numbers; a retired row stays as a record and
 licenses nothing. The retoken wave (Wave T, 2026-09-27) moved the app's tokens and the design
-lint (E) onto these rows.
+lint (E) onto these rows; components still carrying retired cues are listed in `docs/tech-debt.md`
+#20 and change with their component wave.
 
 | # | Cue | Licensed selectors + position | Everywhere else |
 |---|-----|-------------------------------|-----------------|
@@ -116,11 +117,11 @@ trapezoid register tab lapsed with the square-corner ruling.
    **A layout primitive is a class in markup** (owner, 2026-11-21; the mock's `.stack` and
    `.page`): stack, row, wrap-row and page grid are inventoried once, any element may carry one, a
    component's root too.
-2. **Shared looks are classes composed in markup.** A look several components share is
-   written once as a class any element may carry (`stack`, `quiet`, `danger`); a component
-   states only its difference from the element default and those classes. State is styled on
-   `aria-current`/`aria-selected`/`[hidden]` where the attribute exists, so state and styling
-   cannot drift apart.
+2. **Context over variants.** A component adapts through the cascade, never through a variant
+   of its own (`.button-danger`): the element default first, then a class any element may carry
+   (`stack`, `quiet`, `danger`), then the context it sits in. A component states only its
+   difference from those. State is styled on `aria-current`/`aria-selected`/`[hidden]` where
+   the attribute exists, so state and styling cannot drift apart.
 3. **Custom properties are the component API.** Parents set knobs
    (`--gap`, `--density`); children consume them. Variation travels down
    through properties, not through new selectors.

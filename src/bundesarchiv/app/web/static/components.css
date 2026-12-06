@@ -1315,12 +1315,12 @@
     text-decoration: none;
   }
 
-  /* ---- danger — re-points --ink, sets nothing else ---- */
+  /* ---- danger — a context, not a variant (law C2): it re-points --ink, sets nothing else ---- */
   .danger:is(:hover, :active, :focus-visible) {
     --ink: var(--error);
   }
 
-  /* ---- quiet — one tier quieter ---- */
+  /* ---- quiet — a context, not a variant (law C2): one tier quieter ---- */
   .quiet {
     --ink: var(--ink-quiet);
     color: var(--ink);

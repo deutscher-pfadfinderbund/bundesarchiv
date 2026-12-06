@@ -1,6 +1,6 @@
 ---
 name: ui-build
-description: Rules for building or reviewing web UI on this repo — CSS that reaches into containers, includes and the page context, the build order for UI features, and how UI is checked (gallery, journeys, live pages, impeccable critique). Preloaded by writer-ui and design-gate.
+description: Rules for building or reviewing web UI on this repo — contexts not variants, CSS that reaches into containers, includes and the page context, the build order for UI features, and how UI is checked (gallery, journeys, live pages, impeccable critique). Preloaded by writer-ui and design-gate.
 when_to_use: Any change to templates, CSS or JS under src/bundesarchiv/app/web/, or a review of one.
 ---
 
@@ -35,6 +35,12 @@ decision the owner must make. A screen that follows the law but looks wrong is a
 Design critique, audit and polish go through the `impeccable` skill (`impeccable:impeccable`;
 project config in `.impeccable/`). A UI change ends with an impeccable critique of the touched
 screens; its findings are reported to the owner, never fixed unasked.
+
+## UI: contexts, not variants
+
+A component adapts through the cascade (law C2): the element default, a class any element may
+carry (`stack`, `quiet`, `danger`), the context it sits in. Before adding a class or a knob to one
+component, look for the shared look it restates.
 
 ## CSS economy
 

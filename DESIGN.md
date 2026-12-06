@@ -337,12 +337,13 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
   links or buttons, underline on hover. Anchored under its button, right edges aligned. A
   destructive entry ("Löschen") carries the danger context.
 
-### Quiet and danger
+### Contexts, not variants
 - `.quiet` makes a fact, a register row or a whole section one tier quieter: it re-points the ink
   to Quiet Ink and draws its own text in it (Standort and Signatur in the facts, a compartment
   that comes "später", the set-apart "Unbekannt" row).
 - `.danger` on any action that deletes for good re-points the ink to Correction Red while it is
-  about to act (hover, press, focus): a button, a ×, a menu entry or a link.
+  about to act (hover, press, focus), so a button, a ×, a menu entry or a link turns red without
+  a variant of its own. There is no danger button.
 
 ### Navigation
 - **Top bar:** Band Black, one wrapping control row at the compact control height (2rem), its
@@ -415,7 +416,8 @@ families and layout primitives that the design lint reads), `docs/design/design-
 (how UI is built and checked) and the frozen records in `docs/requirements/`.
 
 In the design-system skill's words: a component is a row of the component inventory, a layout is
-a row of the layout primitives.
+a row of the layout primitives. A context (`.quiet`, `.danger`) re-points roles; it is not a
+variant and not a component (cascade rule C2).
 
 ## Design-system sources
 

@@ -217,6 +217,42 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
   recompute, 2026-10-11). `article_auth.resolve_visible_article` inlined (Wave CLEAN, 2026-10-01).
 - **Deletion test:** fails — inlining each removes a name and adds nothing.
 
+### 20. Variants in disguise (law C2) — Strong
+- **Indicator:** 3 open in the monochrome mock system, 5 in the app (2026-10-01, stable; no CSS change
+  to the listed items since 2026-09-27).
+- **The pattern:** a modifier class that sets a component's own properties (`.button-danger`) instead
+  of a context that re-points roles or knobs and works on any component (`.danger` re-points
+  `--ink`). Fixed 2026-09-27: `.button-danger`, `.menu-destructive`, the red built into `.remove`
+  and the chip × — all now the one `.danger` context; `.facts-quiet`, the set-apart register
+  label and the `--section-head-ink` / `--register-ink` knobs — all now the one `.quiet` context;
+  `.button-sso` gone (the door's login is just a primary button). Wave K1: `.badge.entwurf`,
+  the boxed `#dirty-flag` and the Titelbild rule — now the one `.mark`; the record row's `<details class="menu">` — now the one popover menu, its
+  Löschen / Verwerfen under `.danger`. 2026-09-27: `.badge` deleted (no production user left);
+  the empty Signatur shows nothing (no dash placeholder).
+- **Open, mock system** (`docs/design/explorations/2026-09-26-monochrome/system/system.css`):
+  - `.button-primary`: a variant. Candidate: an inverse context (swap `--ground` / `--ink`); cost:
+    the button must paint its background with `--ground`, and the hover outline needs an edge.
+  - search sentence `.is-minor` (encodes "folds on S"; structure can say it: every slot after the
+    first) and `.is-more` (a different element, so a part: `.search-sentence-more`). `.is-set` is
+    state and stays exempt.
+- **Open, app** (Wave T report, 2026-09-27; Wave T fixed `button.danger`, the Signatur tab, the
+  amber ENTWURF mark and the Titelbild inversion):
+  - `.primary`: a button variant (candidate: an inverse context). 2026-09-27: settle it in the
+    list-page wave, together with the facet inversion below.
+  - `.facet li:has(> [aria-current])`: an inversion register row 3 does not license.
+  - lines row 14 forbids: the dashed `.column dd` decoration (row 6 licenses dashes only for hollow
+    slots). (The ledger's covering rules and header underline went with the list wave, 2026-09-29.)
+  - `.pane > div` framed while the pane question is suspended (row 10).
+  - Wave K1 found, outside its fence: the detail page's `<small>Nur intern</small>` (the note
+    "intern" instead); the list page's chip and facet ✕ are text glyphs, not the remove control;
+    `components/empty_state.html` draws a dashed frame (row 6); the Datierung parse error is
+    English. (The create step marks its required Bestand since Wave R U4.) (`_reach_edit_folded_open` went with the folds,
+    Wave R U1.)
+- **Sketch:** fix each in the component wave that converts its component; a lint candidate: a
+  selector on a non-root class that sets a non-custom property on a component root.
+- **A context reaches only what reads the role:** `color: inherit` passes the resolved colour, so a
+  part that should answer a context binds itself to `var(--ink)` (the menu entries had to).
+
 ### 74. Record kind (Article | Collection) has no single seam — Speculative
 - **Indicator:** 10 same-named methods across `ArticleRepository` and `CollectionRepository`; `persistence/fixity.py:78-98` dispatches on the key prefix; `app.mirror.RecordKind` names the kind once more, which `mirror.push` maps back to a repository (`mirror.py:110`) while `mirror.reconcile` iterates both (`mirror.py:138`) (2026-11-07)
 - **Evidence:** `persistence/_layout.py:66-67` (`Records` covers the layout part only), `repository.py`, `collections.py`, `fixity.py`, `app/mirror.py`
