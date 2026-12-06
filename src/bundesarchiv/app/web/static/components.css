@@ -185,6 +185,16 @@
   :where(.wrap-row) {
     flex-wrap: wrap;
   }
+  /* every use sets --grid-min, a column's least width */
+  :where(.grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
+    align-items: start;
+    column-gap: var(--gap-block);
+  }
+  :where(.grid > [data-span="all"]) {
+    grid-column: 1 / -1;
+  }
   /* a row that holds a heading sets what stands beside it on the heading's baseline */
   :where(:is(.row, .wrap-row):has(> :is(h1, h2))) {
     align-items: baseline;

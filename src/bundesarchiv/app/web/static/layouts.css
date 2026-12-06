@@ -315,20 +315,12 @@
      data-absent="s" from an area's root. ---- */
   .start {
     --search-sentence-pad: 0;
-    container-type: inline-size;
-    display: grid;
     /* at most three columns: a track never narrower than a third, so a wide page adds no empty
        fourth track beside a row-spanning area; 15rem, the narrowest, still fits three at M (~900px) */
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(max(15rem, (100% - 2 * var(--gap-block)) / 3), 100%), 1fr)
-      );
-    align-items: start;
-    gap: var(--gap-block);
+    --grid-min: max(15rem, (100% - 2 * var(--gap-block)) / 3);
+    container-type: inline-size;
+    row-gap: var(--gap-block);
     padding: var(--pad-page) var(--page-inset) var(--gap-block);
-  }
-  .start > [data-span="all"] {
-    grid-column: 1 / -1;
   }
   .start > [data-search] {
     --search-field-max: none;
@@ -342,17 +334,11 @@
     }
   }
 
-  /* ---- tiles — a list of links in as many columns as fit, one per tile; no width query. ---- */
+  /* ---- tiles — a list of links, one per tile; no width query. ---- */
   .tiles {
-    container: tiles / inline-size;
-    display: grid;
     /* a ~24-character Collection name in the entry face beside its count; no token measures a tile */
-    grid-template-columns: repeat(auto-fit, minmax(min(32ch, 100%), 1fr));
-    column-gap: var(--gap-block);
-  }
-
-  .tiles[data-rows] {
-    grid-template-columns: minmax(0, 1fr);
+    --grid-min: 32ch;
+    container: tiles / inline-size;
   }
 
   /* a list of bar rows (the Zeitleiste) starts its first baseline on its neighbours': its rows are
@@ -513,16 +499,8 @@
 
   /* field-grid — at most two cells per row; a cell is never narrower than --column-min */
   .field-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(max(min(100%, var(--column-min)), calc((100% - var(--gap-block)) / 2)), 1fr)
-      );
-    align-items: start;
-    gap: var(--space-6) var(--gap-block);
-  }
-  .field-grid > [data-span="all"] {
-    grid-column: 1 / -1;
+    --grid-min: max(var(--column-min), (100% - var(--gap-block)) / 2);
+    row-gap: var(--space-6);
   }
 
   /* pairs — one Weitere Angaben row; its fields' rows are the row's own (subgrid), so the remove

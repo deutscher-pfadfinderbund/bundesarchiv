@@ -339,6 +339,7 @@ such a class without a row here or in the component inventory.
 | Stack | `.stack` | composed in a template beside a component (`class="stack record-meta"`) | `components.css` layouts | proposed |
 | Row | `.row` | composed in a template beside a component (`class="row pager-sizes"`) | `components.css` layouts | proposed |
 | Wrap-row | `.wrap-row` | composed in a template beside a component (`class="wrap-row view-switch"`) | `components.css` layouts | proposed |
+| Grid | `.grid` | composed in a template beside a component that sets `--grid-min` (`class="grid tiles"`) | `components.css` layouts | proposed |
 
 
 ### Roles

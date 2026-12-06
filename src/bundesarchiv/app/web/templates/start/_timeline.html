@@ -2,7 +2,7 @@
 {% if area.rows %}
 <section class="stack" data-absent="s" aria-labelledby="start-timeline">
   <h2 id="start-timeline">Zeitleiste</h2>
-  <ul class="tiles">
+  <ul class="grid tiles">
     {% for row in area.rows %}<li{% if row.apart %} class="register-apart"{% endif %}><a class="row register-row" href="{{ row.tile.href }}" aria-label="{{ row.tile.label }}: {{ row.tile.count_label }} {{ row.tile.count|pluralize:"Eintrag,Einträge" }}"><span class="register-label">{{ row.tile.label }}</span><meter class="register-bar" value="{{ row.tile.count }}" max="{{ row.top }}" aria-hidden="true"></meter></a></li>
     {% endfor %}
   </ul>

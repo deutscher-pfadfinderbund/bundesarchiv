@@ -62,7 +62,7 @@ save gets HX-Redirect.{% endcomment %}
 
     <section class="stack" aria-labelledby="h-core">
       <h2 id="h-core">Kerndaten</h2>
-      <div class="field-grid">{% for field in card_fields.core %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
+      <div class="grid field-grid">{% for field in card_fields.core %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     {% comment %}The section heading IS the Beschreibung's label (aria-labelledby), never both (Q2).{% endcomment %}
@@ -76,12 +76,12 @@ save gets HX-Redirect.{% endcomment %}
 
     <section class="stack" aria-labelledby="h-filing">
       <h2 id="h-filing">Einordnung</h2>
-      <div class="field-grid">{% for field in card_fields.filing %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
+      <div class="grid field-grid">{% for field in card_fields.filing %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     <section class="stack" aria-labelledby="h-provenance">
       <h2 id="h-provenance">Herkunft</h2>
-      <div class="field-grid">{% for field in card_fields.provenance %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
+      <div class="grid field-grid">{% for field in card_fields.provenance %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
   </form>
 
