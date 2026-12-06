@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
+from django.templatetags.static import static
 from django.test import override_settings
 from tests.app.web._asserts import assert_denied
 from tests.app.web._fixtures import (
@@ -261,6 +262,33 @@ def test_every_file_on_the_page_has_a_download_link(
     assert set(download_hrefs(body)) == {media_url(ulid, f.content_hash) for f in files}
 
 
+@pytest.mark.parametrize(
+    ("name", "size", "reads"),
+    [
+        ("b.mp3", 1903, "MP3 \N{MIDDLE DOT} 1,9\N{NO-BREAK SPACE}KB"),
+        ("Bericht.final.docx", 5, "DOCX \N{MIDDLE DOT} 5\N{NO-BREAK SPACE}B"),
+        ("Protokoll", 5, "Datei \N{MIDDLE DOT} 5\N{NO-BREAK SPACE}B"),
+        ("a.mp3", None, "MP3"),
+        ("Aufnahme.M4a", None, "M4A"),
+        ("a" * 300 + ".flac", None, "FLAC"),
+        # a suffix that is no extension reads as the kind
+        ("Protokoll 12.03.1962", None, "Datei"),
+        ("Akte Nr. 5 Teil A", None, "Datei"),
+        ("a.mp3 (1)", None, "Datei"),
+        ("Bericht.final", None, "Datei"),
+        ("Bericht.döc", None, "Datei"),
+        ("Protokoll.", None, "Datei"),
+        (".mp3", None, "Datei"),
+    ],
+)
+def test_a_file_rows_download_reads_its_format_and_size(
+    name: str, size: int | None, reads: str
+) -> None:
+    ref = MediaRef(name, "0" * 64, byte_size=size, media_type="application/octet-stream")
+    (tile,) = media_tiles(new_ulid(), (ref,))
+    assert tile.download_text == reads
+
+
 def test_a_file_without_a_thumbnail_gets_the_glyph_of_its_kind() -> None:
     files = (
         MediaRef("a.mp4", "0" * 64, media_type="video/mp4"),
@@ -291,6 +319,57 @@ def test_a_first_file_without_a_preview_leads_the_plates_not_a_cover(
     context = client_as(Public()).get(f"/articles/{ulid}").context
     assert context["cover"] is None
     assert [t.name for t in context["more_files"]] == ["a.mp4", "b.mp3"]
+
+
+def test_a_recording_plays_in_place_and_any_other_file_opens_its_original(
+    make_corpus: Callable[[], Corpus],
+) -> None:
+    archive = make_corpus()
+    archive.add_collection(
+        make_collection(FOTOS, "Fotografien", audience=Audience(AudienceTier.PUBLIC))
+    )
+    ulid = new_ulid()
+    film, recording = (
+        archive.articles.add_media(ulid, "a.mp4", io.BytesIO(b"mp4 a"), "video/mp4"),
+        archive.articles.add_media(ulid, "b.mp3", io.BytesIO(b"ID3 b"), "audio/mpeg"),
+    )
+    archive.add_article(make_article(ulid, collection_id=FOTOS, media=(film, recording)))
+    main = _body(Public(), ulid).split("<main", 1)[1]
+    film_url, recording_url = (media_url(ulid, f.content_hash) for f in (film, recording))
+    assert re.findall(r'<audio\b[^>]*\bsrc="([^"]*)"', main) == [recording_url]
+    new_tab = [
+        href
+        for tag in re.findall(r"<a\b[^>]*>", main)
+        if 'target="_blank"' in tag
+        for href in re.findall(r'href="([^"]*)"', tag)
+    ]
+    assert new_tab == [film_url]
+    assert set(download_hrefs(main)) == {film_url, recording_url}
+
+
+@pytest.mark.parametrize(
+    ("files", "loads_player"),
+    [
+        ((("a.mp4", "video/mp4"), ("b.pdf", "application/pdf")), False),
+        ((("a.mp4", "video/mp4"), ("b.mp3", "audio/mpeg")), True),
+    ],
+)
+def test_a_page_loads_the_player_only_for_a_recording(
+    make_corpus: Callable[[], Corpus], files: tuple[tuple[str, str], ...], loads_player: bool
+) -> None:
+    archive = make_corpus()
+    archive.add_collection(
+        make_collection(FOTOS, "Fotografien", audience=Audience(AudienceTier.PUBLIC))
+    )
+    ulid = new_ulid()
+    media = tuple(
+        archive.articles.add_media(ulid, name, io.BytesIO(name.encode()), media_type)
+        for name, media_type in files
+    )
+    archive.add_article(make_article(ulid, collection_id=FOTOS, media=media))
+    head = _body(Public(), ulid).split("<body", 1)[0]
+    player = (static("audio_player.js"), static("audio_player.css"))
+    assert [url in head for url in player] == [loads_player] * 2
 
 
 # --- projection / per-tier (the leak surface, §9) ---------------------------------

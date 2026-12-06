@@ -39,13 +39,15 @@ requires demonstrating the original Expected result.
 - **Evidence:** `design-system/components/media-tile.md`, "The Lightbox hook".
 - **Next step:** after the control primitives, a Lightbox adoption round.
 
-### Audio and video have no playback
+### Video has no playback
 
-- **Source:** owner ruling 2026-10-28 (MediaTile): a playback control is audio's stand-in once
-  playback exists; the Lightbox may later take other kinds (an inline video player).
-- **Need:** playing a recording in place.
-- **Actual result:** audio and video open as downloads in a new tab; audio has no thumbnail.
-- **Expected result:** a decided player surface (in the Lightbox or the tile) and the tile's
-  playback state.
-- **Evidence:** `design-system/components/media-tile.md`, "Behaviour and states", last item.
+- **Source:** owner ruling 2026-10-28 (MediaTile): the Lightbox may later take other kinds (an
+  inline video player).
+- **Need:** playing a film in place.
+- **Actual result:** a video opens in a new tab. Audio plays in place on the article page (the
+  audio player, `design-system/components/audio-player.md`, a draft); in the search-result pane
+  and the edit form audio still shows its tile.
+- **Expected result:** a decided player surface for video (in the Lightbox or the tile) and the
+  tile's playback state.
+- **Evidence:** `design-system/components/media-tile.md`, "Behaviour and states", the audio item.
 - **Next step:** a product decision; no round planned.

@@ -4,16 +4,18 @@ each one's computed-style fingerprint beside it as ``<state>.<mode>.<width>.styl
 (``_styles.py``).
 """
 
+import io
 import json
 import os
 import re
+import wave
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
 from django.template.loader import render_to_string
-from playwright.sync_api import Browser, FilePayload, Page, Route, expect
+from playwright.sync_api import Browser, FilePayload, Locator, Page, Route, expect
 from tests.e2e._corpus import KARTEN_ULID, TEMPLATE_ULID, CorpusHandles, _png
 from tests.e2e._pages import (
     LIST,
@@ -55,6 +57,57 @@ class GalleryState:
     )
     widths: tuple[int, ...] = WIDTHS
     height: int = 900
+
+
+def real_audio(page: Page, players: int, audios: str = "main audio-player audio") -> None:
+    """The first ``players`` of the ``audios`` elements get a playable recording, 30 seconds of
+    silence: the corpus's MP3s are dummy bytes no browser plays."""
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as recording:
+        recording.setnchannels(1)
+        recording.setsampwidth(1)
+        recording.setframerate(8000)
+        recording.writeframes(b"\x80" * 8000 * 30)
+    body = buffer.getvalue()
+
+    def answer(route: Route) -> None:
+        # a byte range, as nginx answers one: without it the browser cannot seek
+        asked = re.fullmatch(r"bytes=(\d+)-(\d*)", route.request.headers.get("range", ""))
+        if asked is None:
+            route.fulfill(body=body, content_type="audio/wav")
+            return
+        start, end = int(asked[1]), int(asked[2] or len(body) - 1)
+        route.fulfill(
+            status=206,
+            body=body[start : end + 1],
+            headers={
+                "Content-Type": "audio/wav",
+                "Accept-Ranges": "bytes",
+                "Content-Range": f"bytes {start}-{end}/{len(body)}",
+            },
+        )
+
+    sources = page.locator(audios).evaluate_all("all => all.map(a => a.src)")
+    for src in sources[:players]:
+        page.route(src, answer)
+
+
+def _paused_at_12_and_failed(page: Page, playable: Locator, unplayable: Locator) -> None:
+    """``playable`` started, paused and moved to 0:12; ``unplayable`` started into its error;
+    nothing focused."""
+    playable.locator("[data-play]").click()
+    expect(playable).to_have_attribute("data-state", "playing")
+    playable.locator("[data-play]").click()
+    expect(playable).to_have_attribute("data-state", "paused")
+    playable.locator("audio").evaluate(
+        "audio => new Promise(seeked => {"
+        " audio.addEventListener('seeked', seeked, { once: true }); audio.currentTime = 12; })"
+    )
+    expect(playable.locator("[data-time]")).to_have_text("0:12 / 0:30")
+    expect(playable).to_have_attribute("data-state", "paused")
+    unplayable.locator("[data-play]").click()
+    expect(unplayable).to_have_attribute("data-state", "error")
+    page.evaluate("document.activeElement.blur()")
 
 
 def long_suggestions(route: Route) -> None:
@@ -127,6 +180,17 @@ def _reach_pagers(page: Page, base: str, _corpus: CorpusHandles) -> None:
     page.locator("h2", has_text="Pagination").evaluate("h => h.scrollIntoView()")
 
 
+def _reach_audio_player_demo(page: Page, base: str, _corpus: CorpusHandles) -> None:
+    """The library's audio player samples: per mode the first started and paused at 0:12, the
+    second unplayable."""
+    page.goto(base + "/_dev/components/")
+    real_audio(page, 2, audios="audio-player audio[src$='.wav']")
+    players = page.locator("audio-player")
+    for started, unplayable in ((0, 1), (2, 3)):
+        _paused_at_12_and_failed(page, players.nth(started), players.nth(unplayable))
+    page.locator("#demo-audio-player").evaluate("h => h.scrollIntoView()")
+
+
 def _screen_state(screen: Screen) -> GalleryState:
     """One inventory screen as a gallery state — the screen already carries HOW to reach it."""
     return GalleryState(screen.name, screen.what, screen.archivist, screen.reach)
@@ -155,6 +219,13 @@ def _reach_published(page: Page, base: str, corpus: CorpusHandles) -> None:
 
 def _reach_songs(page: Page, base: str, corpus: CorpusHandles) -> None:
     page.goto(f"{base}/articles/{corpus.songs_ulid}")
+
+
+def _reach_songs_started(page: Page, base: str, corpus: CorpusHandles) -> None:
+    _reach_songs(page, base, corpus)
+    real_audio(page, 1)
+    first, third = (page.locator("main audio-player").nth(n) for n in (0, 2))
+    _paused_at_12_and_failed(page, first, third)
 
 
 def _reach_plus_filter_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
@@ -441,6 +512,23 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         True,
         _reach_songs,
         widths=PHONE,
+    ),
+    GalleryState(
+        "detail-songs-started",
+        "the article page of five recordings: the first paused at 0:12 with its timeline, the"
+        " third unplayable, the rest idle",
+        True,
+        _reach_songs_started,
+        widths=(1440, *PHONE, 320),
+    ),
+    GalleryState(
+        "library-audio-player",
+        "the component library's audio player standing alone: one paused at 0:12 with its"
+        " timeline, one unplayable",
+        True,
+        _reach_audio_player_demo,
+        full_page=False,
+        widths=(1440, *PHONE),
     ),
     GalleryState(
         "workbench-reading-sorted",

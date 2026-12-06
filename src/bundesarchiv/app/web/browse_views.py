@@ -146,6 +146,10 @@ def kind_glyph(kind: FileKind) -> str:
     return _GLYPHS.get(kind, "file-present")
 
 
+#: A file name's extension: a short run of ASCII letters and digits, not all digits (a year).
+_EXTENSION = re.compile(r"(?![0-9]+\Z)[A-Za-z0-9]{1,4}")
+
+
 @dataclass(frozen=True, slots=True)
 class MediaTile:
     """Every URL is gated and re-authorizes per request (a page never inlines bytes); an empty URL
@@ -163,6 +167,7 @@ class MediaTile:
     size: str = ""  # the original's size in words ("1,8 MB"), empty when unknown
     slot: int = -1  # an image's place in the article page's lightbox (-1: not in it)
     alt: str = ""  # an image's accessible name: its description, else caption, else file name
+    is_audio: bool = False  # the file plays in place on the article page
 
     @property
     def is_image(self) -> bool:
@@ -174,6 +179,17 @@ class MediaTile:
         """The escaped file name with a ``<wbr>`` after each ".", "_" and "-": a tile too narrow
         for it wraps it there, not mid-word."""
         return mark_safe(re.sub(r"([._-])", r"\1<wbr>", escape(self.name)))  # noqa: S308
+
+    @property
+    def format(self) -> str:
+        """The file name's extension in capitals ("MP3"); without one, the kind's word."""
+        stem, _, suffix = self.name.rpartition(".")
+        return suffix.upper() if stem and _EXTENSION.fullmatch(suffix) else self.kind
+
+    @property
+    def download_text(self) -> str:
+        """What a file row's download link reads: "MP3 · 1,9 MB"."""
+        return " \N{MIDDLE DOT} ".join(filter(None, (self.format, self.size)))
 
     @property
     def title(self) -> str:
@@ -204,6 +220,7 @@ def _tile(ulid: ULID, ref: MediaRef, root: Path) -> MediaTile:
     return MediaTile(
         kind=vocab.file_word(kind),
         glyph=kind_glyph(kind),
+        is_audio=kind is FileKind.AUDIO,
         name=ref.filename,
         size=vocab.human_size(ref.byte_size),
         caption=caption,
@@ -691,6 +708,7 @@ def _detail_context(resolution: DetailResolution) -> dict[str, object]:
     # the first file leads as the cover only with a picture to show; otherwise it joins the rows
     cover = media[0] if media and media[0].thumb_url else None
     more = media[1:] if cover else media
+    more_files = tuple(tile for tile in more if not tile.thumb_url)
     mark = article.deleted
     return {
         "ulid": article.ulid,
@@ -727,7 +745,8 @@ def _detail_context(resolution: DetailResolution) -> dict[str, object]:
         else vocab.delete_permanently_confirm(len(media)),
         "cover": cover,
         "more_pictures": tuple(tile for tile in more if tile.thumb_url),
-        "more_files": tuple(tile for tile in more if not tile.thumb_url),
+        "more_files": more_files,
+        "has_recording": any(tile.is_audio for tile in more_files),
         "lightbox": tuple(tile for tile in media if tile.is_image),
         "plates_heading": (
             vocab.FILES

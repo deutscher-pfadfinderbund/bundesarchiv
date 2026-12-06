@@ -1,0 +1,18 @@
+{% comment %}The audio player standing alone: in ordinary flow, outside any grid, with only the base
+stylesheet's layout (audio_player.css) and the project's look. The recordings are not served: a
+player that is started reaches its error state, and the gallery answers the playable one. Params:
+modes, status.{% endcomment %}
+<h2 id="demo-audio-player">Audio player — one recording, played in place <span class="status">{{ status }}</span></h2>
+<div class="probe">
+  {% for mode in modes %}
+  <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
+    <div class="stack">
+      <span class="status">idle, until started</span>
+      {% include "components/audio_player.html" with src="/_dev/components/demo/aufnahme-1962.wav" name="Aufnahme 1962" only %}
+      <span class="status">unplayable, once started</span>
+      {% include "components/audio_player.html" with src="/_dev/components/demo/fehlt.mp3" name="Aufnahme 1963" only %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<code class="doc">components/audio_player.html · src=URL name=text — standing alone, the base stylesheet lays out the button, the timeline (once the duration is known) and the time in one row; the project's stylesheets add the look. The gallery starts the first sample on a playable recording and the second on a missing one</code>

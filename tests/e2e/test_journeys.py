@@ -9,8 +9,8 @@ from playwright.sync_api import Browser, Dialog, FilePayload, Locator, Page, Rou
 from pytest_django.fixtures import Settings
 from pytest_django.plugin import DjangoDbBlocker
 from tests.app.web._asserts import assert_login_target
-from tests.e2e._corpus import MINUTES_FILENAME, CorpusHandles, _png
-from tests.e2e._gallery import long_suggestions
+from tests.e2e._corpus import MINUTES_FILENAME, SONGS, CorpusHandles, _png
+from tests.e2e._gallery import long_suggestions, real_audio
 from tests.e2e._pages import (
     BULK_COMMIT,
     LIST,
@@ -999,6 +999,58 @@ def test_download_saves_the_original_under_its_own_name(
     with page.expect_download() as saved:
         page.locator(".cover").get_by_role("link", name="Herunterladen").click()
     assert saved.value.suggested_filename == MINUTES_FILENAME
+
+
+def test_a_file_row_saves_its_original_through_one_link_named_for_its_file(
+    archivist_page: Page, live_workbench: str, e2e_corpus: CorpusHandles
+) -> None:
+    page = archivist_page
+    page.goto(f"{live_workbench}/articles/{e2e_corpus.songs_ulid}")
+    filename = SONGS[0][0]
+    with page.expect_download() as saved:
+        page.locator("main").get_by_role("link", name=f"{filename} herunterladen").click()
+    assert saved.value.suggested_filename == filename
+
+
+def test_a_recording_plays_from_the_keyboard_one_player_at_a_time(
+    archivist_page: Page, live_workbench: str, e2e_corpus: CorpusHandles
+) -> None:
+    page = archivist_page
+    page.goto(f"{live_workbench}/articles/{e2e_corpus.songs_ulid}")
+    real_audio(page, 2)
+    first, second, third = (page.locator("main audio-player").nth(n) for n in range(3))
+    expect(first.locator("audio")).to_be_hidden()
+    first.locator("[data-play]").focus()
+    page.keyboard.press("Enter")
+    expect(first).to_have_attribute("data-state", "playing")
+    expect(first.locator("[data-play]")).to_have_attribute("aria-pressed", "true")
+    expect(first.get_by_role("slider")).to_be_visible()
+    second.locator("[data-play]").click()
+    expect(second).to_have_attribute("data-state", "playing")
+    expect(first).to_have_attribute("data-state", "paused")
+    expect(first.locator("[data-play]")).to_have_attribute("aria-pressed", "false")
+    timeline = first.get_by_role("slider")
+    paused_at = timeline.get_attribute("aria-valuetext") or ""
+    timeline.press("ArrowRight")
+    expect(timeline).not_to_have_attribute("aria-valuetext", paused_at)
+    expect(first).to_have_attribute("data-state", "paused")
+    # the corpus's MP3 is dummy bytes: unplayable
+    third.locator("[data-play]").click()
+    expect(third).to_have_attribute("data-state", "error")
+    expect(second).to_have_attribute("data-state", "playing")
+    expect(third.locator("[data-play]")).to_be_disabled()
+    expect(third.get_by_role("slider", include_hidden=True)).to_be_disabled()
+
+
+def test_without_script_a_recording_plays_in_the_native_player(
+    no_js_archivist_page: Page, live_workbench: str, e2e_corpus: CorpusHandles
+) -> None:
+    page = no_js_archivist_page
+    page.goto(f"{live_workbench}/articles/{e2e_corpus.songs_ulid}")
+    player = page.locator("main audio-player").first
+    expect(player.locator("audio")).to_be_visible()
+    expect(player.get_by_role("button", include_hidden=True)).to_be_hidden()
+    expect(player.get_by_role("slider", include_hidden=True)).to_be_hidden()
 
 
 # --- create a draft ----------------------------------------------------------------

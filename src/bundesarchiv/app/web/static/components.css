@@ -107,13 +107,13 @@
      state rules below whatever its specificity (C13). */
   textarea,
   select,
-  input:not([type="checkbox"], [type="radio"], [type="file"]) {
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]) {
     font: var(--field-font, var(--type-meta));
     background: var(--ground);
     border: var(--line-width) solid var(--edge);
     padding: var(--pad-control-block) var(--pad-control-inline);
   }
-  :is(textarea, select, input):focus-visible {
+  :is(textarea, select, input:not([type="range"])):focus-visible {
     border-color: var(--ink);
   }
 
@@ -519,6 +519,67 @@
     justify-self: start;
     max-inline-size: 100%;
     padding: var(--space-1);
+  }
+
+  /* ---- audio player — contract: design-system/components/audio-player.md; the base layout is
+     audio_player.css ---- */
+  .audio-player {
+    gap: var(--space-2);
+  }
+  .audio-player > [data-play] {
+    inline-size: var(--touch-target);
+    block-size: var(--touch-target);
+    border: var(--line-width) solid var(--faint);
+    &:hover {
+      border-color: var(--ink);
+    }
+  }
+  .audio-player[data-state="loading"] > [data-play] {
+    color: var(--ink-quiet);
+  }
+  .audio-player[data-state="error"] > [data-play] {
+    color: var(--faint);
+    border-color: var(--faint);
+    cursor: default;
+  }
+  .audio-player > [data-seek] {
+    /* biome-ignore lint/nursery/useBaseline: decoration (law F); without it, the browser's default control color */
+    accent-color: var(--ink);
+    block-size: var(--touch-target-compact);
+    cursor: pointer;
+    &:disabled {
+      cursor: default;
+    }
+  }
+  .audio-player > [data-time] {
+    color: var(--ink-quiet);
+  }
+  /* in a file list row (detail.css places the root): the parts sit on the row's tracks */
+  .media-rows li > .audio-player {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    gap: normal; /* the row's own gaps */
+    & > [data-play] {
+      grid-area: 1 / 1;
+    }
+    & > :is([data-seek], audio) {
+      grid-row: -2;
+    }
+    & > [data-seek] {
+      grid-column: 2 / -2;
+    }
+    & > [data-time] {
+      grid-area: -2 / -2;
+    }
+    & > audio {
+      grid-column: 2 / -1;
+    }
+  }
+  @media (width < 24rem) /* beside the widest link a timeline from the name column is under 140px; no token names it */ {
+    .media-rows li > .audio-player > [data-seek] {
+      grid-column: 1 / -2;
+    }
   }
 
   /* ---- file-row — one medium in a register ---- */
@@ -1299,8 +1360,9 @@
 
 /* ==== MODES ==== */
 @layer modes {
-  /* the one sanctioned !important: no author display rule may un-hide a [hidden] element (a
-     fixed element once intercepted clicks); JS reveals by removing the attribute */
+  /* a sanctioned !important (audio_player.css holds the other): no author display rule may un-hide
+     a [hidden] element (a fixed element once intercepted clicks); JS reveals by removing the
+     attribute */
   [hidden] {
     /* biome-ignore lint/complexity/noImportantStyles: the deliberate @layer override (law F) */
     display: none !important;

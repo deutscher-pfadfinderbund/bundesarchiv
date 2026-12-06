@@ -1,0 +1,12 @@
+{% comment %}One recording that plays in place: the native player, until audio_player.js swaps in the
+hidden parts. Params: src (the recording's URL); name (what the recording is called, for the play
+button's name). Contract: design-system/components/audio-player.md.{% endcomment %}
+<audio-player class="audio-player">
+  <button type="button" data-play aria-pressed="false" aria-label="{{ name }} abspielen" hidden>
+    <span>{% include "components/icon.html" with name="play" only %}</span>
+    <span>{% include "components/icon.html" with name="pause" only %}</span>
+  </button>
+  <input type="range" data-seek aria-label="Abspielposition" max="0" step="any" hidden>
+  <span data-time aria-hidden="true" hidden></span>
+  <audio controls preload="none" src="{{ src }}"></audio>
+</audio-player>

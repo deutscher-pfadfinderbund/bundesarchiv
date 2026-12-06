@@ -1,0 +1,39 @@
+/* <audio-player>: the rules it cannot work without, so it lays out on a bare page; looks and
+   placement are the host's. One layer, which a layered host names first in its layer order.
+   Contract: design-system/components/audio-player.md. */
+@layer audio-player {
+  audio-player {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* a default; the host sets its own */
+  }
+  audio-player > [data-play] {
+    display: grid;
+    place-items: center;
+    &[aria-pressed="false"] > span:last-child,
+    &[aria-pressed="true"] > span:first-child {
+      display: none;
+    }
+    & > span {
+      display: grid; /* no line box: the icon sits in the button's centre */
+    }
+  }
+  audio-player > :is([data-seek], audio) {
+    flex: 1;
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+  audio-player > [data-seek] {
+    margin: 0;
+  }
+  audio-player > [data-time] {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* A part is hidden until the script shows it: no `display` of the host may undo that. Important
+     rules reverse the layer order, so this one beats the host's, layered or not. */
+  audio-player > [hidden] {
+    /* biome-ignore lint/complexity/noImportantStyles: the deliberate @layer override (law F) */
+    display: none !important;
+  }
+}

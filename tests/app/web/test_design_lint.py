@@ -16,7 +16,14 @@ from bundesarchiv.app.web import bulk, components_demo
 STATIC = Path(__file__).resolve().parents[3] / "src" / "bundesarchiv" / "app" / "web" / "static"
 
 #: Every prod stylesheet; tokens.css is the ONLY file allowed to write color literals.
-STYLESHEETS = ("tokens.css", "components.css", "layouts.css", "forms.css", "detail.css")
+STYLESHEETS = (
+    "tokens.css",
+    "components.css",
+    "layouts.css",
+    "forms.css",
+    "detail.css",
+    "audio_player.css",
+)
 
 #: Register row 5 — red. Selectors that license var(--error), each matched as a whole class
 #: (`.conflict-notice` does not license `.conflict-notice-head`).

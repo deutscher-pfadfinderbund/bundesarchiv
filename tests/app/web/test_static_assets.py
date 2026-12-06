@@ -21,6 +21,8 @@ _PLAIN = "django.contrib.staticfiles.storage.StaticFilesStorage"
 _KNOWN_ASSETS = frozenset(
     {
         "apple-touch-icon.png",
+        "audio_player.css",
+        "audio_player.js",
         "catalog_bulk.js",
         "catalog_form.js",
         "combobox.js",

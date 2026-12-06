@@ -1,5 +1,5 @@
 ---
-sourcesHash: 25e24ac11d51cd920348af335077acf897fa5966e24209137e44f02f94e512c9
+sourcesHash: 138fcc50f67f682cc62e579fc293bbe0012c7c5a24371cc028f32d07639d0bd3
 id: media-tile
 description: >-
   It shows one file, using the best stand-in the archive has for the file's
@@ -98,8 +98,10 @@ The file decides the state; a consumer cannot choose one.
   (ruling of 2026-10-28 (MediaTile)).
 - The tile has no hover motion and no loading, selection or playback state. The underline of its
   label is the link's mark (design law row 20).
-- Audio has no stand-in yet: a playback control is the ruled stand-in "once playback exists"
-  (ruling of 2026-10-28 (MediaTile)); until then audio shows the placeholder.
+- Audio: a playback control is the ruled stand-in "once playback exists" (ruling of 2026-10-28
+  (MediaTile)). Where a recording plays in place, the screen shows the audio player
+  (`design-system/components/audio-player.md`) instead of a tile; where it does not, audio shows
+  the placeholder.
 
 ## Accessibility
 

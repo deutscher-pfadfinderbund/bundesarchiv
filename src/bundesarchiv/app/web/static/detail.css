@@ -43,7 +43,7 @@
   }
 
   /* ---- figure words — a family: a file's caption and download line ---- */
-  :is(.cover, .media-rows) :is(figcaption, .download) {
+  :is(.cover, .media-rows figure) :is(figcaption, .download) {
     margin-block-start: var(--space-2);
   }
 
@@ -241,22 +241,41 @@
   .media-rows figure {
     min-width: 0;
   }
+  .media-rows .kind {
+    color: var(--ink-quietest);
+  }
+  /* the files without a picture: one column of rows on shared lines (the lead, the name, the
+     download); a second row line holds an audio player's timeline */
   .media-rows > ul {
     display: grid;
-    /* a caption field's width, so a file's words stay beside its tile */
-    grid-template-columns: repeat(auto-fill, min(var(--measure-query), 100%));
-    align-items: start;
-    gap: var(--space-3) var(--gap-block);
+    grid-template-columns: var(--touch-target) minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-4);
+    font: var(--type-meta);
   }
   .media-rows li {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: var(--touch-target) minmax(0, 1fr);
-    align-items: start;
-    column-gap: var(--space-3);
-    font: var(--type-meta);
+    grid-template-columns: subgrid;
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: var(--space-1);
     & > .media-tile {
-      grid-row: span 2;
+      grid-area: 1 / 1;
       inline-size: 100%;
+    }
+    & > .audio-player {
+      grid-area: 1 / 1 / -1 / -1;
+    }
+    & > .file-name {
+      grid-area: 1 / 2 / 2 / -2;
+    }
+    & > .download {
+      grid-area: 1 / -2;
+      white-space: nowrap;
+      color: var(--ink-quiet); /* with the player's time: one quiet column */
+      &:is(:hover, :focus-visible) {
+        color: var(--ink);
+      }
     }
   }
   .media-rows figure > .media-tile {
@@ -264,9 +283,6 @@
   }
   .media-rows figcaption {
     contain: inline-size;
-  }
-  .media-rows .kind {
-    color: var(--ink-quietest);
   }
   .media-rows > [data-justified] {
     &::after {

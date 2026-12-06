@@ -2,8 +2,9 @@
    tokens only; values: DESIGN.md (light) and the mock system's light-dark pairs. */
 
 /* tokens.css loads first on every page, so this fixes the layer order for the whole app
-   (design-review-law.md appendix F). */
-@layer tokens, elements, layouts, components, modes;
+   (design-review-law.md appendix F). audio-player is the audio player's own layer
+   (audio_player.css), first so that every rule here wins. */
+@layer audio-player, tokens, elements, layouts, components, modes;
 
 @layer tokens {
   :root {

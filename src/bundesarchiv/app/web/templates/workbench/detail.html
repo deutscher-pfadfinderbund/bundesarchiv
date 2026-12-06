@@ -7,7 +7,7 @@ and project_change() / project_versions() the last change and the versions befor
 member/archivist fork (spec §4/§10). Only the tools are presentation-gated on is_archivist.
 {% endcomment %}
 {% block title %}{{ title }} — Bundesarchiv{% endblock %}
-{% block head_extra %}<link rel="stylesheet" href="{% static "detail.css" %}">{% if cover or more_pictures or more_files %}<script src="{% static "media.js" %}" defer></script>{% endif %}{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{% static "detail.css" %}">{% if cover or more_pictures or more_files %}<script src="{% static "media.js" %}" defer></script>{% endif %}{% if has_recording %}<link rel="stylesheet" href="{% static "audio_player.css" %}"><script src="{% static "audio_player.js" %}" defer></script>{% endif %}{% endblock %}
 {% block header %}{% include "workbench/_header.html" %}{% endblock %}
 {% block body %}
 <main id="content" class="article-page">
@@ -124,12 +124,13 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
       <ul>
         {% for file in more_files %}
         <li>
+          {% if file.is_audio %}
+          {% include "components/audio_player.html" with src=file.file_url name=file.caption|default:file.name only %}
+          {% else %}
           {% include "components/media_tile.html" with file=file label=False only %}
-          <p>
-            {{ file.title }}
-            <span class="kind">· {{ file.kind }}</span>
-          </p>
-          {% include "workbench/_download.html" with tile=file only %}
+          {% endif %}
+          <p class="file-name">{{ file.title }}</p>
+          <a class="download" href="{{ file.file_url }}" download aria-label="{{ file.name }} herunterladen ({{ file.download_text }})">{{ file.download_text }}</a>
         </li>
         {% endfor %}
       </ul>
