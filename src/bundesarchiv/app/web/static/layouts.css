@@ -230,6 +230,7 @@
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   body > header {
     --control-height: var(--touch-target-compact);
+    container-type: inline-size;
     column-gap: var(--gap-group);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
@@ -268,29 +269,19 @@
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* S: the tools share the wordmark's line and the search takes the next: two rows, not three */
-  @media (width < 40rem) /* space budget S (design-system.md) */ {
+  /* the tools ("+ Neu …", Abmelden) dock at the row's end as one group, spaced like the row */
+  .header-tools {
+    column-gap: inherit;
+    margin-inline-start: auto;
+  }
+  /* S, on the band's own box: one row needs 39.6rem (wordmark 8.9 + search 20 + "+ Neu …" 3.5 +
+     Abmelden 4.2 + three 1rem gaps, measured in Chromium), so below S the search takes the next
+     line: two rows, not three */
+  @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
     header [role="search"] {
       order: 1;
       flex-basis: 100%;
     }
-    header > .wordmark + [role="search"] ~ button.link {
-      margin-left: auto;
-    }
-  }
-  /* Abmelden docks right where it ends the row (ADR 0018) */
-  header > .logout:last-child {
-    margin-left: auto;
-  }
-  /* no search (the article forms): the create menu docks the tools right as one group (a1) */
-  body > header:has(> .wordmark + button.link) {
-    justify-content: flex-end;
-  }
-  header > .wordmark + button.link {
-    margin-left: auto;
-  }
-  header > .wordmark + button.link ~ :last-child {
-    margin-left: 0;
   }
 
   /* ---- a control row's TEXT occupants (law C8): an inline <a> or <p> ignores min-height, so the

@@ -41,6 +41,9 @@ PHONE: tuple[int, ...] = (390,)
 #: The narrowest phone the design holds.
 PHONE_NARROW = 375
 
+#: A phone turned sideways (an iPhone SE): wider than S, too narrow for the header's one row.
+PHONE_LANDSCAPE = 667
+
 
 @dataclass(frozen=True, slots=True)
 class GalleryState:
@@ -147,6 +150,10 @@ def _reach_sound(page: Page, base: str, corpus: CorpusHandles) -> None:
     page.goto(f"{base}/articles/{corpus.sound_ulid}")
 
 
+def _reach_published(page: Page, base: str, corpus: CorpusHandles) -> None:
+    page.goto(f"{base}/articles/{corpus.published_ulid}")
+
+
 def _reach_plus_filter_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
     # on S the trigger is "Filter"; click whichever is visible
     page.goto(f"{base}/articles")
@@ -156,7 +163,7 @@ def _reach_plus_filter_open(page: Page, base: str, _corpus: CorpusHandles) -> No
 
 def _reach_new_article_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
     page.goto(f"{base}{LIST}")
-    page.click("header > button.link")
+    page.click("header [popovertarget]")
 
 
 def _reach_columns_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
@@ -414,6 +421,16 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         True,
         _reach_sound,
         widths=PHONE,
+    ),
+    GalleryState(
+        "header-landscape-phone",
+        "the article page on a phone turned sideways: the header's search below the wordmark and"
+        " the tools, as on S",
+        True,
+        _reach_published,
+        full_page=False,
+        widths=(PHONE_LANDSCAPE,),
+        height=375,
     ),
     GalleryState(
         "workbench-reading-sorted",
