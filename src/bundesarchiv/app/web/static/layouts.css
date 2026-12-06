@@ -226,8 +226,9 @@
 
 @layer compositions {
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
-  body > header {
+  .band {
     --control-height: var(--touch-target-compact);
+    container-type: inline-size;
     column-gap: var(--gap-group);
     /* the containing block for the overlay panels its controls drop (law C12) */
     position: relative;
@@ -258,43 +259,30 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  header [role="search"] {
+  .band [role="search"] {
     flex: 1 1 20rem; /* the search field is the header's one growing track */
     min-width: 0;
   }
-  header [role="search"] input {
+  .band [role="search"] input {
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* S: the tools share the wordmark's line and the search takes the next: two rows, not three */
-  @media (width < 40rem) /* space budget S (design-system.md) */ {
-    header [role="search"] {
+  .band-tools {
+    column-gap: inherit;
+    margin-inline-start: auto;
+  }
+  /* one row needs 39.6rem of the band; below that the search takes the next line */
+  @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
+    .band [role="search"] {
       order: 1;
       flex-basis: 100%;
     }
-    header > .wordmark + [role="search"] ~ button.link {
-      margin-left: auto;
-    }
-  }
-  /* Abmelden docks right where it ends the row (ADR 0018) */
-  header > .logout:last-child {
-    margin-left: auto;
-  }
-  /* no search (the article forms): the create menu docks the tools right as one group (a1) */
-  body > header:has(> .wordmark + button.link) {
-    justify-content: flex-end;
-  }
-  header > .wordmark + button.link {
-    margin-left: auto;
-  }
-  header > .wordmark + button.link ~ :last-child {
-    margin-left: 0;
   }
 
   /* ---- a control row's TEXT occupants (law C8): an inline <a> or <p> ignores min-height, so the
      components-layer rule cannot reach them. Direct children only (C14): never into a dropped
      panel, whose entries the panel's own knob sizes. ---- */
-  :is(body > header, body > header > nav) > :is(a, p) {
+  .band > :is(a, p) {
     display: inline-flex;
     align-items: center;
     min-height: var(--control-height, auto);
@@ -307,7 +295,7 @@
     grid-template-columns: [main] minmax(0, 1fr);
     align-items: start;
     gap: var(--gap-group);
-    /* on the page grid, like the header (body > header): the list starts where the wordmark starts */
+    /* on the page grid, like the band: the list starts where the wordmark starts */
     padding: var(--space-4) var(--page-inset);
   }
 

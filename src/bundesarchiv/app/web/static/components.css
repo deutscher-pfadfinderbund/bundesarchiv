@@ -738,7 +738,7 @@
     (justify-self: anchor-center) {
     /* named containers, never an unqualified :has(), so each menu hangs from its own button; a
        panel opened from a menu entry ("Löschen …") hangs from the menu's button */
-    body > header {
+    .band {
       anchor-scope: --menu-button;
     }
     [popovertarget]:has(+ .toolpanel) {

@@ -332,6 +332,8 @@ such a class without a row here or in the component inventory.
 | Pairs | `.pairs` | `workbench/article_edit` (Weitere Angaben) | `layouts.css` pairs | approved (2026-10-11) |
 | Page footer | `.page-footer` | `workbench/base` (the light/dark toggle) | `layouts.css` page-footer | proposed |
 | Wordmark | `.wordmark` | `workbench/base`, `workbench/door` | `layouts.css` wordmark | proposed |
+| Band | `.band` | `workbench/base` (the header bar of every screen) | `layouts.css` header bar | proposed |
+| Band tools | `.band-tools` | `workbench/_header` ("+ Neu …" and Abmelden, one group at the bar's end) | `layouts.css` header bar | proposed |
 | Door | `.door` | `workbench/door` | `layouts.css` door | proposed |
 | Dev stub | `.stub` | `dev.py` (the dev realm's login page, ADR 0025) | `layouts.css` dev stub | proposed |
 | Stack | `.stack` | composed in a template beside a component (`class="stack record-meta"`) | `components.css` layouts | proposed |

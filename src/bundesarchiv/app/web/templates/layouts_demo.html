@@ -53,7 +53,7 @@ pane column.
 
 {% comment %} The wordmark is local: on the live screens base.html draws it, here it links back into
 the demo. {% endcomment %}
-<header class="wrap-row">
+<header class="wrap-row band">
   <a class="wordmark" href="{% url 'dev-layout' %}">Bundesarchiv</a>
   {% include "workbench/_header.html" with is_archivist=True is_signed_in=True without_search=True %}
 </header>
