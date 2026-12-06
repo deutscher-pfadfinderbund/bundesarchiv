@@ -97,7 +97,7 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
     {% if cover %}
     <figure class="cover">
       {% include "components/media_tile.html" with file=cover only %}
-      {% if cover.caption %}<figcaption>{{ cover.caption }}</figcaption>{% endif %}
+      {% if cover.caption %}<figcaption class="secondary">{{ cover.caption }}</figcaption>{% endif %}
       {% include "workbench/_download.html" with tile=cover only %}
     </figure>
     {% endif %}

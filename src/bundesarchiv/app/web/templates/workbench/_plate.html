@@ -4,9 +4,9 @@ its placeholder draws no label. Params: plate (a MediaTile).{% endcomment %}
 <figure>
   {% include "components/media_tile.html" with file=plate label=False only %}
   {% if plate.is_image and plate.thumb_url %}
-  {% if plate.caption %}<figcaption>{{ plate.caption }}</figcaption>{% endif %}
+  {% if plate.caption %}<figcaption class="secondary">{{ plate.caption }}</figcaption>{% endif %}
   {% else %}
-  <figcaption>
+  <figcaption class="secondary">
     {% firstof plate.caption plate.breakable_name %}
     <span class="kind">· {{ plate.kind }}</span>
   </figcaption>

@@ -5,7 +5,10 @@ Usage: uv run python scripts/css_selectors.py [REF]      (REF: a git ref; defaul
 Reads the four component and page stylesheets (tokens.css sets the roles and selects nothing worth
 scoring) and prints their size, the number of selectors, the total score, its histogram and the
 highest-scoring selectors; then every custom property set outside tokens.css with its setters
-(stylesheets + templates) and readers (`var()` in all five stylesheets + templates).
+(stylesheets + templates) and readers (`var()` in all five stylesheets + templates); then the
+classes the four sheets style that the markup (templates, Python and JS outside the demo pages)
+names once or never, each with the declarations its rules hold. A name the markup builds at
+run time (a ledger cell's key, htmx's own classes) counts 0.
 
 A selector scores 1 per compound, +1 per :not(), :is(), :where(), attribute test and sibling
 combinator, +2 per :has(). Inside such an argument every compound after its first counts as well.
@@ -23,6 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = "src/bundesarchiv/app/web/static"
 TEMPLATES = "src/bundesarchiv/app/web/templates"
+SRC = "src/bundesarchiv"
+#: The source files read for templates and markup.
+_TEXTS = (".html", ".py", ".js")
 SHEETS = ("components.css", "layouts.css", "forms.css", "detail.css")
 TOKENS = "tokens.css"
 TOP = 15
@@ -31,6 +37,9 @@ TOP = 15
 SELECTOR_ARGS = {"is": 1, "where": 1, "not": 1, "has": 2}
 _SET = re.compile(r"(?<![\w-])(--[\w-]+)\s*:")
 _READ = re.compile(r"var\(\s*(--[\w-]+)")
+_CLASS = re.compile(r"\.(-?[_a-zA-Z][\w-]*)")
+#: A class attribute, a className assignment or a classList call, with its quoted value.
+_CLASS_ATTR = re.compile(r"""(?:class(?:Name)?\s*=|classList\.\w+\()\s*(["'])(.*?)\1""", re.DOTALL)
 _OPEN, _CLOSE = "([{", ")]}"
 
 
@@ -202,8 +211,27 @@ def score(selector: str) -> int:
     return compounds + extra
 
 
-def _sources(ref: str | None) -> tuple[dict[str, str], list[str]]:
-    """The five stylesheets by name and the templates' texts, from the tree or from ``ref``."""
+def classes(selector: str) -> set[str]:
+    """The class names a selector names; an attribute test's value names none."""
+    return set(_CLASS.findall(re.sub(r"\[[^\]]*\]", "", selector)))
+
+
+def class_uses(text: str) -> Counter[str]:
+    """How often each word stands in a class attribute, className or classList call of ``text``."""
+    return Counter(
+        word for match in _CLASS_ATTR.finditer(text) for word in re.findall(r"[\w-]+", match[2])
+    )
+
+
+def _markup(path: str) -> bool:
+    """A source file (``_TEXTS``) whose class names count as uses: never a demo page or a vendored
+    minified script."""
+    return "_demo" not in path and not path.endswith(".min.js")
+
+
+def _sources(ref: str | None) -> tuple[dict[str, str], list[str], list[str]]:
+    """The five stylesheets by name, the templates' texts and the markup's texts (``_markup``),
+    from the tree or from ``ref``."""
 
     def git(*args: str) -> str:
         return subprocess.run(  # noqa: S603 — fixed command
@@ -216,22 +244,29 @@ def _sources(ref: str | None) -> tuple[dict[str, str], list[str]]:
 
     if ref is None:
         sheets = {name: (ROOT / STATIC / name).read_text() for name in (*SHEETS, TOKENS)}
-        return sheets, [path.read_text() for path in sorted((ROOT / TEMPLATES).rglob("*.html"))]
-    sheets = {name: git("show", f"{ref}:{STATIC}/{name}") for name in (*SHEETS, TOKENS)}
-    paths = git("ls-tree", "-r", "--name-only", ref, "--", TEMPLATES).split()
-    return sheets, [git("show", f"{ref}:{path}") for path in paths if path.endswith(".html")]
+        paths = sorted(str(path.relative_to(ROOT)) for path in (ROOT / SRC).rglob("*"))
+        texts = {path: (ROOT / path).read_text() for path in paths if path.endswith(_TEXTS)}
+    else:
+        sheets = {name: git("show", f"{ref}:{STATIC}/{name}") for name in (*SHEETS, TOKENS)}
+        paths = git("ls-tree", "-r", "--name-only", ref, "--", SRC).split()
+        texts = {path: git("show", f"{ref}:{path}") for path in paths if path.endswith(_TEXTS)}
+    templates = [text for path, text in texts.items() if path.startswith(TEMPLATES)]
+    return sheets, templates, [text for path, text in texts.items() if _markup(path)]
 
 
 def main(argv: list[str]) -> int:
     ref = argv[0] if argv else None
-    sheets, templates = _sources(ref)
+    sheets, templates, markup = _sources(ref)
     scored: list[tuple[int, str, int, str]] = []
     settings: Counter[str] = Counter()
+    styled: Counter[str] = Counter()
     declarations = 0
     for name in SHEETS:
         for rule in parse(sheets[name]):
             scored += [(score(s), name, rule.line, s) for s in rule.selectors]
             declarations += len(rule.declarations)
+            for cls in set().union(*map(classes, rule.selectors)):
+                styled[cls] += len(rule.declarations)
             settings.update(prop for prop, _value in rule.declarations if prop.startswith("--"))
     template_text = "\n".join(templates)
     template_sets = Counter(_SET.findall(template_text))
@@ -260,6 +295,12 @@ def main(argv: list[str]) -> int:
             f"  {knob:<28} set {settings[knob]}+{template_sets[knob]}"
             f"  read {css_reads[knob]}+{template_reads[knob]}"
         )
+    uses = class_uses("\n".join(markup))
+    rare = sorted((uses[name], name) for name in styled if uses[name] <= 1)
+    print(f"\nclasses styled {len(styled)}, named once or never in the markup {len(rare)}")
+    print("(uses outside the demo pages, declarations its rules hold)")
+    for count, name in rare:
+        print(f"  .{name:<28} uses {count}  declarations {styled[name]}")
     return 0
 
 

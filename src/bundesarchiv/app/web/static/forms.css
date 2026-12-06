@@ -26,7 +26,5 @@
   /* the no-JS two-step remove: a sentence in the file-row's tools slot */
   .confirm {
     align-items: baseline;
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
 }

@@ -12,7 +12,7 @@ escaped; its loop stays on one line because the whitespace between runs is the f
       {% include "components/mark_lifecycle.html" with draft=row.draft template=row.template only %}
     </p>
     {% if row.why %}
-    <p class="reading-why">
+    <p class="reading-why secondary">
       {{ row.why.label }}:
       {% for text, marked in row.why.runs %}{% if marked %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}
     </p>

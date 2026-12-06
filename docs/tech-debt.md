@@ -234,7 +234,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Sketch:** `CardRow(field: _Field, value, error, was, autofocus, prefix)`; templates read `row.field.label`
 
 ### 77. Stylesheets restate and undo instead of inheriting — Strong
-- **Indicator:** 21 rules restating the quiet voice (meta type with `--ink-quiet`); 12 hover-underline rules; 2 declarations undoing the button default's font or ink; selector score 999 over 454 selectors, 28 scoring 5+ (`scripts/css_selectors.py`, 2026-12-05)
+- **Indicator:** 1 rule restating the quiet voice (meta type with `--ink-quiet`) beside the secondary family (`th`); 12 hover-underline rules; 2 declarations undoing the button default's font or ink; selector score 1015 over 457 selectors, 29 scoring 5+; 87 of 134 styled classes named once or never in the markup (`scripts/css_selectors.py`, 2026-12-06)
 - **Evidence:** `.help` (`color: inherit`), `.search-sentence .menu-button` (`font: inherit`); accreted, one component section per task
 - **Deletion test:** a component declares only its difference
 - **Sketch:** a page grid as a class; a voice set once per region. One consolidation wave each
