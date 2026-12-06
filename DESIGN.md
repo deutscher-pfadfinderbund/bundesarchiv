@@ -342,8 +342,8 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
   to Quiet Ink and draws its own text in it (Standort and Signatur in the facts, a compartment
   that comes "später", the set-apart "Unbekannt" row).
 - `.danger` on any action that deletes for good re-points the ink to Correction Red while it is
-  about to act (hover, press, focus). It sets no property itself, so a button, a ×, a menu entry or
-  a link turns red without a variant of its own. There is no danger button.
+  about to act (hover, press, focus), so a button, a ×, a menu entry or a link turns red without
+  a variant of its own. There is no danger button.
 
 ### Navigation
 - **Top bar:** Band Black, one wrapping control row at the compact control height (2rem), its

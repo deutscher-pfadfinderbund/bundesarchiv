@@ -117,15 +117,11 @@ trapezoid register tab lapsed with the square-corner ruling.
    **A layout primitive is a class in markup** (owner, 2026-11-21; the mock's `.stack` and
    `.page`): stack, row, wrap-row and page grid are inventoried once, any element may carry one, a
    component's root too.
-2. **Context over variants.** A component adapts to where it sits (ancestor
-   scope, `@container`), never via variant modifier classes. A context may sit on
-   the element itself: `.danger` re-points `--ink` to `--error` and sets no property,
-   so `.button`, `.remove` and a menu entry turn red without knowing it; `.quiet`
-   re-points `--ink` to `--ink-quiet` for a fact, a row or a section (2026-09-27). The test: a context re-points roles or knobs and works on any
-   component; a variant sets one component's own properties (`.button-danger`). **State
-   modifiers are exempt**: a class encoding runtime state (`--aktiv`) is
-   legal — but prefer styling on `aria-current`/`aria-selected`/`[hidden]`
-   where the attribute exists, so state and styling cannot drift apart.
+2. **Context over variants.** A component adapts through the cascade, never through a variant
+   of its own (`.button-danger`): the element default first, then a class any element may carry
+   (`stack`, `quiet`, `danger`), then the context it sits in. A component states only its
+   difference from those. State is styled on `aria-current`/`aria-selected`/`[hidden]` where
+   the attribute exists, so state and styling cannot drift apart.
 3. **Custom properties are the component API.** Parents set knobs
    (`--gap`, `--density`); children consume them. Variation travels down
    through properties, not through new selectors.

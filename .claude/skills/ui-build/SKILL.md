@@ -38,11 +38,9 @@ screens; its findings are reported to the owner, never fixed unasked.
 
 ## UI: contexts, not variants
 
-Before adding a modifier class to a component (`.button-danger`, `.facts-quiet`), ask whether it
-is a context: something that only re-points role tokens or knobs and would work on any component
-(`.danger` re-points `--ink`). If yes, write it as that context; if it sets the component's own
-properties, it is a variant and law C2 forbids it. A context reaches only parts that read the role
-(`color: var(--ink)`), not parts that inherit a resolved colour.
+A component adapts through the cascade (law C2): the element default, a class any element may
+carry (`stack`, `quiet`, `danger`), the context it sits in. Before adding a class or a knob to one
+component, look for the shared look it restates.
 
 ## CSS economy
 
