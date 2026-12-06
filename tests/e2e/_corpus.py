@@ -67,7 +67,7 @@ CEILING_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZA")
 MARKED_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZB")  # in the Papierkorb
 MANY_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZC")
 TEMPLATE_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZD")
-SOUND_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZE")  # a film and a recording: tiles with no thumbnail
+SOUND_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZE")  # a film and a recording: no thumbnails
 SONGS_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZF")
 
 #: The recordings of SONGS_ULID: (filename, caption), named as a Singewettstreit's tracks come.
@@ -298,7 +298,14 @@ def write_corpus(root: Path, thumbnail_root: Path | None = None) -> None:
             lifecycle=Lifecycle.PUBLISHED,
             ref_code="A7",
             date=EdtfDate("1960"),
-            media=(film, recording),
+            media=(
+                replace(
+                    film,
+                    caption="Mitschnitt des Liederabends im großen Saal der Jugendburg,"
+                    " mit der Ansage der Fahrtengruppe und drei Zugaben",
+                ),
+                recording,
+            ),
         ),
         0,
         changed_by="tester",

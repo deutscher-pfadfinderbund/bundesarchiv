@@ -346,7 +346,8 @@ SCREENS: tuple[Screen, ...] = (
     Screen(
         "detail-sound",
         "the article page of a film and a recording: no cover, both files in a list, each beside"
-        " its kind's glyph",
+        " its kind's glyph; the film's long caption wraps, the recording's line beside it stays"
+        " at the top",
         True,
         _goto(lambda c: f"/articles/{c.sound_ulid}"),
         "article-detail",
