@@ -228,7 +228,7 @@
 
 @layer compositions {
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
-  body > header {
+  .band {
     --control-height: var(--touch-target-compact);
     container-type: inline-size;
     column-gap: var(--gap-group);
@@ -261,24 +261,21 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  header [role="search"] {
+  .band [role="search"] {
     flex: 1 1 20rem; /* the search field is the header's one growing track */
     min-width: 0;
   }
-  header [role="search"] input {
+  .band [role="search"] input {
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* the tools ("+ Neu …", Abmelden) dock at the row's end as one group, spaced like the row */
-  .header-tools {
+  .band-tools {
     column-gap: inherit;
     margin-inline-start: auto;
   }
-  /* S, on the band's own box: one row needs 39.6rem (wordmark 8.9 + search 20 + "+ Neu …" 3.5 +
-     Abmelden 4.2 + three 1rem gaps, measured in Chromium), so below S the search takes the next
-     line: two rows, not three */
+  /* one row needs 39.6rem of the band; below that the search takes the next line */
   @container (width < 40rem) /* S (DESIGN.md space budget); no token names a container width */ {
-    header [role="search"] {
+    .band [role="search"] {
       order: 1;
       flex-basis: 100%;
     }
@@ -287,7 +284,7 @@
   /* ---- a control row's TEXT occupants (law C8): an inline <a> or <p> ignores min-height, so the
      components-layer rule cannot reach them. Direct children only (C14): never into a dropped
      panel, whose entries the panel's own knob sizes. ---- */
-  :is(body > header, body > header > nav) > :is(a, p) {
+  :is(.band, .band > nav) > :is(a, p) {
     display: inline-flex;
     align-items: center;
     min-height: var(--control-height, auto);
@@ -300,7 +297,7 @@
     grid-template-columns: [main] minmax(0, 1fr);
     align-items: start;
     gap: var(--gap-group);
-    /* on the page grid, like the header (body > header): the list starts where the wordmark starts */
+    /* on the page grid, like the band: the list starts where the wordmark starts */
     padding: var(--space-4) var(--page-inset);
   }
 

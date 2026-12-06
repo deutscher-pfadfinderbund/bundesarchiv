@@ -4,8 +4,7 @@ The header chrome of every archivist screen, included from its {% templatetag op
 Params (all optional; an empty value renders less):
   text            — the search text (the workbench's q)
   filter_params   — the active filters as hidden inputs, so a new q refines within them (GH #21)
-  is_signed_in    — gates the tools ("+ Neu …", Abmelden): whoever holds a cookie, Member
-                    included (ADR 0018); an archivist is signed in, so the group never renders empty
+  is_signed_in    — gates the tools: whoever holds a cookie, Member included (ADR 0018)
   is_archivist    — gates "+ Neu …". viewers.render_screen stamps it; never pass it as a
                     literal at an include site — the leak matrix asserts route gates, not chrome
   new             — the panel "+ Neu …" opens (panels.FormPanel); render_screen stamps it
@@ -26,7 +25,7 @@ abort on every screen without #results.
 </form>
 {% endif %}
 {% if is_signed_in %}
-<div class="row header-tools">
+<div class="row band-tools">
   {% comment %}The header's create slot: a second create action makes this button a menu
   again, never a second header button.{% endcomment %}
   {% if is_archivist %}{% with panel=new %}

@@ -41,7 +41,6 @@ PHONE: tuple[int, ...] = (390,)
 #: The narrowest phone the design holds.
 PHONE_NARROW = 375
 
-#: A phone turned sideways (an iPhone SE): wider than S, too narrow for the header's one row.
 PHONE_LANDSCAPE = 667
 
 
@@ -424,8 +423,7 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
     ),
     GalleryState(
         "header-landscape-phone",
-        "the article page on a phone turned sideways: the header's search below the wordmark and"
-        " the tools, as on S",
+        "a phone turned sideways: the header in two rows",
         True,
         _reach_published,
         full_page=False,
