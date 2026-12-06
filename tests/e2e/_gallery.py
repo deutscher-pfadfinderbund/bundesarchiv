@@ -153,6 +153,10 @@ def _reach_published(page: Page, base: str, corpus: CorpusHandles) -> None:
     page.goto(f"{base}/articles/{corpus.published_ulid}")
 
 
+def _reach_songs(page: Page, base: str, corpus: CorpusHandles) -> None:
+    page.goto(f"{base}/articles/{corpus.songs_ulid}")
+
+
 def _reach_plus_filter_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
     # on S the trigger is "Filter"; click whichever is visible
     page.goto(f"{base}/articles")
@@ -429,6 +433,14 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         full_page=False,
         widths=(PHONE_LANDSCAPE,),
         height=375,
+    ),
+    GalleryState(
+        "detail-songs-phone",
+        "the article page of five recordings with long names and captions on a phone: the"
+        " placeholders in rows, the last one alone",
+        True,
+        _reach_songs,
+        widths=PHONE,
     ),
     GalleryState(
         "workbench-reading-sorted",

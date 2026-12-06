@@ -2,7 +2,7 @@
 
 Status: LIVE DOCUMENT (2026-08-06). The screen-to-screen topology of the
 product, one diagram per flow. Companion to `design-system.md` (how screens
-look) and `part-4-web.md` (what each screen contains).
+look).
 
 ## Notation
 
