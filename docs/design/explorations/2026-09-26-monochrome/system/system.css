@@ -1,4 +1,4 @@
-/* Bundesarchiv mock design system — r3 "Linien" decomposed (SYSTEM-BRIEF.md, 2026-09-27).
+/* Bundesarchiv mock design system.
    Mirrors production static/: one @layer order, role tokens, owned components.
    - tokens: the ONLY place a raw value lives (color, size, font shorthand).
    - elements: plain HTML.

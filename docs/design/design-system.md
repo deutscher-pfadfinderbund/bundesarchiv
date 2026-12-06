@@ -91,8 +91,8 @@ simplicity checkable instead of a matter of taste.
      declarations. A member is an inventory root, so a utility class a family
      serves (`.visually-hidden`) has a row like a component.
 - **Provenance.** Every visible element traces to a named archivist wish
-  (`docs/requirements/`), an owner ruling, or a spec section
-  (`docs/design/part-4-web.md`). No element exists "for completeness."
+  (`docs/requirements/`), an owner ruling, or a spec section. No element
+  exists "for completeness."
 - **Consistency beats novelty.** The same action looks and behaves the same
   everywhere; one pattern per problem. A second variant of an existing
   pattern needs an owner ruling, not an agent's judgment call.
@@ -295,7 +295,7 @@ rail; they are split out only as swap units (law C7).
 | Search sentence | `.search-sentence` | `workbench/_search_field`, `_filterset` | `layouts.css` search sentence | approved (2026-10-11) |
 | Pane | `.pane` | `workbench/_pane` | `layouts.css` preview pane | approved (2026-10-11) |
 | Cover Platte | `.cover` | inline (`detail`) | `detail.css` cover Platte | approved (2026-10-11) |
-| Media rows | `.media-rows` | inline (`detail`), script `media.js` | `detail.css` the files after the cover | approved (2026-10-11) |
+| Media rows | `.media-rows` | inline (`detail`), `workbench/_plate`, script `media.js` | `detail.css` the files after the cover | approved (2026-10-11) |
 | Lightbox | `.lightbox` | `workbench/_lightbox` | `detail.css` the lightbox | approved (2026-10-11) |
 
 ### Families

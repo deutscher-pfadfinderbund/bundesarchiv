@@ -68,6 +68,16 @@ MARKED_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZB")  # in the Papierkorb
 MANY_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZC")
 TEMPLATE_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZD")
 SOUND_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZE")  # a film and a recording: tiles with no thumbnail
+SONGS_ULID = ULID("01KX8N6P2PBDPMNJE58ZVQKVZF")
+
+#: The recordings of SONGS_ULID: (filename, caption), named as a Singewettstreit's tracks come.
+SONGS = (
+    ("03 - Kalinka [Stamm Cherusker, Wapiti].mp3", "Kalinka [Stamm Cherusker, Wapiti]"),
+    ("09 - Die Gedanken sind frei [Stamm Greif, Singewettstreit].mp3", "Die Gedanken sind frei"),
+    ("12 - Kein schöner Land in dieser Zeit [alle Stämme].mp3", "Kein schöner Land [alle Stämme]"),
+    ("14 - Über den Wolken (Mitschnitt) [Stamm Greif].mp3", "Über den Wolken [Stamm Greif]"),
+    ("18 - Horch in den Wipfeln verweht [Stamm Cherusker].mp3", "Horch in den Wipfeln verweht"),
+)
 
 #: The Signatur at the domain ceiling (owner, 2026-08-07): 8 characters, no spaces — Collection ·
 #: subdivision · volume, the longest code the archive is expected to carry.
@@ -109,6 +119,7 @@ class CorpusHandles:
     many_ulid: str
     template_ulid: str
     sound_ulid: str
+    songs_ulid: str
 
 
 def write_corpus(root: Path, thumbnail_root: Path | None = None) -> None:
@@ -293,6 +304,29 @@ def write_corpus(root: Path, thumbnail_root: Path | None = None) -> None:
         changed_by="tester",
     )
 
+    songs = tuple(
+        articles.add_media(
+            SONGS_ULID, name, BytesIO(f"ID3 {name}".encode()), media_type="audio/mpeg"
+        )
+        for name, _ in SONGS
+    )
+    articles.save(
+        Article(
+            ulid=SONGS_ULID,
+            title="Singewettstreit 1963",
+            collection_id=ULID("AKTEN"),
+            lifecycle=Lifecycle.PUBLISHED,
+            ref_code="A8",
+            date=EdtfDate("1963"),
+            media=tuple(
+                replace(ref, caption=caption)
+                for ref, (_, caption) in zip(songs, SONGS, strict=True)
+            ),
+        ),
+        0,
+        changed_by="tester",
+    )
+
     winterlager = Article(
         ulid=MARKED_ULID,
         title="Winterlager 1961",
@@ -325,6 +359,7 @@ HANDLES = CorpusHandles(
     many_ulid=MANY_ULID,
     template_ulid=TEMPLATE_ULID,
     sound_ulid=SOUND_ULID,
+    songs_ulid=SONGS_ULID,
 )
 
 

@@ -685,6 +685,7 @@ def _detail_context(resolution: DetailResolution) -> dict[str, object]:
     tags = tuple(BylineLink(label=t, href=preset_url(browse.PARAM_TAG, t)) for t in article.tags)
     # the first file leads as the cover only with a picture to show; otherwise it joins the rows
     cover = media[0] if media and media[0].thumb_url else None
+    more = media[1:] if cover else media
     mark = article.deleted
     return {
         "ulid": article.ulid,
@@ -696,7 +697,7 @@ def _detail_context(resolution: DetailResolution) -> dict[str, object]:
         "last_change": None if mark is not None else _change(resolution.change),
         "versions": _versions(resolution.versions()),
         "version": resolution.version,
-        # preview() names groups and ignores the lifecycle: archivists only (part-4-web.md)
+        # preview() names groups and ignores the lifecycle: archivists only
         "publish_statement": (
             vocab.publish_statement(preview(article, resolution.chain))
             if resolution.is_archivist and is_draft
@@ -720,7 +721,8 @@ def _detail_context(resolution: DetailResolution) -> dict[str, object]:
         if mark is None
         else vocab.delete_permanently_confirm(len(media)),
         "cover": cover,
-        "more_media": media[1:] if cover else media,
+        "more_pictures": tuple(tile for tile in more if tile.thumb_url),
+        "more_files": tuple(tile for tile in more if not tile.thumb_url),
         "lightbox": tuple(tile for tile in media if tile.is_image),
         "plates_heading": (
             vocab.FILES

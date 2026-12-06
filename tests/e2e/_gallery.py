@@ -147,6 +147,10 @@ def _reach_sound(page: Page, base: str, corpus: CorpusHandles) -> None:
     page.goto(f"{base}/articles/{corpus.sound_ulid}")
 
 
+def _reach_songs(page: Page, base: str, corpus: CorpusHandles) -> None:
+    page.goto(f"{base}/articles/{corpus.songs_ulid}")
+
+
 def _reach_plus_filter_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
     # on S the trigger is "Filter"; click whichever is visible
     page.goto(f"{base}/articles")
@@ -413,6 +417,14 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
         "the article page of a film and a recording on a phone: no cover, the glyphs in the short rows",
         True,
         _reach_sound,
+        widths=PHONE,
+    ),
+    GalleryState(
+        "detail-songs-phone",
+        "the article page of five recordings with long names and captions on a phone: the"
+        " placeholders in rows, the last one alone",
+        True,
+        _reach_songs,
         widths=PHONE,
     ),
     GalleryState(

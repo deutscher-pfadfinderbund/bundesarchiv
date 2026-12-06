@@ -1,6 +1,6 @@
 // The article page's media: rows justified by each tile's ratio, and opening the lightbox at the clicked image.
 // Without this script the tiles are plain links to the files and the rows keep equal height.
-const rows = document.querySelector(".media-rows > div");
+const rows = document.querySelector(".media-rows > .wrap-row");
 if (rows) {
   for (const figure of rows.children) {
     const img = figure.querySelector("img");

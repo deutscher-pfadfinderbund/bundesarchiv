@@ -93,7 +93,7 @@ lint (E) onto these rows; components still carrying retired cues are listed in `
 | 12 | Floating panel edge | **AMENDED** (was the overlay shadow; 2026-09-27 the edge went from `--edge` to `--ink`: a panel is never quieter than the control that opened it): transient panels are page surface with a 1px `--ink` border, in the top layer via the native popover — the menu (`ul.menu[popover]`), the help popover (`.popover`), the tool panel (`.toolpanel`), the suggestion list (`.autocomplete-list`) | forbidden — no shadow on anything |
 | 13 | Sort glyph | the direction glyph on the sortable head carrying the active sort; on other sortable heads only on hover / focus (`.ledger th > a`) | forbidden — no step-up of the sorted column |
 | 14 | Hairline row rule | `--rule` 1px between the rows of a register or ledger that have two ends (a lead and a figure) | forbidden — never above the first or below the last row, never under headers, filter bars or section heads |
-| 15 | Heavy rule | 3px, `--error`: the top of the edit-conflict notice only (`.conflict-notice`) | forbidden — section rules were removed (`r3-linien`) |
+| 15 | Heavy rule | 3px, `--error`: the top of the edit-conflict notice only (`.conflict-notice`) | forbidden — section rules were removed |
 | 16 | Help mark ⓘ | the character U+24D8 at the end of a field hint (`.help`), opening a `.popover` | forbidden — no "?" glyphs, no hover-only tooltips; exception: a `<time>` that shows its date may add the time on hover (owner, 2026-10-21) |
 | 17 | Note | `.note` (note type, `--ink-quietest`) touching a label or heading ("intern") | forbidden — never at a far edge, never boxed |
 | 19 | Gray fill | **RETIRED** (owner 2026-09-27: the door's login is a primary button). | forbidden |
