@@ -43,6 +43,10 @@
     color: inherit;
     text-underline-offset: var(--underline-offset);
   }
+  /* below .secondary, so a secondary link turns too; :where(), so an a.button keeps its own */
+  :where(a):hover {
+    color: var(--ink);
+  }
 
   :where(h1) {
     font: var(--type-page-title);
@@ -397,7 +401,7 @@
   .register-bar::-moz-meter-bar {
     background: var(--ink);
   }
-  .register-apart {
+  .register-apart .register-bar {
     --ink: var(--ink-quiet);
   }
 
@@ -619,10 +623,6 @@
   }
 
   /* ---- crumbs — the place, not the path (design-system.md, navigation) ---- */
-  /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
-  .crumbs a:hover {
-    color: var(--ink);
-  }
   .crumbs a + a::before {
     content: "›" / "";
     display: inline-block;
@@ -636,9 +636,6 @@
   }
   .section-head-aside {
     white-space: nowrap;
-  }
-  a.section-head-aside:hover {
-    color: var(--ink);
   }
 
   /* ---- conflict notice — it outranks everything around it (register rows 5, 15) ---- */
@@ -1103,7 +1100,6 @@
     text-decoration: none;
   }
   .ledger td.fact > a:hover {
-    color: var(--ink);
     text-decoration: underline;
   }
 
