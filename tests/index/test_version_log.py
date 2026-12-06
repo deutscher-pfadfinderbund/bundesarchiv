@@ -2,7 +2,7 @@
 ``PostgresIndex.versions`` reads back."""
 
 import io
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import replace
 
 import pytest
@@ -44,7 +44,7 @@ class _Store(InMemoryObjectStore):
             raise Busy(key)
         return super().read(key)
 
-    def list(self, prefix: str = "") -> list[str]:
+    def list(self, prefix: str = "") -> Iterable[str]:
         self._refuse(prefix)
         return list(super().list(prefix))
 
