@@ -228,20 +228,12 @@
     }
   }
 
-  /* ---- the files after the cover: those with a picture in rows of equal height, then those
-     without in a grid of equal cells, none narrower than a row is high. media.js sets each
-     picture's --r and marks the rows [data-justified]; without it the rows end ragged. ---- */
-  .media-rows h2 {
-    margin-block-end: var(--gap-stack);
-  }
+  /* ---- the files after the cover. media.js sets each picture's --r and marks the rows
+     [data-justified]; without it the rows end ragged. ---- */
   .media-rows > div {
     --_row-height: 13.5rem; /* the mocks' row: no token names a picture height */
-    --_row-gap: var(--space-4);
-    gap: var(--_row-gap) var(--space-3);
+    gap: var(--space-4) var(--space-3);
     align-items: normal; /* the figures stretch to the row's height */
-  }
-  .media-rows > div + div {
-    margin-block-start: var(--_row-gap); /* the grid goes on as the rows' next row */
   }
   @media (width < 40rem) /* S (DESIGN.md space budget) */ {
     .media-rows > div {
@@ -251,10 +243,21 @@
   .media-rows figure {
     min-width: 0;
   }
-  .media-rows > .media-grid {
+  .media-rows > ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--_row-height), 1fr));
-    & > figure > .media-tile {
+    /* a caption field's width, so a file's words stay beside its tile */
+    grid-template-columns: repeat(auto-fill, min(var(--measure-query), 100%));
+    align-items: start;
+    gap: var(--space-3) var(--gap-block);
+  }
+  .media-rows li {
+    display: grid;
+    grid-template-columns: var(--touch-target) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-3);
+    font: var(--type-meta);
+    & > .media-tile {
+      grid-row: span 2;
       inline-size: 100%;
     }
   }
@@ -263,7 +266,6 @@
   }
   .media-rows figcaption {
     contain: inline-size;
-    overflow-wrap: break-word;
   }
   .media-rows .kind {
     color: var(--ink-quietest);

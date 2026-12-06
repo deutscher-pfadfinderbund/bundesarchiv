@@ -176,6 +176,11 @@ class MediaTile:
         return mark_safe(re.sub(r"([._-])", r"\1<wbr>", escape(self.name)))  # noqa: S308
 
     @property
+    def title(self) -> str:
+        """The file's name on the article page."""
+        return self.caption or self.breakable_name
+
+    @property
     def pixels(self) -> tuple[int, int]:
         """The stand-in's own width and height, the largest a tile draws it: its largest version's,
         else the square a thumbnail fits in (a placeholder has no pixels of its own)."""

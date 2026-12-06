@@ -507,8 +507,6 @@
     justify-self: start;
     max-inline-size: 100%;
     padding: var(--space-1);
-    /* a name wraps at the <wbr> after its separators; only a segment wider than the tile breaks */
-    overflow-wrap: break-word;
   }
 
   /* ---- file-row — one medium in a register ---- */

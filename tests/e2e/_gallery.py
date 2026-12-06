@@ -414,15 +414,15 @@ _INTERACTION_STATES: tuple[GalleryState, ...] = (
     ),
     GalleryState(
         "detail-sound-phone",
-        "the article page of a film and a recording on a phone: no cover, the glyphs in the short rows",
+        "the article page of a film and a recording on a phone: no cover, a list of two files",
         True,
         _reach_sound,
         widths=PHONE,
     ),
     GalleryState(
         "detail-songs-phone",
-        "the article page of five recordings with long names and captions on a phone: the"
-        " placeholders in rows, the last one alone",
+        "the article page of five recordings with long names and captions on a phone: a list,"
+        " each title beside its glyph",
         True,
         _reach_songs,
         widths=PHONE,

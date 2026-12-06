@@ -11,6 +11,7 @@
     background: var(--ground);
     color: var(--ink);
     font: var(--type-body);
+    overflow-wrap: break-word;
   }
 }
 

@@ -295,7 +295,7 @@ rail; they are split out only as swap units (law C7).
 | Search sentence | `.search-sentence` | `workbench/_search_field`, `_filterset` | `layouts.css` search sentence | approved (2026-10-11) |
 | Pane | `.pane` | `workbench/_pane` | `layouts.css` preview pane | approved (2026-10-11) |
 | Cover Platte | `.cover` | inline (`detail`) | `detail.css` cover Platte | approved (2026-10-11) |
-| Media rows | `.media-rows` | inline (`detail`), `workbench/_plate`, script `media.js` | `detail.css` the files after the cover | approved (2026-10-11) |
+| Media rows | `.media-rows` | inline (`detail`), script `media.js` | `detail.css` the files after the cover | approved (2026-10-11) |
 | Lightbox | `.lightbox` | `workbench/_lightbox` | `detail.css` the lightbox | approved (2026-10-11) |
 
 ### Families
