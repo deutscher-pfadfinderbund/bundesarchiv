@@ -93,7 +93,8 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
     </header>
 
     {% comment %}The cover Platte, omitted unless the first file has a picture to show, then the files after it: those
-    with a picture in rows of equal height, then those without in a grid.{% endcomment %}
+    with a picture in rows of equal height, then those without as a list. A file shown as no picture of its own (a PDF's
+    first page, a glyph) is named beside its tile with its kind ("· PDF").{% endcomment %}
     {% if cover %}
     <figure class="cover">
       {% include "components/media_tile.html" with file=cover only %}
@@ -102,21 +103,39 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
     </figure>
     {% endif %}
     {% if more_pictures or more_files %}
-    <section class="media-rows">
+    <section class="stack media-rows">
       <h2>{{ plates_heading }}</h2>
       {% if more_pictures %}
       <div class="wrap-row">
         {% for plate in more_pictures %}
-        {% include "workbench/_plate.html" with plate=plate only %}
+        <figure>
+          {% include "components/media_tile.html" with file=plate only %}
+          {% if plate.is_image %}
+          {% if plate.caption %}<figcaption>{{ plate.caption }}</figcaption>{% endif %}
+          {% else %}
+          <figcaption>
+            {{ plate.title }}
+            <span class="kind">· {{ plate.kind }}</span>
+          </figcaption>
+          {% include "workbench/_download.html" with tile=plate only %}
+          {% endif %}
+        </figure>
         {% endfor %}
       </div>
       {% endif %}
       {% if more_files %}
-      <div class="media-grid">
-        {% for plate in more_files %}
-        {% include "workbench/_plate.html" with plate=plate only %}
+      <ul>
+        {% for file in more_files %}
+        <li>
+          {% include "components/media_tile.html" with file=file label=False only %}
+          <p>
+            {{ file.title }}
+            <span class="kind">· {{ file.kind }}</span>
+          </p>
+          {% include "workbench/_download.html" with tile=file only %}
+        </li>
         {% endfor %}
-      </div>
+      </ul>
       {% endif %}
     </section>
     {% endif %}
