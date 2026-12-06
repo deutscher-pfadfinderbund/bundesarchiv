@@ -185,6 +185,11 @@
   :where(.wrap-row) {
     flex-wrap: wrap;
   }
+  /* a row that holds a heading sets what stands beside it on the heading's baseline */
+  :where(:is(.row, .wrap-row):has(> :is(h1, h2))) {
+    align-items: baseline;
+    column-gap: var(--gap-group);
+  }
 
   /* ---- control rows (law C8): a row sets --control-height once, every control in it consumes
      it. An inline <a> or <p> ignores min-height: layouts.css gives it the row's line box. ---- */

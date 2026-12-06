@@ -189,7 +189,6 @@
   /* the sheet's own column gap is the one unit through header, toolbar and meta */
   .pane header {
     gap: var(--space-3);
-    align-items: baseline;
   }
   .pane header h2 {
     flex: 1 1 auto;
