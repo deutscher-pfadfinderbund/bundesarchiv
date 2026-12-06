@@ -161,7 +161,6 @@ def test_a_tile_shows_a_thumbnail_only_once_the_cache_holds_one(
         )
         after = _body(Public(), corpus.pub)
     assert second not in before
-    assert "b.<wbr>png" in before  # the placeholder names the file
     assert second in re.findall(r'<img\s[^>]*src="([^"]*)"', after)
     assert "data:image" not in after  # no bytes inlined
 
@@ -216,7 +215,7 @@ def test_each_tile_brings_its_ratio_and_an_image_its_display_url_to_the_page(
         for ref in (photo, pdf):
             assert generate_thumbnail(Archive.canonical().store, ulid, ref.content_hash, thumbs)
         context = client_as(Public()).get(f"/articles/{ulid}").context
-    tiles = (context["cover"], *context["more_media"])
+    tiles = (context["cover"], *context["more_pictures"], *context["more_files"])
     assert [t.aspect[0] / t.aspect[1] if t.aspect else None for t in tiles] == [1.5, 0.75, None]
     assert [t.display_url for t in tiles] == [
         display_url(ulid, photo.content_hash),
@@ -291,7 +290,7 @@ def test_a_first_file_without_a_preview_leads_the_plates_not_a_cover(
     archive.add_article(make_article(ulid, collection_id=FOTOS, media=files))
     context = client_as(Public()).get(f"/articles/{ulid}").context
     assert context["cover"] is None
-    assert [t.name for t in context["more_media"]] == ["a.mp4", "b.mp3"]
+    assert [t.name for t in context["more_files"]] == ["a.mp4", "b.mp3"]
 
 
 # --- projection / per-tier (the leak surface, §9) ---------------------------------

@@ -383,7 +383,7 @@ def test_the_count_rides_the_pager_and_a_live_swap_announces_it(
     page = archivist_page
     page.goto(live_workbench + LIST)
     # the canonical corpus, one page
-    expect(page.locator(".pager")).to_contain_text("1\N{EN DASH}7 von 7")
+    expect(page.locator(".pager")).to_contain_text("1\N{EN DASH}8 von 8")
     count = page.locator("#hit-count")
     expect(count).to_have_text("")
     # The live region's NODE must survive the swap or the polite announcement dies silently. Stamp
