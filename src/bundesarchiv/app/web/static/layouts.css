@@ -224,7 +224,7 @@
   }
 }
 
-@layer compositions {
+@layer components {
   /* ---- header bar: wordmark + screen chrome (search, create, Abmelden) ---- */
   .band {
     --control-height: var(--touch-target-compact);

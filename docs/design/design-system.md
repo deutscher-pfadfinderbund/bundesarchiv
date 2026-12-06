@@ -314,9 +314,7 @@ and CSS section columns, as for the component inventory.
 
 ### Layout primitives
 
-The compositions a page is built from (component rules). Each is a class that starts a rule in the
-compositions layer, or for stack, row and wrap-row in the components layer; the design lint fails on
-such a class without a row here or in the component inventory.
+The layout classes a page is built from.
 
 | Primitive | Class | Where | CSS section | Status |
 |---|---|---|---|---|

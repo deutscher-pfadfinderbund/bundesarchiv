@@ -1,6 +1,6 @@
 /* The article page (a3 mock, docs/design/explorations/2026-09-26-monochrome/a3-artikel). */
 
-@layer compositions {
+@layer components {
   .article-page {
     width: 100%;
     max-width: var(--measure);

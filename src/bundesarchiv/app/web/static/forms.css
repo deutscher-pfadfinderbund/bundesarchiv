@@ -1,7 +1,7 @@
 /* The editing views. The form is flat neutral chrome, no per-group fills or card shadows: that
    flatness is load-bearing. */
 
-@layer compositions {
+@layer components {
   .column .field {
     width: 100%;
   }
