@@ -4,7 +4,7 @@ reads only that widget either way. Param: cancel_panel — the tool panel it sit
 Abbrechen closes.{% endcomment %}
 <div class="wrap-row chooser">
   <label class="field">
-    <span class="secondary">Feld</span>
+    <span>Feld</span>
     <select name="field">
       {% for value, caption, widget in field_picker_field_options %}
       <option value="{{ value }}"{% if widget %} data-widget="{{ widget }}"{% endif %}{% if value == field_picker_field %} selected{% endif %}>{{ caption }}</option>
@@ -13,11 +13,11 @@ Abbrechen closes.{% endcomment %}
   </label>
 
   <label class="field" data-bulk-value="value_text">
-    <span class="secondary">Neuer Wert</span>
+    <span>Neuer Wert</span>
     <input type="text" name="value_text" value="{{ field_picker_value }}">
   </label>
   <label class="field" data-bulk-value="value_media_type">
-    <span class="secondary">Neuer Wert</span>
+    <span>Neuer Wert</span>
     <select name="value_media_type"
             hx-get="{% url 'article-bulk-edit-document-types' %}"
             hx-trigger="change" hx-target="#bulk-document-type-select" hx-swap="innerHTML">
@@ -27,7 +27,7 @@ Abbrechen closes.{% endcomment %}
     </select>
   </label>
   <label class="field" data-bulk-value="value_document_type">
-    <span class="secondary">Neuer Wert</span>
+    <span>Neuer Wert</span>
     <select name="value_document_type" id="bulk-document-type-select">
       <option value="">— kein Dokumenttyp —</option>
       {% for group_label, group_options in field_picker_document_type_groups %}
@@ -40,7 +40,7 @@ Abbrechen closes.{% endcomment %}
     </select>
   </label>
   <label class="field" data-bulk-value="value_collection_id">
-    <span class="secondary">Neuer Wert</span>
+    <span>Neuer Wert</span>
     <select name="value_collection_id">
       {% for value, caption in field_picker_collection_options %}
       <option value="{{ value }}"{% if value == field_picker_value %} selected{% endif %}>{{ caption }}</option>

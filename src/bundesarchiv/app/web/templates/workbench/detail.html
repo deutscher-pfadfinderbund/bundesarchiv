@@ -14,11 +14,11 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
   <article class="stack" aria-labelledby="article-title">
     <header class="stack">
       <div class="wrap-row record-head">
-        <nav class="crumbs secondary" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
+        <nav class="crumbs" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
         {% if last_change or is_archivist %}
         <div class="actions">
           {% if last_change %}
-          <span class="mark secondary">
+          <span class="mark">
             {% if last_change.imported %}Übernommen aus dem alten Archiv{% else %}Zuletzt bearbeitet{% endif %}
             am
             <time datetime="{{ last_change.datetime }}" title="{{ last_change.moment }}">{{ last_change.day }}</time>
@@ -46,7 +46,7 @@ member/archivist fork (spec §4/§10). Only the tools are presentation-gated on 
           </div>
           {% endif %}
           {% if is_archivist and deleted %}
-          <span class="mark secondary">Gelöscht am {{ deleted.at }} von {{ deleted.by }}</span>
+          <span class="mark">Gelöscht am {{ deleted.at }} von {{ deleted.by }}</span>
           <form method="post" action="{% url 'article-restore' ulid %}">{% csrf_token %}<input type="hidden" name="expected_version" value="{{ version }}"><button class="primary" type="submit">Wiederherstellen</button></form>
           <button class="button danger" type="button" popovertarget="delete-permanently">Endgültig löschen …</button>
           {% url 'article-delete-permanently' ulid as permanent_delete_href %}

@@ -287,7 +287,8 @@ rail; they are split out only as swap units (law C7).
 | Icon | `.icon` | `components/icon` | none | approved (2026-10-11) |
 | Field | `.field` | `workbench/_field` (the edit form, the create step) | `components.css` field | approved (2026-10-11) |
 | Affected | `.affected` | inline (the bulk check and result pages, the Papierkorb) | `components.css` affected | approved (2026-10-11) |
-| Index lag notice | `.hint` | `components/index_lag` (the list, the article page, the edit form and its drawer, the bulk result, the Papierkorb) | `components.css` hint | proposed |
+| Index lag notice | `.hint` | `components/index_lag` (the list, the article page, the edit form and its drawer, the bulk result, the Papierkorb) | `components.css` secondary | proposed |
+| Secondary text | `.secondary` | inline (an element of no member component: a ledger fact, a caption, the download line, a line about the content) | `components.css` secondary | proposed |
 | Conflict notice | `.conflict-notice` | `components/conflict_notice` (both edit forms) | `components.css` conflict notice | approved (2026-10-11) |
 | Feld chooser | `.chooser` | `workbench/_field_picker` | `layouts.css` Feld chooser | approved (2026-10-11) |
 | Selection tools | `.bulk` | `workbench/_tools` (the list's tool row: "Auswählen"; in selection mode "Abbrechen", the count, "Feld ändern …") | `layouts.css` the tool row's selection tools | approved (2026-10-11) |
@@ -309,6 +310,7 @@ and CSS section columns, as for the component inventory.
 | Icon control | `[role="toolbar"]`, `.actions`, `.remove`, `.theme-toggle`, `.bulk`, `.pane` | `components.css` icon control | proposed |
 | Figure words | `.cover`, `.media-rows` | `detail.css` figure words | proposed |
 | Visually hidden | `.visually-hidden`, `.skip`, `.upload` | `components.css` visually hidden | proposed |
+| Secondary text | `.secondary`, `.mark`, `.crumbs`, `.pager`, `.view-switch`, `.conflict-notice`, `.hint`, `.field` | `components.css` secondary | proposed |
 
 ### Layout primitives
 

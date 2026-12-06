@@ -10,7 +10,7 @@ to keep the search. The crumbs show where the view hands them, empty ones includ
 {% block body %}
 <main id="content" class="column {% block width %}{% endblock %}">
   {% if crumbs is not None %}
-  <nav class="crumbs secondary" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
+  <nav class="crumbs" aria-label="Ort im Archiv"><a href="{% url 'workbench' %}" data-list-link>Archiv</a>{% for crumb in crumbs %}<a href="{{ crumb.href }}">{{ crumb.name }}</a>{% endfor %}</nav>
   {% endif %}
   <h1>{% block heading %}{% endblock %}</h1>
   {% block column %}{% endblock %}

@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = "src/bundesarchiv/app/web/static"
 TEMPLATES = "src/bundesarchiv/app/web/templates"
 SRC = "src/bundesarchiv"
+#: The source files read for templates and markup.
+_TEXTS = (".html", ".py", ".js")
 SHEETS = ("components.css", "layouts.css", "forms.css", "detail.css")
 TOKENS = "tokens.css"
 TOP = 15
@@ -222,10 +224,9 @@ def class_uses(text: str) -> Counter[str]:
 
 
 def _markup(path: str) -> bool:
-    """A file whose class names count as uses: a template, our Python or JS, never a demo page."""
-    if "_demo" in path or path.endswith(".min.js"):
-        return False
-    return path.endswith((".html", ".py", ".js"))
+    """A source file (``_TEXTS``) whose class names count as uses: never a demo page or a vendored
+    minified script."""
+    return "_demo" not in path and not path.endswith(".min.js")
 
 
 def _sources(ref: str | None) -> tuple[dict[str, str], list[str], list[str]]:
@@ -253,9 +254,6 @@ def _sources(ref: str | None) -> tuple[dict[str, str], list[str], list[str]]:
     return sheets, templates, [text for path, text in texts.items() if _markup(path)]
 
 
-_TEXTS = (".html", ".py", ".js")
-
-
 def main(argv: list[str]) -> int:
     ref = argv[0] if argv else None
     sheets, templates, markup = _sources(ref)
@@ -267,9 +265,8 @@ def main(argv: list[str]) -> int:
         for rule in parse(sheets[name]):
             scored += [(score(s), name, rule.line, s) for s in rule.selectors]
             declarations += len(rule.declarations)
-            styled.update(
-                dict.fromkeys(set().union(*map(classes, rule.selectors)), len(rule.declarations))
-            )
+            for cls in set().union(*map(classes, rule.selectors)):
+                styled[cls] += len(rule.declarations)
             settings.update(prop for prop, _value in rule.declarations if prop.startswith("--"))
     template_text = "\n".join(templates)
     template_sets = Counter(_SET.findall(template_text))
@@ -298,7 +295,7 @@ def main(argv: list[str]) -> int:
             f"  {knob:<28} set {settings[knob]}+{template_sets[knob]}"
             f"  read {css_reads[knob]}+{template_reads[knob]}"
         )
-    uses = sum((class_uses(text) for text in markup), Counter())
+    uses = class_uses("\n".join(markup))
     rare = sorted((uses[name], name) for name in styled if uses[name] <= 1)
     print(f"\nclasses styled {len(styled)}, named once or never in the markup {len(rare)}")
     print("(uses outside the demo pages, declarations its rules hold)")

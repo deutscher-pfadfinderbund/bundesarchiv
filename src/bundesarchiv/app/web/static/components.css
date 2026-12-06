@@ -33,19 +33,9 @@
     outline-offset: var(--focus-width);
   }
 
-  /* secondary text: a label, a fact, a line about the content */
-  .secondary {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
-  }
-
   a {
     color: inherit;
     text-underline-offset: var(--underline-offset);
-  }
-  /* below .secondary, so a secondary link turns too; :where(), so an a.button keeps its own */
-  :where(a):hover {
-    color: var(--ink);
   }
 
   :where(h1) {
@@ -157,10 +147,24 @@
     font: var(--type-meta);
     color: var(--error);
   }
-  /* ---- hint — a quiet message: a field's hint, the index lag notice ---- */
-  .hint {
+
+  /* ---- secondary — a family (component rule 4): a label, a fact, a line about the content. A
+     component that always speaks it is a member; any other element carries the class. ---- */
+  .secondary,
+  .mark,
+  .crumbs,
+  .pager,
+  .view-switch,
+  .conflict-notice,
+  .hint,
+  .field > :is(label, span):first-child {
     font: var(--type-meta);
     color: var(--ink-quiet);
+  }
+
+  /* ---- link hover — after the secondary family, so a secondary link turns too ---- */
+  :where(a:not(.button)):hover {
+    color: var(--ink);
   }
 }
 
@@ -583,9 +587,6 @@
   }
 
   /* ---- title-field — no frame: the edge under it is the hover and the focus signal ---- */
-  .title-field {
-    font: var(--type-page-title);
-  }
   .title-field > textarea {
     display: block;
     width: 100%;
