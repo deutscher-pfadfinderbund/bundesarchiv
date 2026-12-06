@@ -703,7 +703,7 @@ def _detail_context(resolution: DetailResolution) -> dict[str, object]:
         "last_change": None if mark is not None else _change(resolution.change),
         "versions": _versions(resolution.versions()),
         "version": resolution.version,
-        # preview() names groups and ignores the lifecycle: archivists only (part-4-web.md)
+        # preview() names groups and ignores the lifecycle: archivists only
         "publish_statement": (
             vocab.publish_statement(preview(article, resolution.chain))
             if resolution.is_archivist and is_draft
