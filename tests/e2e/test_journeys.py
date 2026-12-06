@@ -346,7 +346,7 @@ def test_the_header_create_button_is_clickable_on_the_edit_screen(
     page = archivist_page
     page.set_viewport_size({"width": 1440, "height": 900})
     page.goto(_draft_edit_url(live_workbench, e2e_corpus))
-    page.click("header [popovertarget]", timeout=5000)
+    page.click(".band [popovertarget]", timeout=5000)
     panel = page.locator("#new-article")
     expect(panel).to_be_visible()
     expect(panel.locator('input[type="text"]').first).to_be_focused()

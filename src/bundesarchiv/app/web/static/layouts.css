@@ -284,7 +284,7 @@
   /* ---- a control row's TEXT occupants (law C8): an inline <a> or <p> ignores min-height, so the
      components-layer rule cannot reach them. Direct children only (C14): never into a dropped
      panel, whose entries the panel's own knob sizes. ---- */
-  :is(.band, .band > nav) > :is(a, p) {
+  .band > :is(a, p) {
     display: inline-flex;
     align-items: center;
     min-height: var(--control-height, auto);

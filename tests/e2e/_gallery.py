@@ -166,7 +166,7 @@ def _reach_plus_filter_open(page: Page, base: str, _corpus: CorpusHandles) -> No
 
 def _reach_new_article_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
     page.goto(f"{base}{LIST}")
-    page.click("header [popovertarget]")
+    page.click(".band [popovertarget]")
 
 
 def _reach_columns_open(page: Page, base: str, _corpus: CorpusHandles) -> None:
