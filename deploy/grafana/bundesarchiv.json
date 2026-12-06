@@ -40,62 +40,6 @@
         "type": "prometheus",
         "uid": "eegx6huv9b4e8c"
       },
-      "description": "All requests to the archive in the selected range (Traefik).",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 1
-      },
-      "id": 2,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "eegx6huv9b4e8c"
-          },
-          "expr": "sum(increase(traefik_service_requests_total{service=\"bundesarchiv@docker\"}[$__range]))",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Requests",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "eegx6huv9b4e8c"
-      },
       "description": "Share of server errors in the selected range.",
       "fieldConfig": {
         "defaults": {
@@ -125,8 +69,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 4,
+        "w": 6,
+        "x": 0,
         "y": 1
       },
       "id": 3,
@@ -152,69 +96,6 @@
         }
       ],
       "title": "5xx share",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "eegx6huv9b4e8c"
-      },
-      "description": "Includes media downloads, so large PDFs pull it up.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 1
-              },
-              {
-                "color": "red",
-                "value": 3
-              }
-            ]
-          },
-          "unit": "s"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 1
-      },
-      "id": 4,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "eegx6huv9b4e8c"
-          },
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(traefik_service_request_duration_seconds_bucket{service=\"bundesarchiv@docker\"}[$__range])))",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "p95 latency",
       "type": "stat"
     },
     {
@@ -251,8 +132,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 12,
+        "w": 6,
+        "x": 6,
         "y": 1
       },
       "id": 5,
@@ -285,7 +166,7 @@
         "type": "prometheus",
         "uid": "eegx6huv9b4e8c"
       },
-      "description": "Host memory available (all stacks share it).",
+      "description": "Share of host memory still available (all stacks share it).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -300,22 +181,22 @@
               },
               {
                 "color": "orange",
-                "value": 500000000
+                "value": 0.06
               },
               {
                 "color": "green",
-                "value": 1000000000
+                "value": 0.12
               }
             ]
           },
-          "unit": "bytes"
+          "unit": "percentunit"
         },
         "overrides": []
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 16,
+        "w": 6,
+        "x": 12,
         "y": 1
       },
       "id": 6,
@@ -335,7 +216,7 @@
             "type": "prometheus",
             "uid": "eegx6huv9b4e8c"
           },
-          "expr": "node_memory_MemAvailable_bytes",
+          "expr": "node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes",
           "instant": true,
           "refId": "A"
         }
@@ -348,7 +229,7 @@
         "type": "prometheus",
         "uid": "eegx6huv9b4e8c"
       },
-      "description": "Let's Encrypt renews about 30 days before expiry.",
+      "description": "The newest certificate; Traefik keeps the replaced one in its metrics until it expires.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -377,8 +258,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 20,
+        "w": 6,
+        "x": 18,
         "y": 1
       },
       "id": 7,
@@ -398,7 +279,7 @@
             "type": "prometheus",
             "uid": "eegx6huv9b4e8c"
           },
-          "expr": "min(traefik_tls_certs_not_after{cn=\"archiv.deutscher-pfadfinderbund.de\"}) - time()",
+          "expr": "max(traefik_tls_certs_not_after{cn=\"archiv.deutscher-pfadfinderbund.de\"}) - time()",
           "instant": true,
           "refId": "A"
         }
@@ -619,7 +500,7 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
+        "w": 6,
         "x": 0,
         "y": 14
       },
@@ -674,8 +555,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 4,
+        "w": 6,
+        "x": 6,
         "y": 14
       },
       "id": 12,
@@ -729,8 +610,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 8,
+        "w": 6,
+        "x": 12,
         "y": 14
       },
       "id": 13,
@@ -763,116 +644,6 @@
         "type": "loki",
         "uid": "bdxp3z3b2hhc0e"
       },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 14
-      },
-      "id": 14,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap collections [2h]))",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Collections",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "Articles in the trash (counted in Articles too).",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 14
-      },
-      "id": 15,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap in_trash [2h]))",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Trash",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
       "description": "Index rows before the hourly rebuild minus Articles. 0 = the incremental index kept up.",
       "fieldConfig": {
         "defaults": {
@@ -898,8 +669,8 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 20,
+        "w": 6,
+        "x": 18,
         "y": 14
       },
       "id": 16,
@@ -932,270 +703,6 @@
         "type": "loki",
         "uid": "bdxp3z3b2hhc0e"
       },
-      "description": "Who may see each Article. Archivists only includes drafts, the trash and broken chains.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "blue",
-            "mode": "fixed"
-          },
-          "min": 0,
-          "unit": "none"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "A"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "public"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "B"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "members"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "C"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "groups"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "D"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "archivists only"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 0,
-        "y": 18
-      },
-      "id": 17,
-      "options": {
-        "displayMode": "basic",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "showUnfilled": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap audience_public [2h]))",
-          "instant": true,
-          "legendFormat": "public",
-          "queryType": "instant",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap audience_members [2h]))",
-          "instant": true,
-          "legendFormat": "members",
-          "queryType": "instant",
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap audience_groups [2h]))",
-          "instant": true,
-          "legendFormat": "groups",
-          "queryType": "instant",
-          "refId": "C"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap audience_archivist_only [2h]))",
-          "instant": true,
-          "legendFormat": "archivists only",
-          "queryType": "instant",
-          "refId": "D"
-        }
-      ],
-      "title": "Audience",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "A to-do list for the archivists.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "blue",
-            "mode": "fixed"
-          },
-          "min": 0,
-          "unit": "none"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "A"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "date"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "B"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "description"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "C"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "tags"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "D"
-            },
-            "properties": [
-              {
-                "id": "displayName",
-                "value": "media"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 8,
-        "y": 18
-      },
-      "id": 18,
-      "options": {
-        "displayMode": "basic",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "showUnfilled": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap articles_without_date [2h]))",
-          "instant": true,
-          "legendFormat": "date",
-          "queryType": "instant",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap articles_without_description [2h]))",
-          "instant": true,
-          "legendFormat": "description",
-          "queryType": "instant",
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap articles_without_tags [2h]))",
-          "instant": true,
-          "legendFormat": "tags",
-          "queryType": "instant",
-          "refId": "C"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive stats\" | unwrap articles_without_media [2h]))",
-          "instant": true,
-          "legendFormat": "media",
-          "queryType": "instant",
-          "refId": "D"
-        }
-      ],
-      "title": "Articles without ...",
-      "type": "bargauge"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
       "fieldConfig": {
         "defaults": {},
         "overrides": [
@@ -1214,9 +721,9 @@
         ]
       },
       "gridPos": {
-        "h": 7,
+        "h": 8,
         "w": 8,
-        "x": 16,
+        "x": 0,
         "y": 18
       },
       "id": 19,
@@ -1229,7 +736,7 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "sum by (media_type) (last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive media type\" | unwrap files [2h]))",
+          "expr": "max by (media_type) (last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive media type\" | unwrap files [2h]))",
           "instant": true,
           "queryType": "instant",
           "refId": "A"
@@ -1239,7 +746,7 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "sum by (media_type) (last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive media type\" | unwrap bytes [2h]))",
+          "expr": "max by (media_type) (last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive media type\" | unwrap bytes [2h]))",
           "instant": true,
           "queryType": "instant",
           "refId": "B"
@@ -1301,9 +808,9 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 25
+        "w": 8,
+        "x": 8,
+        "y": 18
       },
       "id": 20,
       "options": {
@@ -1361,9 +868,9 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 25
+        "w": 8,
+        "x": 16,
+        "y": 18
       },
       "id": 21,
       "options": {
@@ -1381,7 +888,7 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "sum by (media_type) (max_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive media type\" | unwrap bytes [$__auto]))",
+          "expr": "max by (media_type) (max_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.stats\" | message=\"archive media type\" | unwrap bytes [$__auto]))",
           "legendFormat": "{{media_type}}",
           "refId": "A"
         }
@@ -1395,7 +902,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 33
+        "y": 26
       },
       "id": 22,
       "panels": [],
@@ -1427,7 +934,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 34
+        "y": 27
       },
       "id": 23,
       "options": {
@@ -1478,7 +985,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 34
+        "y": 27
       },
       "id": 24,
       "options": {
@@ -1531,7 +1038,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 42
+        "y": 35
       },
       "id": 25,
       "options": {
@@ -1559,7 +1066,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 50
+        "y": 43
       },
       "id": 26,
       "panels": [],
@@ -1571,16 +1078,16 @@
         "type": "loki",
         "uid": "bdxp3z3b2hhc0e"
       },
-      "description": "Article ids collapsed to <ulid>, query strings dropped.",
+      "description": "Only the app's own routes: static assets and scanner probes are left out. Article ids collapsed to <ulid>, file hashes to <file>, query strings dropped. A new first-level route has to be added to the filter.",
       "fieldConfig": {
         "defaults": {},
         "overrides": []
       },
       "gridPos": {
         "h": 9,
-        "w": 12,
+        "w": 24,
         "x": 0,
-        "y": 51
+        "y": 44
       },
       "id": 27,
       "options": {
@@ -1592,7 +1099,7 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "topk(15, sum by (path, OriginStatus) (count_over_time({service_name=\"traefik_access_log\"} | RouterName=\"bundesarchiv@docker\" | label_format path=`{{ regexReplaceAll \"\\\\?.*\" (regexReplaceAll \"[0-9A-HJKMNP-TV-Z]{26}\" .RequestPath \"<ulid>\") \"\" }}` [$__range])))",
+          "expr": "topk(15, sum by (path, OriginStatus) (count_over_time({service_name=\"traefik_access_log\"} | RouterName=\"bundesarchiv@docker\" | RequestPath=~\"/((articles|suggestions|media|upload-gate|trash|tags|columns|login|logout|oidc)(/.*)?)?([?].*)?\" | label_format path=`{{ regexReplaceAll \"\\\\?.*\" (regexReplaceAll \"[0-9a-f]{64}\" (regexReplaceAll \"[0-9A-HJKMNP-TV-Z]{26}\" .RequestPath \"<ulid>\") \"<file>\") \"\" }}` [$__range])))",
           "instant": true,
           "queryType": "instant",
           "refId": "A"
@@ -1636,63 +1143,12 @@
       "type": "table"
     },
     {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "Requests for .env, .git, wp-, .php and similar. The archive answers them with the door page; this only shows how much probing happens.",
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "bars",
-            "fillOpacity": 60,
-            "lineWidth": 1,
-            "spanNulls": 3600000,
-            "stacking": {
-              "mode": "none"
-            }
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 9,
-        "w": 12,
-        "x": 12,
-        "y": 51
-      },
-      "id": 28,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "sum(count_over_time({service_name=\"traefik_access_log\"} | RouterName=\"bundesarchiv@docker\" | RequestPath=~\"(?i).*(\\\\.env|\\\\.git|wp-|\\\\.php|phpmyadmin|cgi-bin|\\\\.aws|actuator|\\\\.sql|\\\\.bak).*\" [$__auto]))",
-          "legendFormat": "probes",
-          "refId": "A"
-        }
-      ],
-      "title": "Scanner hits",
-      "type": "timeseries"
-    },
-    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 60
+        "y": 53
       },
       "id": 29,
       "panels": [],
@@ -1724,7 +1180,7 @@
         "h": 7,
         "w": 6,
         "x": 0,
-        "y": 61
+        "y": 54
       },
       "id": 30,
       "interval": "1d",
@@ -1777,7 +1233,7 @@
         "h": 7,
         "w": 6,
         "x": 6,
-        "y": 61
+        "y": 54
       },
       "id": 31,
       "interval": "1d",
@@ -1830,7 +1286,7 @@
         "h": 7,
         "w": 6,
         "x": 12,
-        "y": 61
+        "y": 54
       },
       "id": 32,
       "interval": "1d",
@@ -1883,7 +1339,7 @@
         "h": 7,
         "w": 6,
         "x": 18,
-        "y": 61
+        "y": 54
       },
       "id": 33,
       "interval": "1d",
@@ -1917,7 +1373,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 68
+        "y": 61
       },
       "id": 34,
       "panels": [],
@@ -1956,7 +1412,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 69
+        "y": 62
       },
       "id": 35,
       "options": {
@@ -2015,7 +1471,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 69
+        "y": 62
       },
       "id": 36,
       "options": {
@@ -2070,7 +1526,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 69
+        "y": 62
       },
       "id": 37,
       "options": {
@@ -2089,67 +1545,12 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "sum(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap sent [26h]))",
+          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap sent [26h]))",
           "instant": true,
           "refId": "A"
         }
       ],
       "title": "Last reconcile sent",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "s"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 69
-      },
-      "id": 38,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap seconds [26h]))",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Last reconcile took",
       "type": "stat"
     },
     {
@@ -2183,8 +1584,8 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 16,
-        "y": 69
+        "x": 12,
+        "y": 62
       },
       "id": 39,
       "options": {
@@ -2203,7 +1604,7 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "sum(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap remote_only [26h]))",
+          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap remote_only [26h]))",
           "instant": true,
           "refId": "A"
         }
@@ -2242,8 +1643,8 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 20,
-        "y": 69
+        "x": 16,
+        "y": 62
       },
       "id": 40,
       "options": {
@@ -2262,437 +1663,13 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "sum(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap changed [26h]))",
+          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap changed [26h]))",
           "instant": true,
           "refId": "A"
         }
       ],
       "title": "Changed remotely",
       "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "bars",
-            "fillOpacity": 60,
-            "lineWidth": 1,
-            "spanNulls": 3600000,
-            "stacking": {
-              "mode": "normal"
-            }
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 73
-      },
-      "id": 41,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "sum by (task) (sum_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=~\"mirror_.*\" | stage=\"\" | unwrap sent_bytes [$__auto]))",
-          "legendFormat": "{{task}}",
-          "refId": "A"
-        }
-      ],
-      "title": "Sent to the StorageShare",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "Bytes per second of jobs that sent something.",
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "lineWidth": 1,
-            "spanNulls": 3600000,
-            "stacking": {
-              "mode": "none"
-            }
-          },
-          "unit": "Bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 73
-      },
-      "id": 42,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "avg by (task) (avg_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=~\"mirror_.*\" | stage=\"\" | sent_bytes > 0 | label_format bps=`{{ divf .sent_bytes .seconds }}` | unwrap bps [$__auto]))",
-          "legendFormat": "{{task}}",
-          "refId": "A"
-        }
-      ],
-      "title": "Throughput",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "oc:size of the mirror folder, read once per reconcile (daily).",
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "lineWidth": 1,
-            "spanNulls": 3600000,
-            "stacking": {
-              "mode": "none"
-            }
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 81
-      },
-      "id": 43,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(max_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap remote_bytes [$__auto]))",
-          "legendFormat": "remote_bytes",
-          "refId": "A"
-        }
-      ],
-      "title": "Archive size on the StorageShare",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "Entries in the mirror's listing before the reconcile pushed anything.",
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "lineWidth": 1,
-            "spanNulls": 3600000,
-            "stacking": {
-              "mode": "none"
-            }
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 81
-      },
-      "id": 44,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(max_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap remote_keys [$__auto]))",
-          "legendFormat": "remote_keys",
-          "refId": "A"
-        }
-      ],
-      "title": "Keys on the StorageShare",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 24,
-        "x": 0,
-        "y": 89
-      },
-      "id": 45,
-      "options": {
-        "enableLogDetails": true,
-        "showTime": true,
-        "sortOrder": "Descending",
-        "wrapLogMessage": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "{container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | stage=\"\" | logger=\"bundesarchiv.app.mirror\" or outcome=\"failed\"",
-          "refId": "A"
-        }
-      ],
-      "title": "Mirror findings and failures",
-      "type": "logs"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "The running sweep: records checked of all records (its last progress line, at most a minute old). Idle when no sweep runs.",
-      "fieldConfig": {
-        "defaults": {
-          "noValue": "idle",
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 8,
-        "x": 0,
-        "y": 95
-      },
-      "id": 64,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value_and_name"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | stage=\"progress\" | unwrap checked [5m]))",
-          "instant": true,
-          "legendFormat": "checked",
-          "queryType": "instant",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | stage=\"progress\" | unwrap records [5m]))",
-          "instant": true,
-          "legendFormat": "of",
-          "queryType": "instant",
-          "refId": "B"
-        }
-      ],
-      "title": "Sync progress",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "Files and bytes the running sweep has sent, and its failures so far.",
-      "fieldConfig": {
-        "defaults": {
-          "noValue": "idle",
-          "unit": "none"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byFrameRefID",
-              "options": "C"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "bytes"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 6,
-        "x": 8,
-        "y": 95
-      },
-      "id": 65,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value_and_name"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | stage=\"progress\" | unwrap sent [5m]))",
-          "instant": true,
-          "legendFormat": "files",
-          "queryType": "instant",
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | stage=\"progress\" | unwrap failed [5m]))",
-          "instant": true,
-          "legendFormat": "failed",
-          "queryType": "instant",
-          "refId": "B"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | stage=\"progress\" | unwrap sent_bytes [5m]))",
-          "instant": true,
-          "legendFormat": "bytes",
-          "queryType": "instant",
-          "refId": "C"
-        }
-      ],
-      "title": "Sync sent so far",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
-      "description": "Start, progress and end lines of the Nextcloud sweeps.",
-      "gridPos": {
-        "h": 6,
-        "w": 10,
-        "x": 14,
-        "y": 95
-      },
-      "id": 66,
-      "options": {
-        "enableLogDetails": true,
-        "showTime": true,
-        "sortOrder": "Descending",
-        "wrapLogMessage": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "{container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | logger=~\"bundesarchiv[.]app[.](mirror|tasks)\" | line_format \"{{.message}}\"",
-          "refId": "A"
-        }
-      ],
-      "title": "Sync log",
-      "type": "logs"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 101
-      },
-      "id": 46,
-      "panels": [],
-      "title": "Nextcloud (StorageShare)",
-      "type": "row"
     },
     {
       "datasource": {
@@ -2738,8 +1715,8 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 0,
-        "y": 102
+        "x": 20,
+        "y": 62
       },
       "id": 47,
       "options": {
@@ -2763,7 +1740,117 @@
           "refId": "A"
         }
       ],
-      "title": "Reachable",
+      "title": "Nextcloud reachable",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "bdxp3z3b2hhc0e"
+      },
+      "description": "oc:size of the mirror folder, read once per reconcile (daily).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 0,
+        "y": 66
+      },
+      "id": 43,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "bdxp3z3b2hhc0e"
+          },
+          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap remote_bytes [26h]))",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "title": "Size on the StorageShare",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "bdxp3z3b2hhc0e"
+      },
+      "description": "Entries in the mirror's listing before the reconcile pushed anything.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 8,
+        "y": 66
+      },
+      "id": 44,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "bdxp3z3b2hhc0e"
+          },
+          "expr": "max(last_over_time({container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | task=\"mirror_reconcile\" | outcome=\"ok\" | unwrap remote_keys [26h]))",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "title": "Keys on the StorageShare",
       "type": "stat"
     },
     {
@@ -2800,9 +1887,9 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 102
+        "w": 8,
+        "x": 16,
+        "y": 66
       },
       "id": 48,
       "options": {
@@ -2826,229 +1913,39 @@
           "refId": "A"
         }
       ],
-      "title": "Free space",
+      "title": "Nextcloud free space",
       "type": "stat"
     },
     {
       "datasource": {
-        "type": "prometheus",
-        "uid": "eegx6huv9b4e8c"
-      },
-      "description": "All files in the DPB cloud, not only the archive.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
+        "type": "loki",
+        "uid": "bdxp3z3b2hhc0e"
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 102
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 70
       },
-      "id": 49,
+      "id": 45,
       "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
+        "enableLogDetails": true,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
       },
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "eegx6huv9b4e8c"
+            "type": "loki",
+            "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "nextcloud_files_total",
-          "instant": true,
+          "expr": "{container=\"/bundesarchiv-worker-1\"} | json | __error__=\"\" | stage=\"\" | logger=\"bundesarchiv.app.mirror\" or outcome=\"failed\"",
           "refId": "A"
         }
       ],
-      "title": "Files",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "eegx6huv9b4e8c"
-      },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 102
-      },
-      "id": 50,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "eegx6huv9b4e8c"
-          },
-          "expr": "nextcloud_active_users_daily_total",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Active users today",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "eegx6huv9b4e8c"
-      },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 102
-      },
-      "id": 51,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "eegx6huv9b4e8c"
-          },
-          "expr": "nextcloud_database_size_bytes",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Database",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "eegx6huv9b4e8c"
-      },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
-        "y": 102
-      },
-      "id": 52,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "textMode": "name"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "eegx6huv9b4e8c"
-          },
-          "expr": "nextcloud_system_info",
-          "instant": true,
-          "legendFormat": "{{version}}",
-          "refId": "A"
-        }
-      ],
-      "title": "Version",
-      "type": "stat"
+      "title": "Mirror findings and failures",
+      "type": "logs"
     },
     {
       "collapsed": false,
@@ -3056,7 +1953,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 106
+        "y": 76
       },
       "id": 53,
       "panels": [],
@@ -3095,7 +1992,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 107
+        "y": 77
       },
       "id": 54,
       "options": {
@@ -3154,7 +2051,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 107
+        "y": 77
       },
       "id": 55,
       "options": {
@@ -3213,7 +2110,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 107
+        "y": 77
       },
       "id": 56,
       "options": {
@@ -3276,7 +2173,7 @@
         "h": 4,
         "w": 4,
         "x": 12,
-        "y": 107
+        "y": 77
       },
       "id": 57,
       "options": {
@@ -3335,7 +2232,7 @@
         "h": 4,
         "w": 4,
         "x": 16,
-        "y": 107
+        "y": 77
       },
       "id": 58,
       "options": {
@@ -3394,7 +2291,7 @@
         "h": 4,
         "w": 4,
         "x": 20,
-        "y": 107
+        "y": 77
       },
       "id": 59,
       "options": {
@@ -3426,57 +2323,6 @@
         "type": "loki",
         "uid": "bdxp3z3b2hhc0e"
       },
-      "description": "",
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "bars",
-            "fillOpacity": 60,
-            "lineWidth": 1,
-            "spanNulls": 3600000,
-            "stacking": {
-              "mode": "normal"
-            }
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 111
-      },
-      "id": 60,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "bdxp3z3b2hhc0e"
-          },
-          "expr": "sum by (route) (count_over_time({container=\"/bundesarchiv-app-1\"} | json | __error__=\"\" | logger=\"bundesarchiv.app.web.slow_requests\" [$__auto]))",
-          "legendFormat": "{{route}}",
-          "refId": "A"
-        }
-      ],
-      "title": "Slow requests (over 1 s)",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
-      },
       "fieldConfig": {
         "defaults": {},
         "overrides": [
@@ -3497,8 +2343,8 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 111
+        "x": 0,
+        "y": 81
       },
       "id": 61,
       "options": {
@@ -3526,7 +2372,7 @@
           "refId": "B"
         }
       ],
-      "title": "Slowest routes",
+      "title": "Slow requests (over 1 s)",
       "transformations": [
         {
           "id": "merge",
@@ -3570,9 +2416,9 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 8,
-        "x": 0,
-        "y": 119
+        "w": 12,
+        "x": 12,
+        "y": 81
       },
       "id": 62,
       "options": {
@@ -3624,9 +2470,9 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 16,
-        "x": 8,
-        "y": 119
+        "w": 24,
+        "x": 0,
+        "y": 89
       },
       "id": 63,
       "options": {
