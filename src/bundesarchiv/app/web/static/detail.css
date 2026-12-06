@@ -16,7 +16,6 @@
   }
   .article-page h1 {
     max-width: var(--measure-title);
-    font: var(--type-page-title);
   }
 
   .record-head {
@@ -45,11 +44,9 @@
 }
 
 @layer components {
-  /* ---- figure words — a family: a file's caption and download line, both quiet words ---- */
+  /* ---- figure words — a family: a file's caption and download line ---- */
   :is(.cover, .media-rows) :is(figcaption, .download) {
     margin-block-start: var(--space-2);
-    color: var(--ink-quiet);
-    font: var(--type-meta);
   }
 
   /* ---- cover Platte — the focal point: the first file's tile ---- */
@@ -159,8 +156,6 @@
       align-items: center;
       min-height: var(--touch-target);
       margin: var(--space-3) 0 var(--space-3) calc(-1 * var(--touch-target));
-      color: var(--ink-quiet);
-      font: var(--type-meta);
     }
     & img {
       place-self: center;
@@ -179,9 +174,6 @@
       font: var(--type-meta);
       & > span {
         max-inline-size: var(--measure-prose);
-      }
-      & a {
-        color: var(--ink-quiet);
       }
       & .download {
         white-space: nowrap; /* the caption text wraps, the download stays one line */
@@ -239,9 +231,6 @@
   /* ---- the files after the cover: those with a picture in rows of equal height, then those
      without as a list, each beside its tile at the size of a tap. media.js sets each picture's
      --r and marks the rows [data-justified]; without it the rows end ragged. ---- */
-  .media-rows h2 {
-    font: var(--type-subhead);
-  }
   .media-rows > div {
     --_row-height: 13.5rem; /* the mocks' row: no token names a picture height */
     gap: var(--space-4) var(--space-3);

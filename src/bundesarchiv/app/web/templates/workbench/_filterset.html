@@ -40,7 +40,7 @@ that removes it.
     <div class="toolpanel" id="slot-more" popover>
       {% for slot in slots %}
       {% if not forloop.first and not slot.clears and slot.items %}
-      <p class="toolpanel-head" id="fold-{{ forloop.counter }}">{{ slot.unset_label }}</p>
+      <p class="toolpanel-head secondary" id="fold-{{ forloop.counter }}">{{ slot.unset_label }}</p>
       <ul class="menu" aria-labelledby="fold-{{ forloop.counter }}">
         {% for item in slot.items %}
         {% include "workbench/_facet_item.html" with item=item only %}
@@ -48,7 +48,7 @@ that removes it.
       </ul>
       {% endif %}
       {% endfor %}
-      <p class="toolpanel-head" id="fold-checks">weitere Filter</p>
+      <p class="toolpanel-head secondary" id="fold-checks">weitere Filter</p>
       <ul class="checks" aria-labelledby="fold-checks">
         {% for check in filter_checks %}
         {% include "workbench/_facet_item.html" with item=check only %}
