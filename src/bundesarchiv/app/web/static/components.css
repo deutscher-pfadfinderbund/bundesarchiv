@@ -168,41 +168,39 @@
   }
 }
 
-/* ==== LAYOUTS — composed in the template beside a component ==== */
-@layer layouts {
-  .stack {
+/* ==== COMPONENTS ==== */
+@layer components {
+  /* ---- layouts — composed in the template beside a component. In :where(), so the component's
+     own gap and align-items win. ---- */
+  :where(.stack) {
     display: flex;
     flex-direction: column;
     gap: var(--gap-stack);
   }
-  .row,
-  .wrap-row {
+  :where(.row, .wrap-row) {
     display: flex;
     align-items: center;
     gap: var(--gap-row);
   }
-  .wrap-row {
+  :where(.wrap-row) {
     flex-wrap: wrap;
   }
   /* every use sets --grid-min, a column's least width */
-  .grid {
+  :where(.grid) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
     align-items: start;
     column-gap: var(--gap-block);
   }
-  .grid > [data-span="all"] {
+  :where(.grid > [data-span="all"]) {
     grid-column: 1 / -1;
   }
   /* a row that holds a heading sets what stands beside it on the heading's baseline */
-  :is(.row, .wrap-row):has(> :is(h1, h2)) {
+  :where(:is(.row, .wrap-row):has(> :is(h1, h2))) {
     align-items: baseline;
     column-gap: var(--gap-group);
   }
-}
 
-/* ==== COMPONENTS ==== */
-@layer components {
   /* ---- control rows (law C8): a row sets --control-height once, every control in it consumes
      it. An inline <a> or <p> ignores min-height: layouts.css gives it the row's line box. ---- */
   :is(button, a.button, summary, input, select) {
