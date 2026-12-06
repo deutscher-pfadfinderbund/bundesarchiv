@@ -24,7 +24,7 @@
     color: inherit;
   }
   ::placeholder {
-    color: var(--ink-2);
+    color: var(--ink-quiet);
     opacity: 1;
   }
 
@@ -40,7 +40,7 @@
 
   :where(summary) {
     cursor: pointer;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* the tokens sit on the button, not on :root, so they resolve against its surface (the band) */
@@ -116,8 +116,8 @@
   }
   th {
     padding: 0 var(--gap-group) var(--pad-cell) 0;
-    font: var(--type-label);
-    color: var(--ink-2);
+    font: var(--type-meta);
+    color: var(--ink-quiet);
     text-align: start;
   }
   td {
@@ -143,7 +143,7 @@
   /* ---- hint — a quiet message: a field's hint, the index lag notice ---- */
   .hint {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 }
 
@@ -214,8 +214,8 @@
     }
   }
   .field > :is(label, span):first-child {
-    font: var(--type-label);
-    color: var(--ink-2);
+    font: var(--type-meta);
+    color: var(--ink-quiet);
   }
   /* the edge doubled (register row 5): a 1px red line alone does not stand out from the gray edge */
   .field :is(input, select, textarea)[aria-invalid="true"] {
@@ -281,7 +281,7 @@
     .remove,
     .theme-toggle
   ) {
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   [role="toolbar"] > :is(a:not(.button), button.link:enabled):hover,
   .pane .pane-close:hover,
@@ -299,8 +299,8 @@
 
   /* ---- mark — a state in words, never a box (Entwurf, Titelbild, the dirty register) ---- */
   .mark {
-    font: var(--type-label);
-    color: var(--ink-2);
+    font: var(--type-meta);
+    color: var(--ink-quiet);
     white-space: var(--mark-wrap, nowrap);
   }
 
@@ -339,15 +339,15 @@
   /* a panel entry's count (.entry-count) in a row of its own: the same face, kept per component
      because a shared `data` element rule would also restyle the pager and the byline */
   .register-figure {
-    font: var(--type-mono-meta);
+    font: var(--type-count);
     font-variant-numeric: tabular-nums;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* a name where a count would stand: words, so the meta face */
   .register-aside {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   /* the aside follows its label, not the far edge: a name belongs to what it names */
   .register-label:has(+ .register-aside) {
@@ -356,8 +356,8 @@
 
   .register-lead {
     flex: 0 0 var(--measure-date);
-    font: var(--type-mono-meta);
-    color: var(--ink-2);
+    font: var(--type-count);
+    color: var(--ink-quiet);
   }
   /* a narrow list keeps only the titles: the date and the aside would squeeze them */
   @container tiles (width < 40rem) /* S (DESIGN.md space budget) */ {
@@ -374,7 +374,7 @@
   }
   .register-label:has(+ .register-bar) {
     flex: 0 0 var(--measure-decade);
-    font: var(--type-mono);
+    font: var(--type-data);
   }
   .register-bar {
     flex: 1 1 auto;
@@ -396,7 +396,7 @@
     background: var(--ink);
   }
   .register-apart {
-    --ink: var(--ink-2);
+    --ink: var(--ink-quiet);
   }
 
   /* ---- expandable list — the rest behind "Mehr …" / "Weniger" (DESIGN.md) ---- */
@@ -426,7 +426,7 @@
 
   /* ---- resume — "Weiter bearbeiten:" and its links as one running line ---- */
   .resume {
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .resume > h2 {
     display: inline;
@@ -482,7 +482,7 @@
     place-items: center;
     padding: var(--space-2);
     container-type: size; /* the glyph scales with the placeholder's short side */
-    color: var(--ink-3); /* the glyph: a default, not the owner's pick */
+    color: var(--ink-quietest); /* the glyph: a default, not the owner's pick */
   }
   .media-tile-face > .icon {
     inline-size: clamp(24px, 30cqmin, 48px); /* a default, not the owner's pick */
@@ -493,7 +493,7 @@
     max-inline-size: 100%;
     padding: var(--space-1);
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
     /* a name wraps at the <wbr> after its separators; only a segment wider than the tile breaks */
     overflow-wrap: break-word;
   }
@@ -522,7 +522,7 @@
   }
   .file-row-name small {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .file-row-tools {
     grid-column: 3;
@@ -564,7 +564,7 @@
   /* ---- note — a quiet annotation touching its label or heading ("intern") ---- */
   .note {
     font: var(--type-note);
-    color: var(--ink-3);
+    color: var(--ink-quietest);
   }
 
   /* ---- help — the ⓘ at the end of a hint; the hint owns its look and the space before it ---- */
@@ -625,7 +625,7 @@
   /* ---- crumbs — the place, not the path (design-system.md, navigation) ---- */
   .crumbs {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
   .crumbs a:hover {
@@ -644,7 +644,7 @@
   }
   .section-head-aside {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
     white-space: nowrap;
   }
   a.section-head-aside:hover {
@@ -660,7 +660,7 @@
     padding-block-start: var(--space-3);
     border-block-start: var(--state-border) solid var(--error);
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .conflict-notice-head {
     font: var(--type-subhead);
@@ -674,7 +674,7 @@
   }
   .record-meta-line {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .record-meta-actions {
     --control-height: var(--touch-target-compact);
@@ -693,9 +693,9 @@
     display: inline-flex;
     align-items: baseline;
     max-width: 100%;
-    font: var(--type-mono);
+    font: var(--type-data);
     font-variant-numeric: tabular-nums;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .c-sig-code {
     overflow: hidden;
@@ -714,7 +714,7 @@
     --control-height: var(--touch-target-compact);
     --ground: var(--page-ground);
     --ink: var(--page-ink);
-    --ink-2: var(--page-ink-2);
+    --ink-quiet: var(--page-ink-quiet);
     padding: var(--pad-panel);
     list-style: none;
     background: var(--ground);
@@ -747,9 +747,9 @@
   }
   :is(.menu, .toolpanel, .autocomplete-list) .entry-count {
     margin-inline-start: auto;
-    font: var(--type-mono-meta);
+    font: var(--type-count);
     font-variant-numeric: tabular-nums;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* the list scrolls past the viewport; where it hangs from its field, the room under it caps it */
@@ -892,7 +892,7 @@
     width: var(--byline-sep);
     margin-inline-start: calc(-1 * var(--byline-sep));
     text-align: center;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .byline a:not(:hover, :focus-visible) {
     text-decoration: none;
@@ -902,7 +902,7 @@
   }
   .byline dt {
     margin-inline-end: var(--gap-row);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   /* a run of links: every item but the last holds a tighter dot in its end margin, so a wrapped
      line never begins with one; the pair's own dot must not shrink, or the label enters the clip */
@@ -931,7 +931,7 @@
     width: var(--byline-link-sep);
     margin-inline-end: calc(-1 * var(--byline-link-sep));
     text-align: center;
-    color: var(--ink-2);
+    color: var(--ink-quiet);
     pointer-events: none; /* the dot hangs past its link; a click on it opens nothing */
   }
 
@@ -945,9 +945,9 @@
   .autocomplete-list [role="option"] > span + span {
     flex: none;
   }
-  /* a quiet note in it re-points --ink to --ink-2, so that role follows the inversion too */
+  /* a quiet note in it re-points --ink to --ink-quiet, so that role follows the inversion too */
   .autocomplete-list [aria-selected="true"] {
-    --ink-2: var(--ground);
+    --ink-quiet: var(--ground);
     color: var(--ground);
     background: var(--ink);
   }
@@ -966,10 +966,10 @@
     margin-block-start: var(--space-2);
   }
   .autocomplete-kind {
-    flex: 0 0 6rem; /* the kind column: "Schlagworte" in the label type, one structural size */
+    flex: 0 0 6rem; /* the kind column: "Schlagworte" in the meta type, one structural size */
     padding-inline-start: var(--pad-control-inline); /* on the options' text edge */
-    font: var(--type-label);
-    color: var(--ink-2);
+    font: var(--type-meta);
+    color: var(--ink-quiet);
   }
   .autocomplete-group > ul {
     flex: 1 1 20rem; /* below this the options wrap under their kind: a title keeps its width */
@@ -986,7 +986,7 @@
     gap: var(--gap-label) var(--gap-group);
   }
   .popover dt {
-    font: var(--type-mono);
+    font: var(--type-data);
   }
 
   /* ---- toolpanel — one action's own small panel (components/toolpanel_cancel) ---- */
@@ -1030,8 +1030,8 @@
   /* the head over one list of the phone's "Filter" fold: which slot its entries set */
   .toolpanel > .toolpanel-head {
     margin-block-start: var(--gap-stack);
-    font: var(--type-label);
-    color: var(--ink-2);
+    font: var(--type-meta);
+    color: var(--ink-quiet);
   }
   .toolpanel > .toolpanel-head:first-child {
     margin-block-start: 0;
@@ -1091,14 +1091,14 @@
   }
   .ledger td.fact {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   /* mono aligns a column of values (DESIGN.md "The Mono Column Rule"); their ch counts in it */
   .ledger td:is(.date, .ref-code) {
-    font: var(--type-mono);
+    font: var(--type-data);
     font-variant-numeric: tabular-nums;
   }
   /* the column sizes, in :where() so the fold at S outranks them (law C13) */
@@ -1173,7 +1173,7 @@
 
   /* ---- affected — the records an action touches; values wrap: never cut what is lost ---- */
   .affected-old {
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* ---- pager: a step that cannot move yet stays, in Faint and the same type ---- */
@@ -1183,7 +1183,7 @@
     container-type: inline-size;
     justify-content: flex-end;
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .pager data {
     color: var(--ink);
@@ -1195,7 +1195,7 @@
   }
   /* biome-ignore lint/style/noDescendingSpecificity: never a ledger cell's link */
   .pager-steps > a {
-    font: var(--type-control);
+    font: var(--type-title);
     color: var(--ink);
     text-decoration: none;
   }
@@ -1252,7 +1252,7 @@
   .empty-state > p + p {
     margin-block-end: 0;
     font: var(--type-body);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 
   /* ---- reading — the Lesesaal (components/reading): one hit per row, parted by air ---- */
@@ -1280,7 +1280,7 @@
   }
   .reading-why {
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   .reading-why mark {
     background: none;
@@ -1292,7 +1292,7 @@
   .view-switch {
     column-gap: var(--gap-group);
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
   /* in the tool row it holds the start; the next tool sits as far off as the switch's own parts */
   [role="toolbar"] > .view-switch {
@@ -1322,7 +1322,7 @@
 
   /* ---- quiet — a context, not a variant (law C2): one tier quieter ---- */
   .quiet {
-    --ink: var(--ink-2);
+    --ink: var(--ink-quiet);
     color: var(--ink);
   }
 }

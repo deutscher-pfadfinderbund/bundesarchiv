@@ -48,7 +48,7 @@
   /* ---- figure words — a family: a file's caption and download line, both quiet words ---- */
   :is(.cover, .media-rows) :is(figcaption, .download) {
     margin-block-start: var(--space-2);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
     font: var(--type-meta);
   }
 
@@ -62,7 +62,7 @@
      The top layer needs overlay and display in the fade's transition. ---- */
   .lightbox {
     --ink: var(--band-ink);
-    --ink-2: var(--band-ink-2);
+    --ink-quiet: var(--band-ink-quiet);
     --edge: var(--band-edge);
     inset: 0;
     width: 0;
@@ -159,7 +159,7 @@
       align-items: center;
       min-height: var(--touch-target);
       margin: var(--space-3) 0 var(--space-3) calc(-1 * var(--touch-target));
-      color: var(--ink-2);
+      color: var(--ink-quiet);
       font: var(--type-meta);
     }
     & img {
@@ -181,7 +181,7 @@
         max-inline-size: var(--measure-prose);
       }
       & a {
-        color: var(--ink-2);
+        color: var(--ink-quiet);
       }
       & .download {
         white-space: nowrap; /* the caption text wraps, the download stays one line */
@@ -265,7 +265,7 @@
     text-overflow: ellipsis;
   }
   .media-rows .kind {
-    color: var(--ink-3);
+    color: var(--ink-quietest);
   }
   .media-rows > [data-justified] {
     &::after {

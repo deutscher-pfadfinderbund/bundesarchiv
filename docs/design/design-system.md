@@ -210,18 +210,19 @@ page. Values: `DESIGN.md` frontmatter (light) and `.impeccable/design.json` (the
 | --- | --- | --- |
 | `--ground` | page and floating panels | — |
 | `--ink` | content text, primary fill, focus ring | 4.5:1 on ground |
-| `--ink-2` | secondary text only | 4.5:1 (7:1 light) |
-| `--ink-3` | the note ("intern") | 4.5:1 |
+| `--ink-quiet` | secondary text only | 4.5:1 (7:1 light) |
+| `--ink-quietest` | the note ("intern") | 4.5:1 |
 | `--rule` | the connecting hairline, two-ended rows only | none (decorative on purpose) |
 | `--edge` | control and chip edges | 3:1 (non-text) |
 | `--faint` | disabled controls, placeholder drawings | exempt (inactive), tuned visible in dark |
 | `--band-*` | the top bar's inverse band | 4.5:1 within the band |
 | `--error` | errors, conflicts, removing controls about to act | 4.5:1 on ground |
 
-- **Type roles:** wordmark, title, heading, subhead, entry, query, body, control, meta, label,
-  note, data. Every text node maps to exactly one role; an ad-hoc size or weight is the
-  typographic raw hex. Families: system serif (wordmark, section headings, article titles),
-  system sans (everything else), system mono (data in columns).
+- **Type:** the sizes `--text-12` … `--text-48`, each with its line height (12/16, 14/20, 16/24,
+  18/24, 22/28, 32/36, 48/52 px), and the roles wordmark, page-title, subhead, query, entry,
+  title, body, meta, data, note, count. Every text node maps to exactly one role; an ad-hoc size
+  or weight is the typographic raw hex. Families: `--font-serif` (wordmark, section headings,
+  article titles), `--font-sans` (everything else), `--font-mono` (data in columns).
 - **Space:** the 4px scale `--space-1` … `--space-24`, with roles `--pad-control-block`,
   `--pad-control-inline`, `--pad-cell`, `--pad-panel`, `--pad-page`, `--gap-label`, `--gap-row`,
   `--gap-stack`, `--gap-group`, `--gap-block`, `--gutter`. A section gap beats every inner gap by far.
@@ -345,10 +346,10 @@ such a class without a row here or in the component inventory.
 | Top bar | the inverse band (`--band-*`); menus opened from it are page surface |
 | Primary action | solid `--ink`, `--ground` text; hover inverts to outline. Dark: outlined in `--ink`, hover lifts to a dim ground (no ink fill) |
 | Add action ("+ …") | text in meta type, no frame; underline on hover |
-| Field | label in label type, `--ink-2`; control edge `--edge`; hover edge `--ink`; focus ring; error / conflict: doubled `--error` edge |
-| Required / archivist-only | "*" in the label's ink / the note "intern" (`--ink-3`, note type) touching the label or heading |
-| Lifecycle | "Entwurf" as a mark (words, `--ink-2`), never a box; published renders nothing |
-| Removal | the one ×: `--ink-2`, `--error` on hover / press / focus; `hx-confirm` where it deletes for good |
+| Field | label in meta type, `--ink-quiet`; control edge `--edge`; hover edge `--ink`; focus ring; error / conflict: doubled `--error` edge |
+| Required / archivist-only | "*" in the label's ink / the note "intern" (`--ink-quietest`, note type) touching the label or heading |
+| Lifecycle | "Entwurf" as a mark (words, `--ink-quiet`), never a box; published renders nothing |
+| Removal | the one ×: `--ink-quiet`, `--error` on hover / press / focus; `hx-confirm` where it deletes for good |
 | Disabled | `--faint`, still visible, not interactive |
 | Focus | 3px `--ink` outline, 3px offset; where an underline is the field, the underline thickens instead |
 

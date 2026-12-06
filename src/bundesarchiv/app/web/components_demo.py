@@ -333,12 +333,12 @@ _LONG_NAME = _media_tile(
 #: Token swatches: (background role, text role) pairs, then the line roles.
 _SWATCH_PAIRS = (
     ("ground", "ink"),
-    ("ground", "ink-2"),
-    ("ground", "ink-3"),
+    ("ground", "ink-quiet"),
+    ("ground", "ink-quietest"),
     ("ink", "ground"),
     ("error", "ground"),
     ("band-ground", "band-ink"),
-    ("band-ground", "band-ink-2"),
+    ("band-ground", "band-ink-quiet"),
 )
 _SWATCH_LINES = ("rule", "edge", "faint")
 

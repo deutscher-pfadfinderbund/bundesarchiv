@@ -8,81 +8,74 @@ colors:
   # Change colors there, never here.
   paper-white: "#ffffff"
   print-black: "#000000"
-  secondary-ink: "#595959"
-  quiet-ink: "#767676"
+  quiet-ink: "#595959"
+  quietest-ink: "#767676"
   hairline: "#dcdcdc"
   control-edge: "#8f8f8f"
   faint: "#d0d0d0"
   band-black: "#000000"
   band-ink: "#ffffff"
-  band-secondary-ink: "#b3b3b3"
+  band-quiet-ink: "#b3b3b3"
   correction-red: "#c4000b"
 typography:
   wordmark:
     fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
-    fontSize: "1.5rem"
+    fontSize: "1.375rem"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: "1.75rem"
     letterSpacing: "0.06em"
     fontFeature: "small-caps"
-  title:
+  page-title:
     fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
     fontSize: "3rem"
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
-  heading:
-    fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.01em"
+    lineHeight: "3.25rem"
   subhead:
     fontFamily: "ui-serif, Iowan Old Style, New York, Charter, Georgia, serif"
-    fontSize: "1.35rem"
+    fontSize: "1.375rem"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
-  entry:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.1rem"
-    fontWeight: 400
-    lineHeight: 1.35
+    lineHeight: "1.75rem"
   query:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "1.5rem"
+  entry:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: "1.5rem"
+  title:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: "1.5rem"
   body:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.95rem"
+    fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.5
-  control:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.95rem"
-    fontWeight: 600
-    lineHeight: 1
+    lineHeight: "1.5rem"
   meta:
     fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.85rem"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.4
-  label:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.85rem"
-    fontWeight: 400
-    lineHeight: 1.3
-  note:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "0.8rem"
-    fontWeight: 400
-    lineHeight: 1.3
+    lineHeight: "1.25rem"
   data:
     fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "0.85rem"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "1.25rem"
+    fontFeature: "tnum"
+  note:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: "1rem"
+  count:
+    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: "1rem"
     fontFeature: "tnum"
 rounded:
   none: "0"
@@ -99,18 +92,18 @@ components:
   button-primary:
     backgroundColor: "{colors.print-black}"
     textColor: "{colors.paper-white}"
-    typography: "{typography.control}"
+    typography: "{typography.meta}"
     rounded: "{rounded.none}"
-    padding: "0.75rem 1.25rem"
+    padding: "0.25rem 0.75rem"
   button-primary-hover:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.print-black}"
   button-secondary:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.print-black}"
-    typography: "{typography.control}"
+    typography: "{typography.meta}"
     rounded: "{rounded.none}"
-    padding: "0.75rem 1.25rem"
+    padding: "0.25rem 0.75rem"
   button-secondary-hover:
     backgroundColor: "{colors.print-black}"
     textColor: "{colors.paper-white}"
@@ -119,19 +112,19 @@ components:
     textColor: "{colors.print-black}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
-    padding: "0.5rem 0.75rem"
+    padding: "0.25rem 0.75rem"
   menu:
     backgroundColor: "{colors.paper-white}"
     textColor: "{colors.print-black}"
-    typography: "{typography.body}"
+    typography: "{typography.meta}"
     rounded: "{rounded.none}"
-    padding: "0.5rem 0"
+    padding: "0.5rem"
   topbar:
     backgroundColor: "{colors.band-black}"
     textColor: "{colors.band-ink}"
     typography: "{typography.meta}"
   note:
-    textColor: "{colors.quiet-ink}"
+    textColor: "{colors.quietest-ink}"
     typography: "{typography.note}"
 ---
 
@@ -185,16 +178,16 @@ A monochrome palette: two inks on paper, three grays with one job each, and one 
 ### Neutral
 - **Paper White** (#ffffff): the page ground and every floating panel (menu, popover, suggestion
   list), even when their button sits in the black band.
-- **Secondary Ink** (#595959, 7:1): secondary text only: labels, hints, asides, meta lines,
+- **Quiet Ink** (#595959, 7:1): secondary text only: labels, hints, asides, meta lines,
   crumbs, quiet icons. Never a fill, never a line.
-- **Quiet Ink** (#767676, ≥4.5:1): the quietest text, the note beside a label or heading
+- **Quietest Ink** (#767676, ≥4.5:1): the quietest text, the note beside a label or heading
   ("intern").
 - **Hairline** (#dcdcdc, ~1.4:1): the one connecting line, drawn only between the two ends of a
   row. Too faint to be an affordance on purpose.
 - **Control Edge** (#8f8f8f, ≥3:1): the edge of an input. An
   affordance, so it meets the 3:1 non-text contrast floor; it is not a connector.
 - **Faint** (#d0d0d0): present but inactive: disabled arrows. Tuned brighter in dark, where the hairline would vanish.
-- **Band Black** / **Band Ink** / **Band Secondary Ink** (#000 / #fff / #b3b3b3): the top bar, an
+- **Band Black** / **Band Ink** / **Band Quiet Ink** (#000 / #fff / #b3b3b3): the top bar, an
   inverse band on light. In dark it becomes the page with an edge.
 
 ### Semantic
@@ -215,28 +208,26 @@ removed. Not for warnings, not for emphasis, not for decoration.
 ## Typography
 
 **Serif (rank):** the system serif (ui-serif, Iowan Old Style, New York, Charter, Georgia): wordmark, page title, subhead
-**Sans (work):** the system sans (system-ui, -apple-system, Segoe UI, Roboto): everything else, display and title roles included
+**Sans (work):** the system sans (system-ui, -apple-system, Segoe UI, Roboto): everything else
 **Data Font:** the system mono (ui-monospace, SF Mono, Menlo, Consolas), tabular figures
 
 **Character:** a bookish serif for rank and a neutral sans for work. The serif appears rarely,
 so each appearance means "a new section" or "this record".
 
 ### Hierarchy
-- **Wordmark** (small caps 600, 1.5rem, tracking 0.06em): the top bar's "Bundesarchiv" only.
-- **Page title** (`--type-page-title`, serif 700, 3rem / S 2rem, 1.08): the page h1: the article
+- **Wordmark** (serif small caps 600, 22/28, tracking 0.06em): the top bar's "Bundesarchiv" only.
+- **Page title** (serif 700, 48/52, S 32/36): the page h1: the article
   title, the start heading. On the edit form the title is itself the input (see Components).
-- **Subhead** (serif 700, 1.35rem, 1.25): section heads (the form's sections, onward lists).
-- **Display** (sans 600, 1.35rem, 1.2): a sans heading.
-- **Title** (sans 600, 1.05rem, 1.35): the sans title of a section head or a card.
-- **Entry** (sans 400, 1.1rem, 1.35): the lead of a list row.
-- **Query** (sans 400, 1.25rem / S 1.1rem, 1.4): the search sentence and the large search field.
-- **Body** (sans 400, 0.95rem, 1.5): running text, inputs; prose at most 65ch.
-- **Control** (sans 600, 0.95rem, 1): buttons and pager steps.
-- **Meta** / **Label** (sans 400, 0.85rem): asides, column heads, crumbs, hints / field and fact
-  labels, mixed case.
-- **Note** (sans 400, 0.8rem, Quiet Ink): an annotation touching its label or heading.
-- **Data** (mono 400, 0.85rem, tabular; a count beside a label 0.78rem): dates, Signaturen, counts,
-  when they stand in a column.
+- **Subhead** (serif 700, 22/28): section heads (the form's sections, onward lists).
+- **Query** (sans 400, 18/24): the search sentence and the large search field.
+- **Entry** (sans 400, 18/24): the lead of a list row.
+- **Title** (sans 600, 16/24): the sans title of a section head or a card; pager steps.
+- **Body** (sans 400, 16/24): running text, inputs; prose at most 65ch.
+- **Meta** (sans 400, 14/20): asides, column heads, crumbs, hints, field and fact labels, buttons;
+  mixed case.
+- **Data** (mono 400, 14/20, tabular): dates, Signaturen, counts, when they stand in a column.
+- **Note** (sans 400, 12/16, Quietest Ink): an annotation touching its label or heading.
+- **Count** (mono 400, 12/16, tabular): a count beside a label.
 
 ### Named Rules
 **The Serif Rank Rule.** Serif marks rank: the wordmark, section headings, article titles.
@@ -298,7 +289,7 @@ a floating panel, a placeholder tile. There is no bevel, no pill, no circle; the
 ## Components
 
 ### Buttons
-- **Shape:** square (0), padding 0.75rem 1.25rem, Control type, 1px ink border.
+- **Shape:** square (0), padding 0.25rem 0.75rem, Meta type, 1px ink border.
 - **Primary:** solid Print Black, white text; hover inverts to outline. One per surface (Speichern,
   Anlegen, Suchen, the door's login).
 - **Secondary:** outline, ink text; hover fills.
@@ -310,14 +301,14 @@ a floating panel, a placeholder tile. There is no bevel, no pill, no circle; the
 - A `label` styled as a button (file chooser) gets the pointer cursor from the component.
 
 ### Inputs / Fields
-- **Style:** label above in Label type, Secondary Ink; the control has a 1px Control Edge, Paper
-  White ground, 0.5rem 0.75rem padding, one height for inputs and selects.
+- **Style:** label above in Meta type, Quiet Ink; the control has a 1px Control Edge, Paper
+  White ground, 0.25rem 0.75rem padding, one height for inputs and selects.
 - **Focus:** the 3px ink ring. **Hover:** edge turns ink.
 - **Error / conflict:** `aria-invalid="true"` doubles the edge in Correction Red (border plus a
   1px inset), with the message or "Inzwischen gespeichert: …" under the field.
 - **Markers:** "*" after a required label, in the label's own ink; the note "intern" after a field
   or heading shown only to archivists. The minority is marked, never the rule.
-- **Hint:** one line at most, Secondary Ink; details go behind an ⓘ that opens a popover.
+- **Hint:** one line at most, Quiet Ink; details go behind an ⓘ that opens a popover.
 - **Textarea:** at least N lines (`min-block-size` in `lh`), grows with its text where
   `field-sizing: content` works.
 - **Title field:** the page h1 is the record's title, editable in place: no label, no frame, a
@@ -336,7 +327,7 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
 - Without JS, or without popover support, it is the plain field.
 
 ### Remove
-- One × for every removal (media rows, Weitere Angaben rows): Secondary Ink at rest, ink
+- One × for every removal (media rows, Weitere Angaben rows): Quiet Ink at rest, ink
   on hover. It carries the **danger** context, so that ink turns Correction Red on hover, press and
   focus. Where it deletes for good it also asks first (`hx-confirm`; without JS the server's
   two-step).
@@ -348,7 +339,7 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
 
 ### Contexts, not variants
 - `.quiet` makes a fact, a register row or a whole section one tier quieter: it re-points the ink
-  to Secondary Ink and draws its own text in it (Standort and Signatur in the facts, a compartment
+  to Quiet Ink and draws its own text in it (Standort and Signatur in the facts, a compartment
   that comes "später", the set-apart "Unbekannt" row).
 - `.danger` on any action that deletes for good re-points the ink to Correction Red while it is
   about to act (hover, press, focus). It sets no property itself, so a button, a ×, a menu entry or
@@ -359,7 +350,7 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
   content on the page grid, the wordmark left; right: "+ Neu …" (archivists) and Abmelden, a text
   link. On S two rows: the tools beside the wordmark, the search below. No account name, no browse
   items.
-- **Crumbs:** meta type, Secondary Ink, underlined links, "›" between steps, first step "Archiv".
+- **Crumbs:** meta type, Quiet Ink, underlined links, "›" between steps, first step "Archiv".
 - **Search sentence:** the list's heading; set filters in ink, open ones quieter, centre dots
   between them.
 
@@ -386,8 +377,8 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
   "Mehr …", and the version line.
 
 ### Note and Mark
-- **Note:** Note type in Quiet Ink, touching what it qualifies ("Standort intern").
-- **Mark:** a state in words, Label type, Secondary Ink ("Entwurf", "Titelbild"); never a box.
+- **Note:** Note type in Quietest Ink, touching what it qualifies ("Standort intern").
+- **Mark:** a state in words, Meta type, Quiet Ink ("Entwurf", "Titelbild"); never a box.
 
 ## Do's and Don'ts
 

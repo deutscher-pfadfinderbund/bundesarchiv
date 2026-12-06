@@ -27,6 +27,6 @@
   .confirm {
     align-items: baseline;
     font: var(--type-meta);
-    color: var(--ink-2);
+    color: var(--ink-quiet);
   }
 }

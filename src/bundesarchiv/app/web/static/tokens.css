@@ -12,14 +12,15 @@
     /* light-dark(light, dark). Dark is tuned, not inverted: bright lines smear on black. */
     --page-ground: light-dark(#fff, #0b0b0b);
     --page-ink: light-dark(#000, #f0f0f0);
-    --page-ink-2: light-dark(#595959, #a0a0a0);
-    --page-ink-3: light-dark(#767676, #7c7c7c);
+    --page-ink-quiet: light-dark(#595959, #a0a0a0);
+    /* the lightest grey still 4.5:1 on the ground */
+    --page-ink-quietest: light-dark(#767676, #797979);
     --page-rule: light-dark(#dcdcdc, #262626);
     --page-edge: light-dark(#8f8f8f, #6e6e6e);
     --page-faint: light-dark(#d0d0d0, #555); /* dark tuned up: --rule would vanish on black */
     --band-ground: light-dark(#000, #0b0b0b);
     --band-ink: light-dark(#fff, #f0f0f0);
-    --band-ink-2: light-dark(#b3b3b3, #a0a0a0);
+    --band-ink-quiet: light-dark(#b3b3b3, #a0a0a0);
     --band-edge: light-dark(transparent, #262626); /* the band needs an edge only on black */
     --error: light-dark(#c4000b, #ff6b61);
     --page-lift: #262626; /* dark only: the dim ground a button's hover lifts to (light inverts) */
@@ -27,34 +28,37 @@
     /* Roles: what components consume. A surface (the header band) re-points them for its subtree */
     --ground: var(--page-ground);
     --ink: var(--page-ink);
-    --ink-2: var(--page-ink-2);
-    --ink-3: var(--page-ink-3);
+    --ink-quiet: var(--page-ink-quiet);
+    --ink-quietest: var(--page-ink-quietest);
     --rule: var(--page-rule);
     --edge: var(--page-edge);
     --faint: var(--page-faint);
 
-    /* Type roles: a component sets a role, never an ad-hoc font-size or weight. */
-    --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --font-wordmark: ui-serif, "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
-    --type-wordmark: small-caps 600 1.5rem / 1.2 var(--font-wordmark);
-    --wordmark-tracking: 0.06em;
-    --type-display: 600 1.35rem / 1.2 var(--font-display);
-    --type-title: 600 1.05rem / 1.35 var(--font-display);
-    --type-body: 400 0.95rem / 1.5 var(--font-body);
-    --type-meta: 400 0.85rem / 1.4 var(--font-body);
-    --type-label: 400 0.85rem / 1.3 var(--font-body);
-    --type-mono: 400 0.85rem / 1.4 var(--font-mono);
-    --type-mono-meta: 400 0.78rem / 1.4 var(--font-mono);
-    --type-note: 400 0.8rem / 1.3 var(--font-body);
-    /* serif marks rank (DESIGN.md Typography); named apart from --type-title, the sans title */
+    /* Type, level 1: --text-n is n px at the 16px root, its line height a multiple of 4px */
+    --text-12: 0.75rem / 1rem;
+    --text-14: 0.875rem / 1.25rem;
+    --text-16: 1rem / 1.5rem;
+    --text-18: 1.125rem / 1.5rem;
+    --text-22: 1.375rem / 1.75rem;
+    --text-32: 2rem / 2.25rem;
+    --text-48: 3rem / 3.25rem;
     --font-serif: ui-serif, "Iowan Old Style", "New York", Charter, Georgia, serif;
-    --type-page-title: 700 3rem / 1.08 var(--font-serif);
-    --type-subhead: 700 1.35rem / 1.25 var(--font-serif);
-    --type-entry: 400 1.1rem / 1.35 var(--font-body); /* the lead of a list row */
-    --type-query: 400 1.25rem / 1.4 var(--font-body); /* the search sentence */
-    --type-control: 600 0.95rem / 1 var(--font-body); /* the pager's steps */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    /* Type roles: a component sets a role, never an ad-hoc font-size or weight. */
+    --type-wordmark: small-caps 600 var(--text-22) var(--font-serif);
+    --wordmark-tracking: 0.06em;
+    --type-page-title: 700 var(--text-48) var(--font-serif);
+    --type-subhead: 700 var(--text-22) var(--font-serif);
+    --type-query: 400 var(--text-18) var(--font-sans); /* the search sentence */
+    --type-entry: 400 var(--text-18) var(--font-sans); /* the lead of a list row */
+    --type-title: 600 var(--text-16) var(--font-sans);
+    --type-body: 400 var(--text-16) var(--font-sans);
+    --type-meta: 400 var(--text-14) var(--font-sans);
+    --type-data: 400 var(--text-14) var(--font-mono);
+    --type-note: 400 var(--text-12) var(--font-sans);
+    --type-count: 400 var(--text-12) var(--font-mono);
     --underline-offset: 0.2em;
 
     /* The scale: --space-n is n × 4px */
@@ -118,8 +122,7 @@
   /* S (DESIGN.md): the Title and the gutter step down; they follow the viewport, not a container */
   @media (width < 40rem) {
     :root {
-      --type-page-title: 700 2rem / 1.08 var(--font-serif);
-      --type-query: 400 1.1rem / 1.4 var(--font-body);
+      --type-page-title: 700 var(--text-32) var(--font-serif);
       --gutter: var(--space-4);
     }
   }
