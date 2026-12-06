@@ -260,6 +260,13 @@
   .media-rows figure {
     min-width: 0;
   }
+  .media-rows > .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--_row-height), 1fr));
+    & > figure > .media-tile {
+      inline-size: 100%;
+    }
+  }
   .media-rows figure > .media-tile {
     inline-size: var(--_row-height);
   }
@@ -269,13 +276,6 @@
   }
   .media-rows .kind {
     color: var(--ink-quietest);
-  }
-  .media-rows > .media-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--_row-height), 1fr));
-    & > figure > .media-tile {
-      inline-size: 100%;
-    }
   }
   .media-rows > [data-justified] {
     &::after {
