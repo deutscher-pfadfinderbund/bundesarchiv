@@ -221,8 +221,6 @@
   .pane li p {
     gap: 0 var(--space-3);
     margin-top: var(--gap-label);
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
 }
 

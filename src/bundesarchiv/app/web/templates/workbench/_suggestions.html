@@ -8,7 +8,7 @@ Without JS the field just submits.
 {% endcomment %}
 {% for group in groups %}
 <div class="wrap-row autocomplete-group" role="group" aria-labelledby="suggest-kind-{{ forloop.counter }}">
-  <span class="autocomplete-kind" id="suggest-kind-{{ forloop.counter }}">{{ group.kind }}</span>
+  <span class="autocomplete-kind secondary" id="suggest-kind-{{ forloop.counter }}">{{ group.kind }}</span>
   <ul role="presentation">
     {% for entry in group.entries %}
     <li role="presentation">

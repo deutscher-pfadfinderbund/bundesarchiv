@@ -379,6 +379,8 @@ Behaviour: `src/bundesarchiv/app/web/static/combobox.js`; the list's surface:
 ### Note and Mark
 - **Note:** Note type in Quietest Ink, touching what it qualifies ("Standort intern").
 - **Mark:** a state in words, Meta type, Quiet Ink ("Entwurf", "Titelbild"); never a box.
+- **Secondary text:** Meta type in Quiet Ink, the class `.secondary` in the markup: a field's
+  label, a ledger fact, the crumbs, a line about the content.
 
 ## Do's and Don'ts
 

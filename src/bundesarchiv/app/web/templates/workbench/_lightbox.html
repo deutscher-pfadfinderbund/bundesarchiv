@@ -5,7 +5,7 @@ each slide prints its own "3 / 7". Closes on Esc, ✕ and a click on the black (
   <div class="lightbox-strip">
     {% for tile in lightbox %}
     <figure>
-      <p class="lightbox-count">{{ forloop.counter }} / {{ lightbox|length }}</p>
+      <p class="lightbox-count secondary">{{ forloop.counter }} / {{ lightbox|length }}</p>
       <img src="{{ tile.display_url }}" alt="{{ tile.alt }}"{% if tile.aspect %} width="{{ tile.aspect.0 }}" height="{{ tile.aspect.1 }}"{% endif %} loading="lazy">
       <figcaption>
         {% if tile.caption %}

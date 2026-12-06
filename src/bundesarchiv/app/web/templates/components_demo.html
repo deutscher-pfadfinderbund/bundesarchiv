@@ -185,8 +185,8 @@ components; this storyboard updates in lockstep with them.
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
     <div class="wrap-row demo-row">
       <input type="search" name="q" placeholder="Titel, Ort, Autor …" aria-label="Suche">
-      <label class="field"><span>Titel</span><input type="text" name="titel" value="Sommerfahrt 1962"></label>
-      <label class="field"><span>Sortierung</span>
+      <label class="field"><span class="secondary">Titel</span><input type="text" name="titel" value="Sommerfahrt 1962"></label>
+      <label class="field"><span class="secondary">Sortierung</span>
         <select name="sort">
           {% for value, caption in sort_options %}
           <option value="{{ value }}"{% if value == "relevance" %} selected{% endif %}>{{ caption }}</option>
@@ -203,11 +203,11 @@ components; this storyboard updates in lockstep with them.
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
-    <nav class="crumbs" aria-label="Ort im Archiv"><a href="#demo-form-head">Archiv</a><a href="#demo-form-head">Bund</a></nav>
+    <nav class="crumbs secondary" aria-label="Ort im Archiv"><a href="#demo-form-head">Archiv</a><a href="#demo-form-head">Bund</a></nav>
     <label class="visually-hidden" for="demo-title-{{ mode }}">Titel</label>
     <h1 class="title-field"><textarea id="demo-title-{{ mode }}" rows="1" placeholder="Titel">Die Kompassnadel, Nr. 20</textarea></h1>
     <header class="wrap-row section-head"><h2>Kerndaten</h2></header>
-    <header class="wrap-row section-head"><h2>Mehr aus diesem Sammlungsteil</h2><a class="section-head-aside" href="#demo-form-head">Bund · alle ›</a></header>
+    <header class="wrap-row section-head"><h2>Mehr aus diesem Sammlungsteil</h2><a class="section-head-aside secondary" href="#demo-form-head">Bund · alle ›</a></header>
   </div>
   {% endfor %}
 </div>
@@ -224,26 +224,26 @@ components; this storyboard updates in lockstep with them.
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
     <aside class="stack record-meta" aria-label="Status und Aktionen">
-      <div class="stack conflict-notice" role="alert">
+      <div class="stack conflict-notice secondary" role="alert">
         <p class="conflict-notice-head">Inzwischen geändert</p>
         <p>Ein anderer Bearbeiter hat diesen Eintrag gespeichert, während du ihn bearbeitet hast. Prüfe <a href="#demo-date-conflict-{{ mode }}">Datierung</a> und speichere erneut.</p>
       </div>
       <div class="field">
-        <label for="demo-status-{{ mode }}">Status</label>
+        <label class="secondary" for="demo-status-{{ mode }}">Status</label>
         <select id="demo-status-{{ mode }}" name="lifecycle">
           <option value="published">Veröffentlicht</option>
           <option value="draft" selected>Entwurf (nur Archivare)</option>
         </select>
       </div>
       <div class="field">
-        <label for="demo-audience-{{ mode }}">Sichtbar für</label>
+        <label class="secondary" for="demo-audience-{{ mode }}">Sichtbar für</label>
         <select id="demo-audience-{{ mode }}" name="audience">
           <option value="">Geerbt vom Sammlungsteil</option>
           <option value="groups">Gruppe(n)</option>
         </select>
       </div>
       <div class="field" data-shows-with="groups">
-        <label for="demo-groups-{{ mode }}">Gruppen</label>
+        <label class="secondary" for="demo-groups-{{ mode }}">Gruppen</label>
         <input id="demo-groups-{{ mode }}" type="text" name="groups">
       </div>
       <div class="wrap-row record-meta-actions">
@@ -262,7 +262,7 @@ components; this storyboard updates in lockstep with them.
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
     <aside class="stack record-meta" aria-label="Status und Aktionen">
       <p class="record-meta-state">Neuer Eintrag</p>
-      <p class="record-meta-line">Wird als Entwurf angelegt; die übrigen Angaben folgen danach.</p>
+      <p class="secondary">Wird als Entwurf angelegt; die übrigen Angaben folgen danach.</p>
       <div class="wrap-row record-meta-actions">
         <button class="primary" type="button">Anlegen</button>
       </div>
@@ -270,20 +270,20 @@ components; this storyboard updates in lockstep with them.
   </div>
   {% endfor %}
 </div>
-<code class="doc">.record-meta-state: the page's state in words where no heading names it yet (the Titel is still empty) · the .record-meta-line says what the one action does</code>
+<code class="doc">.record-meta-state: the page's state in words where no heading names it yet (the Titel is still empty) · the secondary line says what the one action does</code>
 
 <h2>Field with validation error <span class="status">{{ status.field }}</span></h2>
 <div class="probe">
   {% for mode in modes %}
   <div class="col" data-mode="{{ mode }}" style="color-scheme: {{ mode }}">
     <div class="field">
-      <label for="demo-date-{{ mode }}">Datierung</label>
+      <label class="secondary" for="demo-date-{{ mode }}">Datierung</label>
       <input type="text" name="date" id="demo-date-{{ mode }}" value="19x2"
              aria-invalid="true" aria-describedby="demo-date-{{ mode }}-error">
       <span class="error" id="demo-date-{{ mode }}-error">Ungültige EDTF-Datierung.</span>
     </div>
     <div class="field">
-      <label for="demo-date-conflict-{{ mode }}">Datierung</label>
+      <label class="secondary" for="demo-date-conflict-{{ mode }}">Datierung</label>
       <input type="text" name="date" id="demo-date-conflict-{{ mode }}" value="1960~"
              aria-invalid="true" aria-describedby="demo-date-conflict-{{ mode }}-saved">
       <span class="was" id="demo-date-conflict-{{ mode }}-saved">Inzwischen gespeichert: 1960-03</span>

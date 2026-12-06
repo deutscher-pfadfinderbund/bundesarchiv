@@ -159,8 +159,6 @@
       align-items: center;
       min-height: var(--touch-target);
       margin: var(--space-3) 0 var(--space-3) calc(-1 * var(--touch-target));
-      color: var(--ink-quiet);
-      font: var(--type-meta);
     }
     & img {
       place-self: center;

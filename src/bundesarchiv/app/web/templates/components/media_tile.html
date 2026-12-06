@@ -33,7 +33,7 @@ its name). Contract: design-system/components/media-tile.md.{% endcomment %}
     <span class="media-tile-face">
       {% include "components/icon.html" with name=file.glyph only %}
       {% if label is not False %}
-      <span class="media-tile-label">{{ file.kind }} · {{ file.breakable_name }}</span>
+      <span class="media-tile-label secondary">{{ file.kind }} · {{ file.breakable_name }}</span>
       {% endif %}
     </span>
   </span>

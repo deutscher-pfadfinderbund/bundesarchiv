@@ -33,6 +33,12 @@
     outline-offset: var(--focus-width);
   }
 
+  /* secondary text: a label, a fact, a line about the content */
+  .secondary {
+    font: var(--type-meta);
+    color: var(--ink-quiet);
+  }
+
   a {
     color: inherit;
     text-underline-offset: var(--underline-offset);
@@ -213,10 +219,6 @@
       anchor-scope: --help;
     }
   }
-  .field > :is(label, span):first-child {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
-  }
   /* the edge doubled (register row 5): a 1px red line alone does not stand out from the gray edge */
   .field :is(input, select, textarea)[aria-invalid="true"] {
     border-color: var(--error);
@@ -299,8 +301,6 @@
 
   /* ---- mark — a state in words, never a box (Entwurf, Titelbild, the dirty register) ---- */
   .mark {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
     white-space: var(--mark-wrap, nowrap);
   }
 
@@ -344,12 +344,7 @@
     color: var(--ink-quiet);
   }
 
-  /* a name where a count would stand: words, so the meta face */
-  .register-aside {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
-  }
-  /* the aside follows its label, not the far edge: a name belongs to what it names */
+  /* the aside, a name where a count would stand, follows its label: it belongs to what it names */
   .register-label:has(+ .register-aside) {
     flex-grow: 0;
   }
@@ -492,8 +487,6 @@
     justify-self: start;
     max-inline-size: 100%;
     padding: var(--space-1);
-    font: var(--type-meta);
-    color: var(--ink-quiet);
     /* a name wraps at the <wbr> after its separators; only a segment wider than the tile breaks */
     overflow-wrap: break-word;
   }
@@ -519,10 +512,6 @@
     align-items: baseline;
     min-inline-size: 0;
     overflow-wrap: anywhere;
-  }
-  .file-row-name small {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   .file-row-tools {
     grid-column: 3;
@@ -623,10 +612,6 @@
   }
 
   /* ---- crumbs — the place, not the path (design-system.md, navigation) ---- */
-  .crumbs {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
-  }
   /* biome-ignore lint/style/noDescendingSpecificity: never a toolbar's link */
   .crumbs a:hover {
     color: var(--ink);
@@ -643,8 +628,6 @@
     align-items: baseline;
   }
   .section-head-aside {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
     white-space: nowrap;
   }
   a.section-head-aside:hover {
@@ -659,8 +642,6 @@
     gap: var(--gap-label);
     padding-block-start: var(--space-3);
     border-block-start: var(--state-border) solid var(--error);
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   .conflict-notice-head {
     font: var(--type-subhead);
@@ -671,10 +652,6 @@
   /* Gruppen means something only at the GROUPS rung */
   .record-meta:not(:has(option[value="groups"]:checked)) > [data-shows-with="groups"] {
     --field-display: none;
-  }
-  .record-meta-line {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   .record-meta-actions {
     --control-height: var(--touch-target-compact);
@@ -968,8 +945,6 @@
   .autocomplete-kind {
     flex: 0 0 6rem; /* the kind column: "Schlagworte" in the meta type, one structural size */
     padding-inline-start: var(--pad-control-inline); /* on the options' text edge */
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   .autocomplete-group > ul {
     flex: 1 1 20rem; /* below this the options wrap under their kind: a title keeps its width */
@@ -1030,8 +1005,6 @@
   /* the head over one list of the phone's "Filter" fold: which slot its entries set */
   .toolpanel > .toolpanel-head {
     margin-block-start: var(--gap-stack);
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   .toolpanel > .toolpanel-head:first-child {
     margin-block-start: 0;
@@ -1090,8 +1063,6 @@
     margin-block-start: var(--gap-label);
   }
   .ledger td.fact {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1182,8 +1153,6 @@
     align-items: baseline;
     container-type: inline-size;
     justify-content: flex-end;
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   .pager data {
     color: var(--ink);
@@ -1278,10 +1247,6 @@
   .reading-title > a:hover {
     text-decoration: underline;
   }
-  .reading-why {
-    font: var(--type-meta);
-    color: var(--ink-quiet);
-  }
   .reading-why mark {
     background: none;
     color: var(--ink);
@@ -1291,8 +1256,6 @@
   /* ---- view-switch — the hit count and the two views of one search ---- */
   .view-switch {
     column-gap: var(--gap-group);
-    font: var(--type-meta);
-    color: var(--ink-quiet);
   }
   /* in the tool row it holds the start; the next tool sits as far off as the switch's own parts */
   [role="toolbar"] > .view-switch {
