@@ -44,6 +44,13 @@
     text-underline-offset: var(--underline-offset);
   }
 
+  :where(h1) {
+    font: var(--type-page-title);
+  }
+  :where(h2) {
+    font: var(--type-subhead);
+  }
+
   :where(summary) {
     cursor: pointer;
     color: var(--ink-quiet);
@@ -632,9 +639,6 @@
   }
   a.section-head-aside:hover {
     color: var(--ink);
-  }
-  .section-head > :is(h1, h2) {
-    font: var(--section-head-type, var(--type-title));
   }
 
   /* ---- conflict notice — it outranks everything around it (register rows 5, 15) ---- */

@@ -61,26 +61,26 @@ save gets HX-Redirect.{% endcomment %}
     <input type="hidden" id="expected-version" name="expected_version" value="{{ version }}">
 
     <section class="stack" aria-labelledby="h-core">
-      <header class="wrap-row section-head"><h2 id="h-core">Kerndaten</h2></header>
+      <h2 id="h-core">Kerndaten</h2>
       <div class="field-grid">{% for field in card_fields.core %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     {% comment %}The section heading IS the Beschreibung's label (aria-labelledby), never both (Q2).{% endcomment %}
     {% with field=card_fields.description.0 base="field-body" %}
     <section class="stack" aria-labelledby="field-body-label">
-      <header class="wrap-row section-head"><h2 id="field-body-label">{{ field.label }}</h2></header>
+      <h2 id="field-body-label">{{ field.label }}</h2>
       <div class="field"><textarea id="{{ field.control_id }}" name="{{ field.name }}" rows="6" {% include "workbench/_field_aria.html" %}>{{ field.value }}</textarea>
         {% include "workbench/_field_saved.html" %}</div>
     </section>
     {% endwith %}
 
     <section class="stack" aria-labelledby="h-filing">
-      <header class="wrap-row section-head"><h2 id="h-filing">Einordnung</h2></header>
+      <h2 id="h-filing">Einordnung</h2>
       <div class="field-grid">{% for field in card_fields.filing %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
 
     <section class="stack" aria-labelledby="h-provenance">
-      <header class="wrap-row section-head"><h2 id="h-provenance">Herkunft</h2></header>
+      <h2 id="h-provenance">Herkunft</h2>
       <div class="field-grid">{% for field in card_fields.provenance %}{% include "workbench/_field.html" with field=field form="edit-form" novalidate=True only %}{% endfor %}</div>
     </section>
   </form>
@@ -98,7 +98,7 @@ save gets HX-Redirect.{% endcomment %}
              hx-target:inherited="#media-drawer" hx-select:inherited="#media-drawer"
              hx-swap:inherited="outerHTML"
              hx-include:inherited="#expected-version, #media-drawer input[form=edit-form]" hx-select-oob:inherited="#expected-version">
-      <header class="wrap-row section-head"><h2 id="h-media">Medien</h2></header>
+      <h2 id="h-media">Medien</h2>
       {% include "components/index_lag.html" with index_lag=drawer_index_lag only %}
       {% if media_rows %}
       <ul class="register">
@@ -197,7 +197,7 @@ save gets HX-Redirect.{% endcomment %}
 
     {% comment %}Weitere Angaben (the custom bag): the escape hatch.{% endcomment %}
     <section class="stack" id="custom-bag" aria-labelledby="h-more">
-      <header class="wrap-row section-head"><h2 id="h-more">Weitere Angaben <span class="note">intern</span></h2></header>
+      <h2 id="h-more">Weitere Angaben <span class="note">intern</span></h2>
       {% if errors.custom %}<p class="error" role="alert">{{ errors.custom }}</p>{% endif %}
       {% for key, val in values.custom_rows %}
       {% if key == "Legacy-ID" %}

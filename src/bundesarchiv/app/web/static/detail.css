@@ -16,7 +16,6 @@
   }
   .article-page h1 {
     max-width: var(--measure-title);
-    font: var(--type-page-title);
   }
 
   .record-head {
@@ -238,7 +237,6 @@
      the row [data-justified]; without it the rows end ragged. ---- */
   .media-rows h2 {
     margin-block-end: var(--gap-stack);
-    font: var(--type-subhead);
   }
   .media-rows > div {
     --_row-height: 13.5rem; /* the mocks' row: no token names a picture height */

@@ -1,7 +1,7 @@
 {% comment %}The top-level Collections with their counts, each opening the list scoped to it.{% endcomment %}
 {% if area.tiles %}
 <section class="stack" data-absent="s" aria-labelledby="start-collections">
-  <header class="wrap-row section-head"><h2 id="start-collections">Sammlungsteile</h2></header>
+  <h2 id="start-collections">Sammlungsteile</h2>
   <ul class="tiles">
     {% for tile in area.tiles %}<li><a class="row register-row" href="{{ tile.href }}" aria-label="{{ tile.label }}: {{ tile.count_label }} {{ tile.count|pluralize:"Eintrag,Einträge" }}"><span class="register-label">{{ tile.label }}</span><span class="register-figure"><data value="{{ tile.count }}">{{ tile.count_label }}</data></span></a></li>
     {% endfor %}
