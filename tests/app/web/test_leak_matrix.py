@@ -800,8 +800,12 @@ def test_every_article_route_has_a_trash_contract() -> None:
 #: matrix rows above already pin WHAT they answer.
 _GATE_EXEMPT = ("login", "oidc-callback", "logout")
 
+#: nginx's auth_request reads the door's 200 as "allowed": the upload gate answers an anonymous
+#: request itself, with the plain 404 (``test_catalog_media``).
+_GATE_REFUSES = ("upload-gate",)
 
-@pytest.mark.parametrize("name", [n for n in _CONTRACT if n not in _GATE_EXEMPT])
+
+@pytest.mark.parametrize("name", [n for n in _CONTRACT if n not in (*_GATE_EXEMPT, *_GATE_REFUSES)])
 def test_the_anonymous_gate_shows_the_door_on_every_route(
     matrix_corpus: _MatrixCorpus, name: str
 ) -> None:

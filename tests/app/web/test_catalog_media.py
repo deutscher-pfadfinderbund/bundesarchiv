@@ -422,6 +422,22 @@ def test_the_upload_gate_admits_exactly_whom_the_upload_admits(
 
 
 @pytest.mark.parametrize(
+    "headers", [{"Sec-Fetch-Site": "same-origin"}, {}], ids=["same_origin", "no_header"]
+)
+@pytest.mark.parametrize(
+    "ulid",
+    [_ULID, "01KX7YT9E3VX0CP3A5Q49RZMVJ", "keine-ulid"],
+    ids=["existing_article", "absent_article", "malformed_ulid"],
+)
+def test_the_anonymous_gate_leaves_the_upload_gate_to_refuse_a_request_without_cookie(
+    corpus: _MediaCorpus, ulid: str, headers: dict[str, str]
+) -> None:
+    """auth_request reads any 2xx as "allowed", so the door's 200 would admit the body."""
+    with override_settings(ANONYMOUS_GATE_ENABLED=True):
+        assert_denied(client_as(None).get(f"/upload-gate/{ulid}", headers=headers))
+
+
+@pytest.mark.parametrize(
     ("headers", "admitted"),
     [
         ({"Sec-Fetch-Site": "same-origin"}, True),

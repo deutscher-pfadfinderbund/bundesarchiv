@@ -2,20 +2,20 @@
 made-up one look alike (ADR 0018)."""
 
 from collections.abc import Callable
-from functools import lru_cache
 
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
-from django.urls import reverse
+from django.urls import Resolver404, resolve
 
 from bundesarchiv.app.web.auth_views import login_redirect, safe_next
 from bundesarchiv.app.web.viewers import RequestKind, htmx_redirect, request_kind, viewer_of
 from bundesarchiv.domain.viewer import Public
 
-#: The routes the gate may never bounce: the login flow itself (bouncing it would be a loop) and the
-#: logout, which must stay usable while the cookie it clears is unreadable.
-_EXEMPT_ROUTES = ("login", "oidc-callback", "logout")
+#: The routes the gate may never bounce: the login flow itself (bouncing it would be a loop), the
+#: logout, which must stay usable while the cookie it clears is unreadable, and nginx's upload gate,
+#: whose auth_request would read the door's 200 as "allowed" and buffer the body.
+_EXEMPT_ROUTES = frozenset({"login", "oidc-callback", "logout", "upload-gate"})
 
 
 class AnonymousGateMiddleware:
@@ -51,11 +51,9 @@ def _is_exempt(request: HttpRequest) -> bool:
     """The paths that answer an anonymous request themselves. ``/static/*`` is public by design
     (ADR 0016) and WhiteNoise answers it before this middleware even runs — naming it here keeps that
     contract a decision rather than a consequence of the middleware order."""
-    return request.path.startswith(settings.STATIC_URL) or request.path in _exempt_paths()
-
-
-@lru_cache(maxsize=1)
-def _exempt_paths() -> frozenset[str]:
-    """Resolved on the first gated request, not at import: the URLconf is not loaded when this
-    module is. The answer is a runtime constant, so one resolution serves the process."""
-    return frozenset(reverse(name) for name in _EXEMPT_ROUTES)
+    if request.path.startswith(settings.STATIC_URL):
+        return True
+    try:
+        return resolve(request.path_info).url_name in _EXEMPT_ROUTES
+    except Resolver404:
+        return False
