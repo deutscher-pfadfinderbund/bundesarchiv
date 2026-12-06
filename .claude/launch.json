@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": ["run", "dev"],
+      "port": 8000,
+      "autoPort": true
+    },
+    {
+      "name": "dev:legacy",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": ["run", "dev:legacy"],
+      "port": 8000,
+      "autoPort": true
+    }
+  ]
+}

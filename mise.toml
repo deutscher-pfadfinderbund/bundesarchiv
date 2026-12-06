@@ -152,13 +152,13 @@ run = "uv run manage.py"
 
 [tasks.dev]
 description = "Dev server on :8000"
-usage = 'arg "[addrport]" default="8000"'
+usage = 'arg "[addrport]" env="PORT" default="8000"'
 daemons = "postgres"
 run = [{ task = "manage", args = ["runserver", "{{ usage.addrport }}"] }]
 
 [tasks."dev:legacy"]
 description = "Dev server over the imported legacy archive"
-usage = 'arg "[addrport]" default="8000"'
+usage = 'arg "[addrport]" env="PORT" default="8000"'
 daemons = "postgres"
 env = { BUNDESARCHIV_CANONICAL_ROOT = "var/legacy/canonical" }
 run = [
