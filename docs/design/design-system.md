@@ -256,7 +256,6 @@ rail; they are split out only as swap units (law C7).
 | Help | `.help` | inline (`_field`) | `components.css` help | approved (2026-10-11) |
 | Title field | `.title-field` | inline (edit form, create step) | `components.css` title-field | approved (2026-10-11) |
 | Crumbs | `.crumbs` | inline (edit form, article page) | `components.css` crumbs | approved (2026-10-11) |
-| Section head | `.section-head` | inline (edit form) | `components.css` section-head | approved (2026-10-11) |
 | Record margin | `.record-meta` | inline (edit form, create step) | `components.css` record-meta | approved (2026-10-11) |
 | Remove | `.remove` | inline (edit form: media rows, Weitere Angaben) | `components.css` icon control | approved (2026-10-11) |
 | Theme toggle | `.theme-toggle` | inline (`workbench/base`: the page footer), script `theme.js` | `components.css` icon control | proposed |

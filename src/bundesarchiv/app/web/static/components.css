@@ -629,15 +629,6 @@
     margin-inline: var(--gap-row);
   }
 
-  /* ---- section-head — a heading over its section; at most one aside touches it ---- */
-  .section-head {
-    column-gap: var(--gap-group);
-    align-items: baseline;
-  }
-  .section-head-aside {
-    white-space: nowrap;
-  }
-
   /* ---- conflict notice — it outranks everything around it (register rows 5, 15) ---- */
   .conflict-notice {
     gap: var(--gap-label);
