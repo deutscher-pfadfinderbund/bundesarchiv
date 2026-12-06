@@ -1,0 +1,15 @@
+{% comment %}One file after the cover: its tile and the words below it. A file shown as no picture of its
+own (a PDF's first page, a placeholder's glyph) is named below its tile with its kind ("· PDF"), so
+its placeholder draws no label. Params: plate (a MediaTile).{% endcomment %}
+<figure>
+  {% include "components/media_tile.html" with file=plate label=False only %}
+  {% if plate.is_image and plate.thumb_url %}
+  {% if plate.caption %}<figcaption>{{ plate.caption }}</figcaption>{% endif %}
+  {% else %}
+  <figcaption>
+    {% firstof plate.caption plate.breakable_name %}
+    <span class="kind">· {{ plate.kind }}</span>
+  </figcaption>
+  {% endif %}
+  {% if not plate.is_image %}{% include "workbench/_download.html" with tile=plate only %}{% endif %}
+</figure>
