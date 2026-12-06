@@ -1075,13 +1075,44 @@
     },
     {
       "datasource": {
-        "type": "loki",
-        "uid": "bdxp3z3b2hhc0e"
+        "type": "datasource",
+        "uid": "-- Mixed --"
       },
-      "description": "Only the app's own routes: static assets and scanner probes are left out. Article ids collapsed to <ulid>, file hashes to <file>, query strings dropped. A new first-level route has to be added to the filter.",
+      "description": "Article pages opened in the selected range, from the access log; titles from the search index. The access log reaches back about a week.",
       "fieldConfig": {
         "defaults": {},
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "title"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in the archive",
+                    "url": "https://archiv.deutscher-pfadfinderbund.de/articles/${__data.fields.article}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "views"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
         "h": 9,
@@ -1099,17 +1130,31 @@
             "type": "loki",
             "uid": "bdxp3z3b2hhc0e"
           },
-          "expr": "topk(15, sum by (path, OriginStatus) (count_over_time({service_name=\"traefik_access_log\"} | RouterName=\"bundesarchiv@docker\" | RequestPath=~\"/((articles|suggestions|media|upload-gate|trash|tags|columns|login|logout|oidc)(/.*)?)?([?].*)?\" | label_format path=`{{ regexReplaceAll \"\\\\?.*\" (regexReplaceAll \"[0-9a-f]{64}\" (regexReplaceAll \"[0-9A-HJKMNP-TV-Z]{26}\" .RequestPath \"<ulid>\") \"<file>\") \"\" }}` [$__range])))",
+          "expr": "topk(15, sum by (article) (count_over_time({service_name=\"traefik_access_log\"} | RouterName=\"bundesarchiv@docker\" | RequestMethod=\"GET\" | OriginStatus=\"200\" | RequestPath=~\"/articles/[0-9A-HJKMNP-TV-Z]{26}([?].*)?\" | regexp `/articles/(?P<article>[0-9A-HJKMNP-TV-Z]{26})` [$__range])))",
           "instant": true,
           "queryType": "instant",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "bg6h0ubbx301sf"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT ulid AS article, title FROM index_articleindex",
+          "refId": "B"
         }
       ],
-      "title": "Top paths",
+      "title": "Top articles",
       "transformations": [
         {
-          "id": "labelsToFields",
-          "options": {}
+          "id": "joinByField",
+          "options": {
+            "byField": "article",
+            "mode": "inner"
+          }
         },
         {
           "id": "organize",
@@ -1118,13 +1163,13 @@
               "Time": true
             },
             "indexByName": {
-              "path": 2,
-              "requests": 0,
-              "status": 1
+              "views": 0,
+              "title": 1,
+              "article": 2
             },
             "renameByName": {
-              "OriginStatus": "status",
-              "Value #A": "requests"
+              "Value #A": "views",
+              "Value": "views"
             }
           }
         },
@@ -1134,7 +1179,7 @@
             "sort": [
               {
                 "desc": true,
-                "field": "requests"
+                "field": "views"
               }
             ]
           }
