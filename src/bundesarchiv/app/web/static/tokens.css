@@ -13,7 +13,8 @@
     --page-ground: light-dark(#fff, #0b0b0b);
     --page-ink: light-dark(#000, #f0f0f0);
     --page-ink-quiet: light-dark(#595959, #a0a0a0);
-    --page-ink-quietest: light-dark(#767676, #797979); /* the lightest grey still 4.5:1 on the ground */
+    /* the lightest grey still 4.5:1 on the ground */
+    --page-ink-quietest: light-dark(#767676, #797979);
     --page-rule: light-dark(#dcdcdc, #262626);
     --page-edge: light-dark(#8f8f8f, #6e6e6e);
     --page-faint: light-dark(#d0d0d0, #555); /* dark tuned up: --rule would vanish on black */
