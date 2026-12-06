@@ -168,7 +168,7 @@
   }
 }
 
-/* ==== LAYOUTS — composed in the template beside a component ==== */
+/* ==== LAYOUTS ==== */
 @layer layouts {
   .stack {
     display: flex;

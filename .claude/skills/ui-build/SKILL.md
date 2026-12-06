@@ -45,7 +45,7 @@ component, look for the shared look it restates.
 ## CSS economy
 
 The rules are law C1, C3 and C5 in `docs/design/design-review-law.md` (owner, 2026-11-21). A
-new column or row composes `stack`, `row` or `wrap-row` (`components.css` layouts) in the template.
+new column or row composes `stack`, `row`, `wrap-row` or `grid` (`components.css` layouts) in the template.
 
 ## CSS that reaches into a container
 

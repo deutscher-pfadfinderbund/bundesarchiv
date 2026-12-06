@@ -20,9 +20,7 @@
   .column footer > button {
     white-space: normal;
   }
-}
 
-@layer components {
   /* the no-JS two-step remove: a sentence in the file-row's tools slot */
   .confirm {
     align-items: baseline;

@@ -1,5 +1,4 @@
-/* The page frame, the start page's grid and the chrome every screen shares. Compositions own the
-   BETWEEN (law C4) and style only what they placed (C14). */
+/* The page frame and the chrome every screen shares. */
 
 @layer elements {
   /* at least the viewport tall, a column: the page footer sits at the bottom even on a short page */

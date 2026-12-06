@@ -41,9 +41,7 @@
     gap: var(--space-4);
     max-width: var(--measure-prose);
   }
-}
 
-@layer components {
   /* ---- figure words — a family: a file's caption and download line ---- */
   :is(.cover, .media-rows) :is(figcaption, .download) {
     margin-block-start: var(--space-2);

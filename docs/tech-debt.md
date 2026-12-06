@@ -237,7 +237,7 @@ continue it. #31–48 come from the 2026-10-01 cleanup review (its W/A/P ids are
 - **Indicator:** 1 rule restating the quiet voice (meta type with `--ink-quiet`) beside the secondary family (`th`); 12 hover-underline rules; 2 declarations undoing the button default's font or ink; selector score 978 over 451 selectors, 25 scoring 5+; 87 of 136 styled classes named once or never in the markup (`scripts/css_selectors.py`, 2026-12-06)
 - **Evidence:** `.help` (`color: inherit`), `.search-sentence .menu-button` (`font: inherit`); accreted, one component section per task
 - **Deletion test:** a component declares only its difference
-- **Sketch:** a page grid as a class; a voice set once per region. One consolidation wave each
+- **Sketch:** a voice set once per region. One consolidation wave each
 
 ### 78. Literals and control sizes the amended C5 refuses — Worth exploring
 - **Indicator:** 1 literal pair whose comment names the mocks (the media rows' height); control padding is `--pad-control-block`/`-inline` in `rem`; 1 width read from the space scale (`--file-row-thumb` on S); 48 gap, padding and margin declarations read a `--space-*` step directly (2026-12-05)
