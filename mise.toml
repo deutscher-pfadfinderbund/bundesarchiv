@@ -171,12 +171,11 @@ run = [
 
 [tasks."legacy:import"]
 description = "One-time import of the legacy CSV export (pass --dry-run first)"
-daemons = "postgres"
 raw_args = true
 # Its own canonical root: the import refuses a root that already holds Articles.
 run = """
 BUNDESARCHIV_CANONICAL_ROOT=${BUNDESARCHIV_CANONICAL_ROOT:-var/legacy/canonical} \
-uv run manage.py import_legacy --csv-dir var/legacy \
+mise run manage import_legacy --csv-dir var/legacy \
   --media-root ${BUNDESARCHIV_LEGACY_MEDIA:-var/legacy/media}
 """
 

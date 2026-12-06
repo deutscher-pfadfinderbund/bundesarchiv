@@ -17,14 +17,9 @@ archivists only).
 uv sync   # install all dependencies
 ```
 
-Start the search database (Postgres 18) and create its tables:
-
-```sh
-mise run manage migrate   # starts this checkout's Postgres first
-```
-
-Each checkout runs its own Postgres, with its data in `.var/postgres`; `mise daemons stop postgres`
-stops it.
+The tasks start the search database (Postgres) themselves, and `mise run dev` creates its
+tables. Each checkout runs its own Postgres, with its data in `.var/postgres`;
+`mise daemons stop postgres` stops it.
 
 ## Start the app
 
