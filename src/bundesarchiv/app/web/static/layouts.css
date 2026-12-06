@@ -11,7 +11,7 @@
     background: var(--ground);
     color: var(--ink);
     font: var(--type-body);
-    overflow-wrap: break-word; /* a word wider than its box breaks */
+    overflow-wrap: break-word;
   }
 }
 
