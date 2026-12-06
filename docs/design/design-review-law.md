@@ -74,8 +74,7 @@ adding a row first, and rows are owner decisions.
 **Monochrome amendment (owner, 2026-09-27).** The register below is the "Druckschwarz" state
 (`design-system.md`, `DESIGN.md`). Rows keep their numbers; a retired row stays as a record and
 licenses nothing. The retoken wave (Wave T, 2026-09-27) moved the app's tokens and the design
-lint (E) onto these rows; components still carrying retired cues are listed in `docs/tech-debt.md`
-#20 and change with their component wave.
+lint (E) onto these rows.
 
 | # | Cue | Licensed selectors + position | Everywhere else |
 |---|-----|-------------------------------|-----------------|
@@ -117,15 +116,11 @@ trapezoid register tab lapsed with the square-corner ruling.
    **A layout primitive is a class in markup** (owner, 2026-11-21; the mock's `.stack` and
    `.page`): stack, row, wrap-row and page grid are inventoried once, any element may carry one, a
    component's root too.
-2. **Context over variants.** A component adapts to where it sits (ancestor
-   scope, `@container`), never via variant modifier classes. A context may sit on
-   the element itself: `.danger` re-points `--ink` to `--error` and sets no property,
-   so `.button`, `.remove` and a menu entry turn red without knowing it; `.quiet`
-   re-points `--ink` to `--ink-quiet` for a fact, a row or a section (2026-09-27). The test: a context re-points roles or knobs and works on any
-   component; a variant sets one component's own properties (`.button-danger`). **State
-   modifiers are exempt**: a class encoding runtime state (`--aktiv`) is
-   legal — but prefer styling on `aria-current`/`aria-selected`/`[hidden]`
-   where the attribute exists, so state and styling cannot drift apart.
+2. **Shared looks are classes composed in markup.** A look several components share is
+   written once as a class any element may carry (`stack`, `quiet`, `danger`); a component
+   states only its difference from the element default and those classes. State is styled on
+   `aria-current`/`aria-selected`/`[hidden]` where the attribute exists, so state and styling
+   cannot drift apart.
 3. **Custom properties are the component API.** Parents set knobs
    (`--gap`, `--density`); children consume them. Variation travels down
    through properties, not through new selectors.

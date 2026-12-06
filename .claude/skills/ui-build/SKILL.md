@@ -1,6 +1,6 @@
 ---
 name: ui-build
-description: Rules for building or reviewing web UI on this repo — contexts not variants, CSS that reaches into containers, includes and the page context, the build order for UI features, and how UI is checked (gallery, journeys, live pages, impeccable critique). Preloaded by writer-ui and design-gate.
+description: Rules for building or reviewing web UI on this repo — CSS that reaches into containers, includes and the page context, the build order for UI features, and how UI is checked (gallery, journeys, live pages, impeccable critique). Preloaded by writer-ui and design-gate.
 when_to_use: Any change to templates, CSS or JS under src/bundesarchiv/app/web/, or a review of one.
 ---
 
@@ -35,14 +35,6 @@ decision the owner must make. A screen that follows the law but looks wrong is a
 Design critique, audit and polish go through the `impeccable` skill (`impeccable:impeccable`;
 project config in `.impeccable/`). A UI change ends with an impeccable critique of the touched
 screens; its findings are reported to the owner, never fixed unasked.
-
-## UI: contexts, not variants
-
-Before adding a modifier class to a component (`.button-danger`, `.facts-quiet`), ask whether it
-is a context: something that only re-points role tokens or knobs and would work on any component
-(`.danger` re-points `--ink`). If yes, write it as that context; if it sets the component's own
-properties, it is a variant and law C2 forbids it. A context reaches only parts that read the role
-(`color: var(--ink)`), not parts that inherit a resolved colour.
 
 ## CSS economy
 

@@ -59,9 +59,8 @@ simplicity checkable instead of a matter of taste.
   Atomic Design (Frost — terminology: view ≈ organism).
 - **Component rules** (owner, 2026-10-11).
   1. **Order.** Use an existing component; else adapt a semantically close
-     one with a new knob value or a context (never a modifier class — law
-     C2); else build a new reusable component. No ad-hoc one-off markup
-     where a component exists, no redundant near-duplicates.
+     one with a new knob value or a context; else build a new reusable component. No ad-hoc
+     one-off markup where a component exists, no redundant near-duplicates.
   2. **Approval.** A new component or variant is approved by the owner
      before it is built. Exception: a writer may build one it judges small
      without asking; it ships with status `proposed`, and the owner approves

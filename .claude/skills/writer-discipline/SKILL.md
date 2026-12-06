@@ -115,4 +115,4 @@ Example, `app/media_text.py`: the core `readable(media)` (the files text is read
 - Before the final commit, simplify your own new code (`/simplify`: reuse, simplification, efficiency, altitude); zero behavior change, skip silently if it finds nothing.
 - Deliver the final report as your last message before idling — per-item status, deviations, gate results, test delta, server PID; a writer that idles without it has failed the handoff.
 - State outcomes honestly: a failed test with its output, a skipped step as skipped.
-- Include **Found, not fixed**: every improvement seen outside your fence (a variant in disguise, a restated value, a dead rule, a missing component) with file and symbol; inside the fence you fix it, outside you report it for `docs/tech-debt.md` or the next brief.
+- Include **Found, not fixed**: every improvement seen outside your fence (a restated value, a dead rule, a missing component) with file and symbol; inside the fence you fix it, outside you report it for `docs/tech-debt.md` or the next brief.
