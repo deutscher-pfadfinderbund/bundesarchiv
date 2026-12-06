@@ -44,11 +44,9 @@
 }
 
 @layer components {
-  /* ---- figure words — a family: a file's caption and download line, both quiet words ---- */
+  /* ---- figure words — a family: a file's caption and download line ---- */
   :is(.cover, .media-rows) :is(figcaption, .download) {
     margin-block-start: var(--space-2);
-    color: var(--ink-quiet);
-    font: var(--type-meta);
   }
 
   /* ---- cover Platte — the focal point: the first file's tile ---- */
@@ -176,9 +174,6 @@
       font: var(--type-meta);
       & > span {
         max-inline-size: var(--measure-prose);
-      }
-      & a {
-        color: var(--ink-quiet);
       }
       & .download {
         white-space: nowrap; /* the caption text wraps, the download stays one line */
